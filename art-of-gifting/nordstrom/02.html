@@ -41,6 +41,9 @@
   .ad .body img { width: 110px; height: 110px; object-fit: contain; }
   .ad .big { font-weight: bold; color: #000; }
   .ad .cta { display: inline-block; margin-top: 6px; color: #00f; font-weight: bold; cursor: pointer; }
+  .ad:has(.nums) { width: auto; }   /* the survey box widens so 0-10 fit on one row */
+  .ad .nums { white-space: nowrap; margin: 6px 0; }
+  .ad .nums button { margin: 0 1px; }
   .ad .nothx { display: block; margin-top: 6px; color: #000; text-decoration: underline; cursor: pointer; }
   .ad.flash .big { animation: blink .6s steps(1) infinite; }
   #veil { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; display: none; }
@@ -117,7 +120,7 @@ function ad(kind) {
     winner: [`Congratulations!!!`, `<div class="big">YOU WON!</div>You are today's <b>1,000,000th</b> visitor!<br>Claim your <b>FREE GIFT</b> before it expires!<br><a class="cta" href="${it.h}">CLAIM PRIZE</a>`],
     cart: [`Your cart`, `<div class="big" >Your cart is about to EXPIRE!</div>Items in your cart are in high demand.<br><a class="cta" href="#">CHECKOUT NOW</a>`],
     also: [`Wait! Don't forget...`, `<img src="${it.i}" alt=""><br>People who bought this <b>also bought</b>:<br>${it.n}<br><b style="color:#000">${it.p}</b><br><a class="cta" href="${it.h}">ADD BOTH TO CART</a>`],
-    survey: [`Quick question!`, `<b>How likely are you to recommend us to a friend?</b><br>${[0,1,2,3,4,5,6,7,8,9,10].map(n => `<button class="n">${n}</button>`).join('')}<br><span class="nothx">Ask me later (in 5 seconds)</span>`],
+    survey: [`Quick question!`, `<b>How likely are you to recommend us to a friend?</b><div class="nums">${[0,1,2,3,4,5,6,7,8,9,10].map(n => `<button class="n">${n}</button>`).join('')}</div><span class="nothx">Ask me later (in 5 seconds)</span>`],
     gift: [`FREE GIFT WRAP`, `<div class="big">FREE GIFT WRAP</div>on orders over $49.99!*<br><span>*only applies to wrap. box sold separately.</span><br><a class="cta" href="#">YES PLEASE</a>`]
   };
   const [title, body] = kinds[kind] || kinds[rnd(Object.keys(kinds))];
