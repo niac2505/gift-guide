@@ -6,12 +6,12 @@
 <title>The 2026 Forbes Vetted Holiday Gift Guide</title>
 <style>
   /* Same layout and hierarchy as the Forbes Vetted gift guide, with every image removed */
-  body { margin: 0; background: #fff; color: #000; font: 16px/1.5 Helvetica, Arial, sans-serif; }
+  body { margin: 20px; background: #fff; color: #000; font: 16px/1.5 Helvetica, Arial, sans-serif; }
   /* one sans-serif typeface for everything, including form controls */
   button, select, input { font-family: inherit; }
   a { color: inherit; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
-  #home { display: inline-block; margin: 18px 0 0; font-size: 14px; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0; }
+  #home { display: inline-block; margin: 0; font-size: 14px; }
 
   /* Article header */
   .crumbs { margin: 22px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -38,7 +38,7 @@
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
   @media (max-width: 1000px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 760px)  { .grid { grid-template-columns: repeat(2, 1fr); } h1 { font-size: 40px; } }
-  @media (max-width: 480px)  { .grid { grid-template-columns: 1fr; } .wrap { padding: 0 16px; } }
+  @media (max-width: 480px)  { .grid { grid-template-columns: 1fr; } }
 
   .card { position: relative; display: flex; flex-direction: column; background: #f6f6f6; padding: 20px; }
   .card h6 { margin: 0; font-size: 19px; line-height: 1.25; font-weight: 600; }

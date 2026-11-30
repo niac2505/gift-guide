@@ -14,11 +14,11 @@
     transition: width .25s ease, height .25s ease, translate .25s ease, rotate .25s ease, opacity .2s ease;
   }
   #board img.dragging { cursor: grabbing; transition: none; }
-  #home { position: fixed; top: 12px; left: 18px; z-index: 100000; font: 14px Times, serif; color: #000; }
+  #home { position: fixed; top: 20px; left: 20px; z-index: 100000; font: 14px Times, serif; color: #000; }
 
   /* Running total of every gift on screen (top center) */
   #total {
-    position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 100000;
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%); z-index: 100000;
     font: 18px Times, serif; color: #000; white-space: nowrap; pointer-events: none;
     font-variant-numeric: tabular-nums;
     display: none;   /* only shown while the Prices toggle is on */
@@ -26,7 +26,7 @@
   body.prices-on #total { display: block; }
 
   /* Price toggle (top right) */
-  #toggles { position: fixed; top: 10px; right: 18px; z-index: 100000; display: flex; gap: 18px; }
+  #toggles { position: fixed; top: 16px; right: 20px; z-index: 100000; display: flex; gap: 18px; }
   .toggle {
     display: flex; align-items: center; gap: 8px;
     font: 14px Times, serif; color: #000; background: none; border: 0; padding: 4px 0; cursor: pointer;

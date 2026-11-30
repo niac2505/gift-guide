@@ -7,18 +7,18 @@
 <style>
   /* Same layout as The Atlantic's 2026 gift guide; every image is replaced by its text description */
   :root { --serif: Garamond, "Adobe Garamond Pro", "EB Garamond", Georgia, serif; --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --red: #e7131a; }
-  body { margin: 0; background: #fff; color: #000; font-family: var(--serif); }
+  body { margin: 20px; background: #fff; color: #000; font-family: var(--serif); }
   a { color: inherit; }
 
   /* sticky top bar */
-  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 10px 24px; background: #fff; border-bottom: 1px solid #e5e5e5; font: 12px var(--sans); letter-spacing: .08em; }
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 18px; padding: 10px 0; background: #fff; border-bottom: 1px solid #e5e5e5; font: 12px var(--sans); letter-spacing: .08em; }
   .bar .lockup { font-weight: 700; white-space: nowrap; }
   .bar nav { display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; letter-spacing: 0; font-size: 13px;  scrollbar-width: none; }
   .bar nav::-webkit-scrollbar { display: none; }
   .bar nav a { text-decoration: none; }
   .bar .home { margin-right: 6px; letter-spacing: 0; font-size: 13px; }
 
-  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 16px; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0; }
 
   /* header */
   h1 { margin: 64px 0 0; text-align: center; font-family: "Didot", "Bodoni 72", "Bodoni MT", var(--serif); font-weight: 300; line-height: .95; }

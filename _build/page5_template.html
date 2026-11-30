@@ -7,21 +7,21 @@
 <style>
   /* Same layout as the Strategist's Gift Hall of Fame; every product photo is swapped for a photo of a delivered package */
   :root { --serif: Georgia, "Times New Roman", serif; --display: "Cooper Black", "Cooper Std", Georgia, serif; --mono: "Courier New", ui-monospace, monospace; }
-  body { margin: 0; background: #fff; color: #000; font-family: var(--serif); }
+  body { margin: 20px; background: #fff; color: #000; font-family: var(--serif); }
   a { color: inherit; }
 
   /* site bars */
-  .sites { display: flex; justify-content: space-between; gap: 16px; padding: 8px 24px; border-bottom: 1px solid #ddd; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+  .sites { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid #ddd; font: 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
   .sites span + span::before { content: "|"; margin: 0 8px; color: #999; }
-  .masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 24px 10px; }
+  .masthead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 14px 0 10px; }
   .masthead .home { font: 12px var(--mono); }
   .logo { font: 400 40px var(--display); letter-spacing: -1px; text-align: center; line-height: 1; }
   .logo small { display: block; font: italic 13px var(--serif); letter-spacing: 0; }
   .search { justify-self: end; width: 200px; padding: 6px 12px; border: 1px solid #000; border-radius: 20px; font: 12px var(--mono); color: #777; }
-  .cats { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 0; padding: 8px 24px; border-top: 1px solid #000; border-bottom: 1px solid #000; font: 12px var(--mono); }
+  .cats { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 0; padding: 8px 0; border-top: 1px solid #000; border-bottom: 1px solid #000; font: 12px var(--mono); }
   .cats span + span::before { content: "|"; margin: 0 10px; color: #999; }
 
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0; }
 
   /* article header: text panel left, lede photo right */
   .lede { display: grid; grid-template-columns: 1fr 570px; gap: 0; margin-top: 36px; }
@@ -57,7 +57,7 @@
   .buys a { display: block; padding: 8px 6px; border: 1px solid #000; text-align: center; text-decoration: none; font: 12px var(--mono); text-transform: uppercase; letter-spacing: 1px; }
   .read { margin-top: 10px; font: 15px var(--mono); }
 
-  .credits { max-width: 1100px; margin: 0 auto; padding: 24px 20px 260px; border-top: 1px solid #ddd; font: 11px/1.6 var(--mono); color: #555; }
+  .credits { max-width: 1100px; margin: 0 auto; padding: 24px 0 260px; border-top: 1px solid #ddd; font: 11px/1.6 var(--mono); color: #555; }
   .credits h3 { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #000; }
 
   /* ---- falling packages ---- */
