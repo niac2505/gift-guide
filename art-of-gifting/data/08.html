@@ -65,7 +65,7 @@
 </head>
 <body>
 <div class="frame">
-  <div id="cartbox">Shopping Cart: <span id="cartn">0</span> items</div>
+  <a id="cartbox" href="../cart.html">Shopping Cart: <span id="cartn">0</span> items</a>
   <div class="top"><a class="logo" href="../most-wanted-best-selling-products-holiday-gifts.html">www.ArtOfGifting.com</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../most-wanted-best-selling-products-holiday-gifts.html">The Data Is In: These Are The Best Products To Gift, According To Readers</a> &gt; <a href="#">Old Navy x Altuzarra</a> &gt; <b>Old Navy x Altuzarra Knit Scarf</b>
     &nbsp; | &nbsp; <a href="07.html">« prev item</a> · <a href="09.html">next item »</a></div>
@@ -167,7 +167,20 @@ setTimeout(() => ad('deal'), 15000);
 // 4) "Add to cart" has to get through an upsell first
 let addStep = 0;
 // every click quietly adds the item 3 to 5 times; each copy flies into the cart one after another
-let inCart = 0;
+// the cart is kept in this browser (localStorage) so it follows you from page to page and into ../cart.html
+const CART_KEY = 'aogCart';
+const loadCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } };
+const saveCart = c => { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (e) {} };
+const here = ITEMS.find(x => x.h === location.pathname.split('/').pop()) || ITEMS[0];
+const cartCount = () => loadCart().reduce((t, x) => t + x.q, 0);
+let inCart = cartCount();
+document.getElementById('cartn').textContent = inCart;
+function addOne() {
+  const c = loadCart(), key = 'data/' + here.h;
+  const row = c.find(x => x.h === key);
+  if (row) row.q++; else c.push({ n: here.n, i: here.i, p: here.p, h: key, q: 1 });
+  saveCart(c);
+}
 function fly(delay) {
   setTimeout(() => {
     const src = document.querySelector('.pic img'), box = document.getElementById('cartbox');
@@ -182,6 +195,7 @@ function fly(delay) {
     }));
     setTimeout(() => {
       f.remove();
+      addOne();
       document.getElementById('cartn').textContent = ++inCart;
       box.classList.add('bump'); setTimeout(() => box.classList.remove('bump'), 200);
     }, 700);

@@ -52,11 +52,16 @@ def review_html(rnd):
     return out
 
 
+ALL_PRODUCTS = []   # every product page written, for the cart page's suggestions
+
+
 def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
     """An annoying old-web product page per item (pop-ups, upsells, 3-5x Add to Cart, sarcastic reviews)."""
     os.makedirs(f'{d}/{folder}', exist_ok=True)
     tpl = open(os.path.join(B, 'aog_product_template.html'), encoding='utf-8').read()
     tpl = tpl.replace('../best-nordstrom-gifts-sale.html', f'../{slug}.html').replace('Nordstrom Gifts On Sale', e(title))
+    tpl = tpl.replace('__FOLDER__', folder)
+    ALL_PRODUCTS.extend({'n': html.unescape(x['name']), 'i': lo(x['img'], 100), 'p': money(x['price']), 'h': f'{folder}/{k:02d}.html'} for k, x in enumerate(items, 1))
     pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 70), 'p': money(x['price']), 'h': f'{k:02d}.html'}
                         for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
     for i, it in enumerate(items, 1):
@@ -215,3 +220,7 @@ def build_amazon(out, data):
         page = page.replace(k, v)
     page = page.replace('<body>', '<body id="top">', 1)
     open(f'{d}/{DATA_SLUG}.html', 'w', encoding='utf-8').write(page)
+    # the shopping cart page (reads the cart the product pages keep in the browser)
+    cart = open(os.path.join(B, 'aog_cart_page_template.html'), encoding='utf-8').read()
+    cart = cart.replace('__ITEMS__', json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/')).replace('__DATA__', DATA_SLUG)
+    open(f'{d}/cart.html', 'w', encoding='utf-8').write(cart)

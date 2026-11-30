@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your Shopping Cart - ArtOfGifting.com</title>
+<style>
+  /* Early-web cart: default font, one text size, black text, blue links, thin black boxes. */
+  body { margin: 20px; background: #fff; color: #000; }
+  a { color: #00f; }
+  body *, button { font-size: 16px !important; font-family: inherit; }
+  .box { border: 1px solid #000; margin: 10px 0; max-width: 760px; }
+  .box h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold; }
+  .box .in { padding: 10px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { padding: 6px 10px; border-bottom: 1px solid #000; text-align: left; vertical-align: top; }
+  td.r, th.r { text-align: right; }
+  td img { width: 60px; height: 60px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .nag { margin: 0 0 8px; }
+  .picks a { display: inline-block; width: 120px; vertical-align: top; margin: 0 10px 10px 0; }
+  .picks img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .blink { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+</style>
+</head>
+<body>
+<div><a href="the-art-of-giving.html">ArtOfGifting.com</a> &gt; <a href="__DATA__.html">The Data Is In</a> &gt; Shopping Cart</div>
+<div class="box"><h4>YOUR SHOPPING CART</h4><div class="in" id="cart"></div></div>
+<div class="box"><h4 id="pickh">Customers like you are buying these right now</h4><div class="in picks" id="picks"></div></div>
+<script>
+  const ITEMS = __ITEMS__;   // every product page on the site: {n, i, p, h}
+  const KEY = 'aogCart';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } };
+  const save = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} };
+  const num = p => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
+  const money = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const pick = (a, k) => a.slice().sort(() => Math.random() - .5).slice(0, k);
+
+  // empty-cart nagging, one at random, swapped every few seconds
+  const NAGS = [
+    'Your cart is empty. <b>Your loved ones have noticed.</b>',
+    'Nothing in here yet?! Everyone else has already finished their holiday shopping.',
+    'An empty cart is a sad cart. <b>Don\'t make it sad.</b>',
+    'Your cart misses you. It\'s been waiting <span class="blink">ALL DAY</span>.',
+    'Did you know? People with full carts are 73% happier.* <br>*We made this up, but it feels true.',
+    'Zero items. Zero joy. Zero gifts under the tree. <b>Fix that today!</b>',
+    'Prices this low won\'t last. (They might. But what if they don\'t?)',
+    'Treat yourself. You deserve it. You have always deserved it.'
+  ];
+
+  function render() {
+    const c = load(), box = document.getElementById('cart');
+    if (!c.length) {
+      box.innerHTML = `<p class="nag" id="nag">${pick(NAGS, 1)[0]}</p>
+        <p class="nag"><b>Shopping Cart: 0 items &nbsp; Subtotal: $0.00</b></p>
+        <p class="nag">Start with one of our <a href="__DATA__.html">readers' favorites</a>, a <a href="best-luxury-gifts-under-50.html">little something under $50</a>,
+        or something <a href="best-nordstrom-gifts-sale.html">on sale before it's gone</a>!</p>`;
+      document.getElementById('pickh').textContent = 'Not sure where to start? Start here!!';
+      return;
+    }
+    const sub = c.reduce((t, x) => t + num(x.p) * x.q, 0), n = c.reduce((t, x) => t + x.q, 0);
+    box.innerHTML = `<p class="nag">Great picks! You have <b>${n} items</b> in your cart. Most people add a few more.</p>
+      <table><tr><th></th><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Total</th><th></th></tr>
+      ${c.map((x, k) => `<tr><td><img src="${esc(x.i)}" alt=""></td><td><a href="${esc(x.h)}">${esc(x.n)}</a></td>
+        <td class="r">${esc(x.p)}</td><td class="r">${x.q}</td><td class="r">${money(num(x.p) * x.q)}</td>
+        <td><a href="#" data-k="${k}" class="rm">remove</a></td></tr>`).join('')}
+      <tr><td colspan="4" class="r"><b>Subtotal:</b></td><td class="r"><b>${money(sub)}</b></td><td></td></tr></table>
+      <p><button id="checkout">Proceed to Checkout</button> &nbsp; <a href="#" id="empty">Empty cart</a></p>
+      <p id="msg"></p>`;
+    box.querySelectorAll('.rm').forEach(a => a.onclick = ev => {
+      ev.preventDefault();
+      if (!confirm('Are you sure? This item is almost sold out and may never come back.')) return;
+      const cc = load(); cc.splice(+a.dataset.k, 1); save(cc); render();
+    });
+    document.getElementById('empty').onclick = ev => {
+      ev.preventDefault();
+      if (confirm('Really empty your cart? All of these gifts will be very disappointed.')) { save([]); render(); }
+    };
+    document.getElementById('checkout').onclick = () => {
+      document.getElementById('msg').innerHTML = '<b>Wait!</b> Orders over ' + money(sub + 49) + ' ship free. You\'re so close &mdash; add one more thing?';
+    };
+    document.getElementById('pickh').textContent = 'Frequently bought together with your cart';
+  }
+  render();
+  document.getElementById('picks').innerHTML = pick(ITEMS, 6).map(x =>
+    `<a href="${esc(x.h)}"><img src="${esc(x.i)}" alt="">${esc(x.n)}<br><b>${esc(x.p)}</b></a>`).join('');
+  setInterval(() => { const el = document.getElementById('nag'); if (el) el.innerHTML = pick(NAGS, 1)[0]; }, 5000);
+</script>
+</body>
+</html>
