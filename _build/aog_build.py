@@ -52,6 +52,28 @@ def review_html(rnd):
     return out
 
 
+def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
+    """An annoying old-web product page per item (pop-ups, upsells, 3-5x Add to Cart, sarcastic reviews)."""
+    os.makedirs(f'{d}/{folder}', exist_ok=True)
+    tpl = open(os.path.join(B, 'aog_product_template.html'), encoding='utf-8').read()
+    tpl = tpl.replace('../best-nordstrom-gifts-sale.html', f'../{slug}.html').replace('Nordstrom Gifts On Sale', e(title))
+    pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 70), 'p': money(x['price']), 'h': f'{k:02d}.html'}
+                        for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
+    for i, it in enumerate(items, 1):
+        wp = was_for(it)
+        recs = rnd.sample([j for j in range(1, len(items) + 1) if j != i], 6)
+        rec_html = ''.join(
+            f'<a href="{j:02d}.html" class="rec"><img src="{e(lo(items[j-1]["img"], 70))}" alt=""><br>{e(items[j-1]["name"])}<br><b>{money(items[j-1]["price"])}</b></a>'
+            for j in recs)
+        reviews = f'{rnd.randint(12, 2400):,}'   # made-up count for the fake store
+        page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it.get('brand') or ''))
+                .replace('__IMG__', e(lo(it["img"], 150))).replace('__PRICE__', money(it['price']))
+                .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
+                .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__REVIEWLIST__', review_html(rnd)).replace('__ITEMS__', pdata)
+                .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
+        open(f'{d}/{folder}/{i:02d}.html', 'w', encoding='utf-8').write(page)
+
+
 def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     """One cluttered old-web store page for an article, plus an annoying product page per item."""
     items = json.load(open(os.path.join(B, items_file), encoding='utf-8'))
@@ -108,25 +130,7 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
 
     # ---------- product pages ----------
-    tpl = open(os.path.join(B, 'aog_product_template.html'), encoding='utf-8').read()
-    tpl = tpl.replace('../best-nordstrom-gifts-sale.html', f'../{slug}.html').replace('Nordstrom Gifts On Sale', e(art['title']))
-    if invent_was:
-        tpl = tpl.replace('Buy it at Nordstrom', 'Buy it at the store')
-    pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 70), 'p': money(x['price']), 'h': f'{k:02d}.html'}
-                        for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
-    for i, it in enumerate(items, 1):
-        wp = was_for(it)
-        recs = rnd.sample([j for j in range(1, len(items) + 1) if j != i], 6)
-        rec_html = ''.join(
-            f'<a href="{j:02d}.html" class="rec"><img src="{e(lo(items[j-1]["img"], 70))}" alt=""><br>{e(items[j-1]["name"])}<br><b>{money(items[j-1]["price"])}</b></a>'
-            for j in recs)
-        reviews = f'{rnd.randint(12, 2400):,}'   # made-up count for the fake store
-        page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it.get('brand') or ''))
-                .replace('__IMG__', e(lo(it["img"], 150))).replace('__PRICE__', money(it['price']))
-                .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
-                .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__REVIEWLIST__', review_html(rnd)).replace('__ITEMS__', pdata)
-                .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
-        open(f'{d}/{folder}/{i:02d}.html', 'w', encoding='utf-8').write(page)
+    write_product_pages(d, folder, slug, art['title'], items, descs, was_for, rnd)
 
 
 def build(out, data):
@@ -163,33 +167,11 @@ def build_amazon(out, data):
         it['cat'] = next((c for c, rx in CATS if re.search(rx, it['name'], re.I)), None) or \
                     next((c for c, rx in CATS if re.search(rx, it['desc'], re.I)), 'More Gifts')
         it['store'] = store_name(it['url'])
-    # every item gets its own bare landing page; the page links there instead of straight to the store
-    os.makedirs(f'{d}/data', exist_ok=True)
+    # every item gets its own product page; the page links there instead of straight to the store
     for n, it in enumerate(items, 1):
         it['page'] = f'data/{n:02d}.html'
-    tpl = open(os.path.join(B, 'aog_listing_template.html'), encoding='utf-8').read()
-    rnd = random.Random(1999)
-    for n, it in enumerate(items, 1):
-        prev_ = f'<a href="{items[n - 2]["page"][5:]}">&lt; Previous</a> |' if n > 1 else ''
-        next_ = f'| <a href="{items[n]["page"][5:]}">Next &gt;</a>' if n < len(items) else ''
-        list_ = round(float(it['price']) * rnd.uniform(1.25, 1.6)) - 0.01
-        save = list_ - float(it['price'])
-        page = tpl
-        for k, v in {'__NAME__': e(it['name']), '__PRICE__': money(it['price']), '__LIST__': money(list_),
-                     '__SAVE__': f'{money(save)} ({round(100 * save / list_)}%)', '__STORE__': e(it['store']),
-                     '__BRAND__': e(html.unescape(it.get('brand') or it['store'])), '__CAT__': e(it['cat']),
-                     '__CATID__': 'cat-' + re.sub(r'[^a-z]+', '-', it['cat'].lower()).strip('-'),
-                     '__IMG__': e(lo(it['img'], 200)), '__DESC__': e(it['desc']), '__N__': str(n),
-                     '__PID__': str(rnd.randint(100000000, 999999999)), '__PREV__': prev_, '__NEXT__': next_,
-                     '__DATA__': DATA_SLUG}.items():
-            page = page.replace(k, v)
-        open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(page)
-    # one cart / checkout page; it reads ?item=N&qty=Q from the Add to Shopping Cart form
-    cart_items = [{'name': html.unescape(it['name']), 'price': float(str(it['price']).replace('$', '').replace(',', '')),
-                   'img': lo(it['img'], 60), 'url': it['url'], 'page': it['page'][5:], 'store': it['store']} for it in items]
-    cart = open(os.path.join(B, 'aog_cart_template.html'), encoding='utf-8').read()
-    cart = cart.replace('__ITEMS__', json.dumps(cart_items).replace('<', '\\u003c')).replace('__DATA__', DATA_SLUG)
-    open(f'{d}/data/cart.html', 'w', encoding='utf-8').write(cart)
+    data_was = lambda it: float(it['price']) * random.Random(f'{DATA_SLUG}{it["name"]}').choice([1.25, 1.33, 1.4, 1.5, 1.6])
+    write_product_pages(d, 'data', DATA_SLUG, art['title'], items, {it['name']: it['desc'] for it in items}, data_was, random.Random(1999))
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
