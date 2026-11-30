@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ArtOfGifting.com--Earth's Biggest Gift Selection</title>
+<style>
+  /* Laid out like a 1999 shopping front page (tabs, boxed side columns, feature stories),
+     but stripped down: browser default font, one text size, black text, blue links, thin black boxes. */
+  body { margin: 20px; background: #fff; color: #000; }
+  a { color: #00f; }
+  body *, button, select, input { font-size: 16px !important; font-family: inherit; }
+  .util { text-align: right; }
+  .tabs { display: flex; gap: 2px; padding-left: 100px; margin-top: 6px; }
+  .tabs a { border: 1px solid #000; border-bottom: none; padding: 2px 10px; text-decoration: none; }
+  .tabs a.on { font-weight: bold; }
+  .subbar { border: 1px solid #000; padding: 3px; text-align: center; }
+  .date { text-align: right; margin: 2px 0 8px; }
+  .cols { display: grid; grid-template-columns: 200px 1fr 220px; gap: 12px; align-items: start; }
+  .box { border: 1px solid #000; margin-bottom: 12px; }
+  .box h4 { margin: 0; padding: 2px 6px; border-bottom: 1px solid #000; font-weight: bold; }
+  .box .in { padding: 6px; }
+  .box ul, .box ol { margin: 4px 0; padding-left: 20px; }
+  .browse b { display: block; margin-top: 6px; }
+  .welcome { margin-bottom: 10px; }
+  .story { margin: 0 0 18px; overflow: hidden; }
+  .story .cat { display: block; text-decoration: underline; }
+  .story h3 { margin: 0 0 4px; font-weight: bold; }
+  .story img { width: 110px; height: 110px; object-fit: contain; object-position: left top; margin: 2px 10px 4px 0; float: left; }
+  .story.r img { float: right; margin: 2px 0 4px 10px; object-position: right top; }
+  .foot { border-top: 1px solid #000; margin-top: 16px; padding-top: 8px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="util"><a href="#cart">Shopping Cart</a> | <a href="#account">Your Account</a> | <a href="#help">Help</a></div>
+<nav class="tabs">__TABS__</nav>
+<div class="subbar"><a href="most-useful-gifts.html">How To Order</a> &nbsp;|&nbsp; <a href="best-nordstrom-gifts-sale.html">Our Guarantee</a> &nbsp;|&nbsp; <a href="the-art-of-giving.html">Site Guide</a></div>
+<div class="date" id="date"></div>
+
+<div class="cols">
+  <div>
+    <div class="box"><h4>SEARCH</h4><div class="in">
+      <select><option>All Products</option>__SEARCHCATS__</select><br>
+      <input id="q" size="16"> <button id="go">Go!</button>
+    </div></div>
+    <div class="box browse"><h4>BROWSE</h4><div class="in">__BROWSE__</div></div>
+    <div class="box"><div class="in">__MORE__</div></div>
+  </div>
+
+  <div>
+    <div class="welcome"><a href="the-art-of-giving.html">Welcome to ArtOfGifting.com</a><br>
+      <b>Hello! Shopping at ArtOfGifting.com is 100% secure--<a href="#guarantee">guaranteed</a>.</b><br>
+      Already a customer? <a href="#signin">Sign in</a>.</div>
+    <h3 style="margin:0 0 10px">__TITLE__</h3>
+__STORIES__
+  </div>
+
+  <div>
+    <div class="box"><div class="in">What are they gifting in <a href="#austin">Austin, Texas</a>?<br>Explore ArtOfGifting.com <a href="gifts-for-woman-who-wants-nothing.html">Gift Circles</a>.</div></div>
+    <div class="box"><h4>ArtOfGifting.com Hot Gifts</h4><div class="in">Updated Hourly<ol>__HOT__</ol>» <a href="#stories">More Hot Gifts</a></div></div>
+__TODAY__
+  </div>
+</div>
+
+<div class="foot">
+  <a href="#">Text Only</a><br>
+  <a href="#cart">1-Click Settings</a> | <a href="#cart">Shopping Cart</a> | <a href="#account">Your Account</a> | <a href="#help">Help</a><br>
+  <a href="the-art-of-giving.html">About ArtOfGifting.com</a> | <a href="best-gifts-for-yourself.html">Join Our Staff</a><br>
+  Copyright and disclaimer © 1996-1999, ArtOfGifting.com, Inc. Picks and prices from Refinery29's readers' favorite gifts.
+</div>
+
+<script>
+  // the date line, 1999 style ("Friday, August 27, 1999") but today
+  document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+  // search: jumps to the first gift whose name matches
+  document.getElementById('go').addEventListener('click', () => {
+    const q = document.getElementById('q').value.trim().toLowerCase();
+    const hit = [...document.querySelectorAll('.story')].find(s => s.textContent.toLowerCase().includes(q));
+    if (q && hit) hit.scrollIntoView();
+  });
+  // links that don't go anywhere real just land you back on the page
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
+    if (a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))) return;   // real in-page sections work
+    ev.preventDefault(); scrollTo({ top: 0 });
+  }));
+</script>
+</body>
+</html>

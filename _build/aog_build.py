@@ -103,3 +103,76 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
 def build(out, data):
     build_store(out, data, SLUG, 'nordstrom_items.json', 'nordstrom', 29)
     build_store(out, data, 'best-luxury-gifts-under-50', 'luxury_items.json', 'luxury', 50, invent_was=True)
+
+
+# ---------- 1999-shopping-front-page layout: The Data Is In (readers' most-purchased gifts) ----------
+DATA_SLUG = 'most-wanted-best-selling-products-holiday-gifts'
+CATS = [('Beauty', r'parfum|perfume|fragrance|lip|serum|skin|makeup|mascara|blush|hair|dryer|shampoo|nail|beauty|glow|cream|balm'),
+        ('Wellness', r'red light|showerhead|massage|yoga|sleep|wellness|fitness|weighted|walking pad|vibration'),
+        ('Tech', r'speaker|headphone|earbud|camera|phone|airpods|kindle|watch|charger|tablet|frame'),
+        ('Home', r'candle|blanket|mug|pitcher|throw|pillow|vase|kitchen|cook|towel|sheet|bedding|diffuser|stanley|tumbler|cup'),
+        ('Fashion', r'bag|jacket|pants|sweater|cardigan|scarf|boot|slipper|ugg|dress|jean|necklace|earring|bracelet|jewel|hat|sock|coat|robe|legging|tote|top|sneaker|shoe')]
+
+
+def store_name(url):
+    host = re.sub(r'^www\.', '', re.match(r'https?://([^/]+)', url).group(1))
+    known = {'nordstrom.com': 'Nordstrom', 'amazon.com': 'Amazon', 'anthropologie.com': 'Anthropologie', 'freepeople.com': 'Free People',
+             'depop.com': 'Depop', 'cozyearth.com': 'Cozy Earth', 'higherdose.com': 'HigherDose', 'sephora.com': 'Sephora', 'ulta.com': 'Ulta',
+             'quince.com': 'Quince', 'urbanoutfitters.com': 'Urban Outfitters', 'target.com': 'Target', 'walmart.com': 'Walmart'}
+    for k, v in known.items():
+        if host.endswith(k):
+            return v
+    return host.split('.')[-2].capitalize() if '.' in host else host
+
+
+def build_amazon(out, data):
+    items = json.load(open(os.path.join(B, 'data_items.json'), encoding='utf-8'))
+    art = [a for a in data if a['slug'] == DATA_SLUG][0]
+    others = [a for a in data if a['slug'] != DATA_SLUG]
+    d = f'{out}/art-of-gifting'
+    for it in items:
+        it['cat'] = next((c for c, rx in CATS if re.search(rx, it['name'], re.I)), None) or \
+                    next((c for c, rx in CATS if re.search(rx, it['desc'], re.I)), 'More Gifts')
+        it['store'] = store_name(it['url'])
+    cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
+    cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
+
+    tabs = '<a class="on" href="#top">WELCOME</a>' + ''.join(f'<a href="#{cid(c)}">{e(c.upper())}</a>' for c in cats) + \
+           '<a href="best-luxury-gifts-under-50.html">UNDER $50</a><a href="best-nordstrom-gifts-sale.html">SALE</a>'
+    searchcats = ''.join(f'<option>{e(c)}</option>' for c in cats)
+    browse = ''
+    for c in cats:
+        sub = [it for it in items if it['cat'] == c][:4]
+        browse += f'<b>• <a href="#{cid(c)}">{e(c)}</a></b>' + ', '.join(
+            f'<a href="{e(it["url"])}">{e(it["name"].split(" ")[0])}</a>' for it in sub) + '...'
+    pick = lambda *slugs: ''.join(f'<li><a href="{s}.html">{e(next(a["title"] for a in others if a["slug"] == s))}</a></li>' for s in slugs)
+    more = (f'<b>Community</b><ul>{pick("gifts-for-woman-who-wants-nothing")}</ul>'
+            f'<b>Gift Services</b><ul>{pick("most-useful-gifts", "best-gifts-for-yourself")}</ul>'
+            f'<b>Need Help?</b><ul>{pick("best-gifts-for-girlfriend", "best-gifts-for-men")}</ul>'
+            f'<b>More to Explore</b><ul>{pick("best-nordstrom-gifts-sale", "best-luxury-gifts-under-50", "best-candle-gifts", "gen-z-holiday-gift-ideas")}</ul>')
+
+    stories = '<a id="stories"></a>\n'
+    seen = set()
+    for n, it in enumerate(items):
+        anchor = f' id="{cid(it["cat"])}"' if it['cat'] not in seen else ''
+        seen.add(it['cat'])
+        side = ' r' if n % 2 else ''
+        stories += (f'<div class="story{side}"{anchor}><a class="cat" href="#{cid(it["cat"])}">In {e(it["cat"])}</a>'
+                    f'<h3><a href="{e(it["url"])}">{e(it["name"])}</a></h3>'
+                    f'<a href="{e(it["url"])}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
+                    f'{e(it["desc"])} <b>{money(it["price"])}</b>. Go to <a href="{e(it["url"])}">{e(it["store"])}</a></div>\n')
+
+    hot = ''.join(f'<li><a href="{e(it["url"])}">{e(it["name"])}</a><br>{e(it["store"])}</li>' for it in items[:3])
+    today = ''
+    for c in cats[:3]:
+        sub = [it for it in items if it['cat'] == c][:3]
+        today += (f'<div class="box"><h4>Today in {e(c)}</h4><div class="in"><b>{e(c)} Top Sellers</b><ol>'
+                  + ''.join(f'<li><a href="{e(it["url"])}">{e(it["name"])}</a><br>{money(it["price"])}</li>' for it in sub)
+                  + f'</ol>» <a href="#{cid(c)}">More {e(c)} Top Sellers</a></div></div>\n')
+
+    page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
+    for k, v in {'__TITLE__': e(art['title']), '__TABS__': tabs, '__SEARCHCATS__': searchcats, '__BROWSE__': browse,
+                 '__MORE__': more, '__STORIES__': stories, '__HOT__': hot, '__TODAY__': today}.items():
+        page = page.replace(k, v)
+    page = page.replace('<body>', '<body id="top">', 1)
+    open(f'{d}/{DATA_SLUG}.html', 'w', encoding='utf-8').write(page)
