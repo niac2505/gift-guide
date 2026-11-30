@@ -144,7 +144,7 @@ def build_amazon(out, data):
     for c in cats:
         sub = [it for it in items if it['cat'] == c][:4]
         browse += f'<b>• <a href="#{cid(c)}">{e(c)}</a></b>' + ', '.join(
-            f'<a href="{e(it["url"])}">{e(it["name"].split(" ")[0])}</a>' for it in sub) + '...'
+            f'<a href="{e(it["url"])}">{e(it.get("brand") or it["store"])}</a>' for it in sub) + '...'
     pick = lambda *slugs: ''.join(f'<li><a href="{s}.html">{e(next(a["title"] for a in others if a["slug"] == s))}</a></li>' for s in slugs)
     more = (f'<b>Community</b><ul>{pick("gifts-for-woman-who-wants-nothing")}</ul>'
             f'<b>Gift Services</b><ul>{pick("most-useful-gifts", "best-gifts-for-yourself")}</ul>'
