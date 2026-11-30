@@ -42,9 +42,14 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     side = ''.join(
         f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(a["title"])}</a><br>'
         for a in others)
-    extra_cats = ['Pyjamas', 'Hair Tools!!', 'Lockets', 'Cocottes', 'Jackets', 'Under $50', 'Self-Care', 'For HIM', 'For HER',
-                  'Stocking Stuffers', 'Clearance!!!', 'Gift Cards', 'Candles', 'Cozy Stuff', 'Kitchen', 'Bags', 'Beauty', 'Sale Sale']
-    side += ''.join(f'<a href="#" class="dead" style="color:{"#00f"}">{c}</a><br>' for c in extra_cats)
+    # the shouty extra categories now lead to real gift guides too
+    extra_cats = [('Pyjamas', 'best-gifts-for-yourself'), ('Hair Tools!!', 'best-hair-products-tools-gifts'), ('Lockets', 'gifts-for-fashion-lovers'),
+                  ('Cocottes', 'best-housewarming-home-gifts'), ('Jackets', 'gifts-for-fashion-lovers'), ('Under $50', 'best-luxury-gifts-under-50'),
+                  ('Self-Care', 'best-skincare-tools-devices-gifts'), ('For HIM', 'best-gifts-for-men'), ('For HER', 'best-gifts-for-girlfriend'),
+                  ('Stocking Stuffers', 'elf-cosmetics-holiday-gift-sets'), ('Clearance!!!', 'best-nordstrom-gifts-sale'), ('Gift Cards', 'most-useful-gifts'),
+                  ('Candles', 'best-candle-gifts'), ('Cozy Stuff', 'gifts-for-woman-who-wants-nothing'), ('Kitchen', 'best-housewarming-home-gifts'),
+                  ('Bags', 'best-lululemon-gifts'), ('Beauty', 'best-beauty-makeup-skincare-gifts'), ('Sale Sale', 'best-nordstrom-gifts-sale')]
+    side += ''.join(f'<a href="{h}.html" style="color:{"#00f"}">{c}</a><br>' for c, h in extra_cats)
 
     tiles = []
     colors = ['#00f']   # links blue, text black
@@ -69,9 +74,8 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
             + name + '<br>' + img + f'{price}{badge}'
             + (f'<div class="desc">{e(descs.get(it["name"]))}</div>' if descs.get(it['name']) else '') + '</div>')   # name above the photo, price below, blurb under that
 
-    page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read()
-    page = (page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles))
-            .replace('best-nordstrom-gifts-sale.html', f'{slug}.html'))
+    page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read().replace('best-nordstrom-gifts-sale.html', f'{slug}.html')
+    page = page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles))
     open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
 
     # ---------- product pages ----------
