@@ -172,7 +172,7 @@ def build_amazon(out, data):
 
     page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
     for k, v in {'__TITLE__': e(art['title']), '__TABS__': tabs, '__SEARCHCATS__': searchcats, '__BROWSE__': browse,
-                 '__MORE__': more, '__STORIES__': stories, '__HOT__': hot, '__TODAY__': today}.items():
+                 '__MORE__': more, '__GUIDES__': '<br>'.join(f'<a href="{e(a["slug"])}.html">{e(a["title"])}</a>' for a in others), '__STORIES__': stories, '__HOT__': hot, '__TODAY__': today}.items():
         page = page.replace(k, v)
     page = page.replace('<body>', '<body id="top">', 1)
     open(f'{d}/{DATA_SLUG}.html', 'w', encoding='utf-8').write(page)
