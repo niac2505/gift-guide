@@ -106,7 +106,7 @@ const rnd = a => a[Math.floor(Math.random() * a.length)];
 let opened = 0;
 
 function ad(kind) {
-  if (document.querySelectorAll('.ad').length >= 7) return;      // cap so the page stays (barely) usable
+  if (document.querySelectorAll('.ad').length >= 4) return;      // never more than 4 pop-ups at once
   const it = rnd(ITEMS), el = document.createElement('div');
   el.className = 'ad' + (Math.random() < .35 ? ' flash' : '');
   const pct = 30 + Math.floor(Math.random() * 55);
@@ -127,13 +127,8 @@ function ad(kind) {
   const close = ev => {
     ev.stopPropagation();
     el.remove();
-    if (Math.random() < .3) setTimeout(() => ad(), 400);           // closing one sometimes opens another
   };
   const x = el.querySelector('.x');
-  let dodged = false;
-  x.addEventListener('mouseenter', () => {                         // the close button runs away the first time
-    if (!dodged && Math.random() < .5) { dodged = true; el.style.left = Math.max(5, Math.random() * (innerWidth - 320)) + 'px'; }
-  });
   x.addEventListener('click', close);
   el.querySelectorAll('.nothx').forEach(n => n.addEventListener('click', close));
   el.querySelectorAll('a[href="#"], button:not(.x)').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ad(); }));
@@ -145,11 +140,8 @@ const veil = document.getElementById('veil'), modal = document.getElementById('m
 function showModal() { veil.style.display = modal.style.display = 'block'; }
 function hideModal() { veil.style.display = modal.style.display = 'none'; }
 setTimeout(showModal, 3500);
-let mxTries = 0;
-document.getElementById('mx').addEventListener('click', () => {    // "close" takes three tries
-  if (++mxTries < 3) { modal.style.left = (30 + Math.random() * 40) + '%'; modal.style.top = (35 + Math.random() * 30) + '%'; return; }
-  hideModal(); setTimeout(() => ad('winner'), 800);
-});
+document.getElementById('mx').addEventListener('click', hideModal);   // "close" (and clicking outside) always works
+veil.addEventListener('click', hideModal);
 document.getElementById('mno').addEventListener('click', () => { hideModal(); setTimeout(() => ad('also'), 600); });
 document.getElementById('myes').addEventListener('click', () => { modal.querySelector('p').innerHTML = '<b>Almost there!</b> Please confirm your email by entering it again:'; });
 
