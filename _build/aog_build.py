@@ -177,7 +177,8 @@ def build_amazon(out, data):
                     f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
                     f'{e(it["desc"])}</div>\n')
 
-    hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{e(it["store"])}</li>' for it in items[:3])
+    quips = ['Your group chat bought it last year', 'Sold out by the time you read this', 'Just like the one you already own']
+    hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{q}</li>' for it, q in zip(items[:3], quips))
     today = ''
     for c in cats[:3]:
         sub = [it for it in items if it['cat'] == c][:3]
