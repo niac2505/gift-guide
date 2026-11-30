@@ -9,7 +9,7 @@ def item(i):
     return f'<li>{name}<br>\n{e(i["desc"])}</li>' if i.get('desc') else f'<li>{name}</li>'
 os.makedirs(f'{out}/refinery29',exist_ok=True)
 # home
-links='\n'.join(f'<li><a href="{h}">{t}</a></li>' for h,t in [('refinery29/the-art-of-giving.html','Refinery29'),('page-2/index.html','Vogue Gifts Under $100'),('page-3/index.html','Forbes Holiday Gift Guide'),('page-4/index.html','The Atlantic Gift Guide'),('page-5/index.html','The Strategist Gift Hall of Fame')])
+links='\n'.join(f'<li><a href="{h}">{t}</a></li>' for h,t in [('refinery29/the-art-of-giving.html','Refinery29'),('page-2/index.html','Vogue Gifts Under $100'),('page-3/index.html','Forbes Holiday Gift Guide'),('page-4/index.html','The Atlantic Gift Guide'),('page-5/index.html','The Strategist Gift Hall of Fame'),('art-of-gifting/the-art-of-giving.html','The Art of Gifting')])
 open(f'{out}/index.html','w').write(page('Home',f'<h1>Home</h1>\n<ul>\n{links}\n</ul>',0))
 # page 2 is the Vogue collage (built from _build/page2_template.html)
 _t=os.path.join(os.path.dirname(os.path.abspath(__file__)),'page2_template.html')
@@ -129,4 +129,8 @@ for a in data:
                 flush(); b.append(f'<p>{e(v)}</p>' if k=='p' else f'<h2>{e(v)}</h2>')
         flush()
     open(f'{out}/refinery29/{a["slug"]}.html','w').write(page(a['title'],'\n'.join(b),1))
+# "The Art of Gifting": an exact copy of the Refinery29 section (hub, 29 articles, product pages), in its own folder
+import shutil
+shutil.rmtree(f'{out}/art-of-gifting',ignore_errors=True)
+shutil.copytree(f'{out}/refinery29',f'{out}/art-of-gifting')
 print(len(data),'articles')
