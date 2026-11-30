@@ -48,7 +48,7 @@ def build(out, data):
         c = rnd.choice(colors)
         badge = f'<span class="badge">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
         wp = was_price(it['name'], it['price'])
-        price = f'<span class="price" style="font-size:{rnd.choice([14,16,19,23,27])}px">{money(it["price"])}</span>'
+        price = f'<span class="price">{money(it["price"])}</span>'
         if wp and rnd.random() < .7:
             price = f'<s class="was">{money(wp)}</s> ' + price
         tilt = rnd.choice([0, 0, 0, -2, 2, -1, 1])
@@ -56,14 +56,14 @@ def build(out, data):
         mt = rnd.choice([-14, -8, 0, 0, 6, 12])
         title_first = rnd.random() < .5
         img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
-        name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c};font-size:{fs}px">{e(it["name"])}</a>'
+        name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
         tiles.append(
             f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
             + (name + '<br>' + img if title_first else img + '<br>' + name) + f'<br>{price}{badge}</div>')
         # stray "links that lead to other things" sprinkled between products
         if rnd.random() < .35:
             o = rnd.choice(others)
-            tiles.append(f'<a class="stray" href="{e(o["slug"])}.html" style="color:{rnd.choice(colors)};font-size:{rnd.choice([12,14,18,22])}px">» {e(o["title"][:40])}…</a>')
+            tiles.append(f'<a class="stray" href="{e(o["slug"])}.html" style="color:{rnd.choice(colors)}">» {e(o["title"][:40])}…</a>')
 
     page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read()
     page = (page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles)))
