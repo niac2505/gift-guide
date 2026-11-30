@@ -3,7 +3,7 @@ out=sys.argv[1]
 data=[a for a in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data.json'))) if a['slug'] not in ('thoughtful-holiday-gift-quiz','thoughtful-holiday-gifts')]
 e=lambda s: html.escape(s or '', quote=True)
 def page(title, body, depth):
-    return f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{e(title)}</title>\n</head>\n<body marginwidth="18" marginheight="18">\n{body}\n</body>\n</html>\n'
+    return f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<title>{e(title)}</title>\n</head>\n<body marginwidth="20" marginheight="20">\n{body}\n</body>\n</html>\n'
 def item(i):
     name=f'<a href="{e(i["url"])}">{e(i["name"])}</a>' if i.get('url') else e(i['name'])
     return f'<li>{name}<br>\n{e(i["desc"])}</li>' if i.get('desc') else f'<li>{name}</li>'

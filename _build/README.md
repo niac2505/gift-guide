@@ -15,7 +15,7 @@ This regenerates `index.html`, `page-2`…`page-5`, and everything in `refinery2
 - `data.json`: titles, intros and item lists for the 29 Refinery29 articles (scraped from refinery29.com/en-us/the-art-of-giving on 2026-11-18).
 - `products/<article-slug>/NN.txt`: one text file per product, where `NN` is the item's position in that article's list (01 = first item).
 
-Site rules: no CSS, no JavaScript, no images. Margins are set with `<body marginwidth="18" marginheight="18">`. No "Source" links.
+Site rules: no CSS, no JavaScript, no images. Margins are set with `<body marginwidth="20" marginheight="20">`. No "Source" links.
 
 ## Product pages: status
 
