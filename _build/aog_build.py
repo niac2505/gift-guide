@@ -156,7 +156,7 @@ def build_amazon(out, data):
     for n, it in enumerate(items):
         anchor = f' id="{cid(it["cat"])}"' if it['cat'] not in seen else ''
         seen.add(it['cat'])
-        side = ' r' if n % 2 else ''
+        side = ''   # every photo on the left
         stories += (f'<div class="story{side}"{anchor}><a class="cat" href="#{cid(it["cat"])}">In {e(it["cat"])}</a>'
                     f'<h3><a href="{e(it["url"])}">{e(it["name"])}</a></h3>'
                     f'<a href="{e(it["url"])}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
