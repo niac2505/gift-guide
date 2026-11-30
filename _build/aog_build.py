@@ -138,17 +138,23 @@ def build_amazon(out, data):
     os.makedirs(f'{d}/data', exist_ok=True)
     for n, it in enumerate(items, 1):
         it['page'] = f'data/{n:02d}.html'
+    tpl = open(os.path.join(B, 'aog_listing_template.html'), encoding='utf-8').read()
+    rnd = random.Random(1999)
     for n, it in enumerate(items, 1):
-        prev_ = items[n - 2]['page'][5:] if n > 1 else None
-        next_ = items[n]['page'][5:] if n < len(items) else None
-        nav = ' | '.join(x for x in [f'<a href="{prev_}">Previous</a>' if prev_ else '', f'<a href="../{DATA_SLUG}.html">Back</a>',
-                                     f'<a href="{next_}">Next</a>' if next_ else ''] if x)
-        open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(
-            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(it["name"])}</title>'
-            '<style>body{margin:20px;background:#fff;color:#000}a{color:#00f}body *{font-size:16px!important}'
-            'img{display:block;width:150px;height:150px;object-fit:contain;object-position:left top;margin:10px 0;filter:brightness(1.12) contrast(1.08)}p{max-width:600px}</style></head><body>'
-            f'{nav}<p><b>{e(it["name"])}</b></p><img src="{e(lo(it["img"], 150))}" alt="{e(it["name"])}">'
-            f'<p>{money(it["price"])}</p><p>{e(it["desc"])}</p><p><a href="{e(it["url"])}">Buy</a></p></body></html>\n')
+        prev_ = f'<a href="{items[n - 2]["page"][5:]}">&lt; prev</a>' if n > 1 else ''
+        next_ = f'<a href="{items[n]["page"][5:]}">next &gt;</a>' if n < len(items) else ''
+        posted = rnd.choice(['2 days ago', '5 days ago', '9 days ago', '3 weeks ago', 'a month ago', '4 months ago'])
+        updated = rnd.choice(['about an hour ago', 'about 18 hours ago', 'yesterday', '3 days ago'])
+        page = tpl
+        for k, v in {'__NAME__': e(it['name']), '__PRICE__': money(it['price']), '__STORE__': e(it['store']),
+                     '__BRAND__': e(html.unescape(it.get('brand') or it['store'])), '__CATLOW__': e(it['cat'].lower()),
+                     '__CATID__': 'cat-' + re.sub(r'[^a-z]+', '-', it['cat'].lower()).strip('-'),
+                     '__IMG__': e(lo(it['img'], 260)), '__THUMB__': e(lo(it['img'], 60)), '__URL__': e(it['url']),
+                     '__DESC__': e(it['desc']), '__POSTED__': posted, '__UPDATED__': updated,
+                     '__PID__': str(rnd.randint(7900000000, 7999999999)), '__PREV__': prev_, '__NEXT__': next_,
+                     '__DATA__': DATA_SLUG}.items():
+            page = page.replace(k, v)
+        open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(page)
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
