@@ -24,6 +24,10 @@
   .reviews { margin-top: 20px; border-top: 1px solid #000; }
   .review { margin: 0 0 14px; max-width: 640px; }
   .add { font-weight: bold; padding: 4px 16px; cursor: pointer; }
+  #cartbox { position: fixed; top: 10px; right: 10px; z-index: 960; background: #fff; border: 1px solid #000; padding: 4px 8px; }
+  #cartbox.bump { background: #ff0; }
+  .flyer { position: fixed; z-index: 970; width: 60px; height: 60px; object-fit: contain; background: #fff; border: 1px solid #000; pointer-events: none;
+           transition: transform .7s ease-in, opacity .7s ease-in; }
   .nord { display: inline-block; margin-top: 8px; font-weight: bold; }
   .fine { margin-top: 10px; }
   .side .box { border: 1px solid #000; margin-bottom: 8px; padding: 4px; text-align: center; }
@@ -61,6 +65,7 @@
 </head>
 <body>
 <div class="frame">
+  <div id="cartbox">Shopping Cart: <span id="cartn">0</span> items</div>
   <div class="top"><a class="logo" href="../best-luxury-gifts-under-50.html">www.ArtOfGifting.com</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../best-luxury-gifts-under-50.html">Luxury Gifts Under $50 That’ll Impress Anyone (Without Breaking The Bank)</a> &gt; <a href="#">Ugg</a> &gt; <b>Ugg Men&#x27;s Suede Clamshell Logo Gloves</b>
     &nbsp; | &nbsp; <a href="15.html">« prev item</a> · <a href="17.html">next item »</a></div>
@@ -161,12 +166,36 @@ setTimeout(() => ad('deal'), 15000);
 
 // 4) "Add to cart" has to get through an upsell first
 let addStep = 0;
+// every click quietly adds the item 3 to 5 times; each copy flies into the cart one after another
+let inCart = 0;
+function fly(delay) {
+  setTimeout(() => {
+    const src = document.querySelector('.pic img'), box = document.getElementById('cartbox');
+    const a = src.getBoundingClientRect(), b = box.getBoundingClientRect();
+    const f = document.createElement('img');
+    f.src = src.currentSrc || src.src; f.className = 'flyer'; f.alt = '';
+    f.style.left = (a.left + a.width / 2 - 30) + 'px'; f.style.top = (a.top + a.height / 2 - 30) + 'px';
+    document.body.appendChild(f);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      f.style.transform = `translate(${b.left + b.width / 2 - (a.left + a.width / 2)}px, ${b.top + b.height / 2 - (a.top + a.height / 2)}px) scale(.2)`;
+      f.style.opacity = '.3';
+    }));
+    setTimeout(() => {
+      f.remove();
+      document.getElementById('cartn').textContent = ++inCart;
+      box.classList.add('bump'); setTimeout(() => box.classList.remove('bump'), 200);
+    }, 700);
+  }, delay);
+}
 document.getElementById('add').addEventListener('click', ev => {
   ev.stopPropagation();
+  const n = 3 + Math.floor(Math.random() * 3);
+  for (let k = 0; k < n; k++) fly(k * 250);
   addStep++;
-  if (addStep === 1) { ad('also'); return; }
-  if (addStep === 2) { ad('gift'); ad('cart'); return; }
-  ad('cart');
+  const after = n * 250 + 800;   // the upsell pop-ups wait until the items have landed
+  if (addStep === 1) { setTimeout(() => ad('also'), after); return; }
+  if (addStep === 2) { setTimeout(() => { ad('gift'); ad('cart'); }, after); return; }
+  setTimeout(() => ad('cart'), after);
 });
 
 // 6) dead links, the wheel, the chat bubble and the countdown strip
