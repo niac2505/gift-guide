@@ -52,8 +52,8 @@ def build(out, data):
         if wp and rnd.random() < .7:
             price = f'<s class="was">{money(wp)}</s> ' + price
         tilt = rnd.choice([0, 0, 0, -2, 2, -1, 1])
-        ml = rnd.choice([-18, -10, -4, 0, 4, 8])
-        mt = rnd.choice([-14, -8, 0, 0, 6, 12])
+        ml = rnd.choice([0, 0, 2, 4])          # no negative margins, so nothing slides over the text
+        mt = rnd.choice([0, 2, 6, 10])
         title_first = rnd.random() < .5
         img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
         name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
