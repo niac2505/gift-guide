@@ -60,10 +60,6 @@ def build(out, data):
         tiles.append(
             f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
             + name + '<br>' + img + f'{price}{badge}</div>')   # name above the photo, price below
-        # stray "links that lead to other things" sprinkled between products
-        if rnd.random() < .35:
-            o = rnd.choice(others)
-            tiles.append(f'<a class="stray" href="{e(o["slug"])}.html" style="color:{rnd.choice(colors)}">» {e(o["title"][:40])}…</a>')
 
     page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read()
     page = (page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles)))
