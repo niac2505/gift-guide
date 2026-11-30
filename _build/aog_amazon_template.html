@@ -20,6 +20,7 @@
   .box { border: 1px solid #000; margin-bottom: 12px; }
   .box h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold; }
   .box .in { padding: 10px; }
+  .search select, .search input { display: block; max-width: 100%; box-sizing: border-box; margin-bottom: 10px; }   /* 10px between the search controls */
   .box ul, .box ol { margin: 4px 0; padding-left: 20px; }
   .browse b { display: block; margin-top: 6px; }
   .welcome { margin-bottom: 10px; }
@@ -33,8 +34,8 @@
 <body>
 <div class="cols">
   <div>
-    <div class="box"><h4>SEARCH</h4><div class="in">
-      <select><option>All Products</option>__SEARCHCATS__</select><br>
+    <div class="box search"><h4>SEARCH</h4><div class="in">
+      <select><option>All Products</option>__SEARCHCATS__</select>
       <input id="q" size="16"> <button id="go">Go!</button>
     </div></div>
     <div class="box browse"><h4>BROWSE</h4><div class="in">__BROWSE__</div></div>

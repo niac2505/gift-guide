@@ -20,6 +20,7 @@
   .box { border: 1px solid #000; margin-bottom: 12px; }
   .box h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold; }
   .box .in { padding: 10px; }
+  .search select, .search input { display: block; max-width: 100%; box-sizing: border-box; margin-bottom: 10px; }   /* 10px between the search controls */
   .box ul, .box ol { margin: 4px 0; padding-left: 20px; }
   .browse b { display: block; margin-top: 6px; }
   .welcome { margin-bottom: 10px; }
@@ -33,8 +34,8 @@
 <body id="top">
 <div class="cols">
   <div>
-    <div class="box"><h4>SEARCH</h4><div class="in">
-      <select><option>All Products</option><option>Beauty</option><option>Wellness</option><option>Fashion</option><option>More Gifts</option></select><br>
+    <div class="box search"><h4>SEARCH</h4><div class="in">
+      <select><option>All Products</option><option>Beauty</option><option>Wellness</option><option>Fashion</option><option>More Gifts</option></select>
       <input id="q" size="16"> <button id="go">Go!</button>
     </div></div>
     <div class="box browse"><h4>BROWSE</h4><div class="in"><b>• <a href="#cat-beauty">Beauty</a></b><a href="data/03.html">Hermès</a>, <a href="data/07.html">Charlotte Tilbury</a>, <a href="data/11.html">Therabody</a>, <a href="data/14.html">Olive &amp; June</a>...<b>• <a href="#cat-wellness">Wellness</a></b><a href="data/05.html">HigherDose</a>...<b>• <a href="#cat-fashion">Fashion</a></b><a href="data/01.html">Cozy Earth</a>, <a href="data/02.html">Coachtopia</a>, <a href="data/04.html">Maeve</a>, <a href="data/06.html">Free People</a>...<b>• <a href="#cat-more-gifts">More Gifts</a></b><a href="data/10.html">In Good Taste</a>, <a href="data/18.html">Calpak</a>...</div></div>
