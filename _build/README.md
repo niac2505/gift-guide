@@ -69,6 +69,6 @@ Section, title, image description, photo credit, writer and buy link for all 55 
 
 Product names, prices, deals, store links and "Read Story" links for all 100 gifts are in `strategist_gifts.json`. Every product photo is replaced with a Creative Commons package photo from Flickr (found through Openverse). The 59 photos are in `page-5/images/`, and their credits and licenses are in `package_photos.json` and listed at the bottom of the page. Paste the article's intro paragraphs into `strategist_intro.txt`, then rebuild. On scroll, each photo falls out of the page and piles up at the bottom of the screen, using Matter.js from cdnjs.
 
-## The Art of Gifting: Luxury Gifts Under $50 ("tactics pile up")
+## The Art of Gifting: store-style pages
 
-`art-of-gifting/best-luxury-gifts-under-50.html` starts as a plain list (name, photo, price; items and prices in `luxury_items.json`). `aog_tactics_template.html` then adds one marketing tactic every 6 seconds or every 400px scrolled (crossed-out prices, scarcity, social proof, countdowns, reviews, and so on). The "original" prices are made up, since that's how anchoring works.
+`aog_build.py` turns two Art of Gifting articles into cluttered old-web store pages, each with its own pop-up-heavy product pages: the Nordstrom article (`nordstrom_items.json`, product pages in `art-of-gifting/nordstrom/`) and Luxury Gifts Under $50 (`luxury_items.json`, product pages in `art-of-gifting/luxury/`). The Luxury "original" prices are invented, since the source has no sale prices.
