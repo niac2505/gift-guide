@@ -137,4 +137,5 @@ shutil.copytree(f'{out}/refinery29',f'{out}/art-of-gifting')
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import aog_build
 aog_build.build(out,data)
+aog_build.build_tactics(out,data)
 print(len(data),'articles')

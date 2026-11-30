@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__ - ArtOfGifting.com</title>
+<style>
+  /* Bare-bones, arngren.net style: browser default font, black text, blue links, white background. */
+  body { margin: 20px; background: #fff; color: #000; }
+  a { color: #00f; }
+  /* every piece of text the same: default size, normal weight, no capitals */
+  button, select, input { font-family: inherit; }
+  body *, button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
+  .top { text-align: center; }
+  .cols { display: grid; grid-template-columns: 240px 1fr; gap: 14px; }
+  .side { line-height: 1.2; }
+  h1 { margin: 4px 0; color: #000; }
+  .jumble { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 8px; align-items: start; line-height: 1.1; }   /* about 5 per row */
+  .tile { position: relative; padding: 2px; min-width: 0; }
+  .tile img { display: block; max-width: 100%; object-fit: contain; }
+  .tn { text-decoration: underline; }
+  .blink { animation: blink .8s steps(1) infinite; } @keyframes blink { 50% { visibility: hidden; } }
+  #banners div { margin: 2px 0; }
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="the-art-of-giving.html">www.ArtOfGifting.com</a>
+</div>
+<div class="cols">
+  <div class="side">
+    Gift guides<br>
+    __SIDE__
+    <div id="sidedeals"></div>
+  </div>
+  <div>
+    <h1>__TITLE__</h1>
+    <div id="banners"></div>
+    <div class="jumble">
+__TILES__
+    </div>
+  </div>
+</div>
+<script>
+// ===== Tactics pile up =====
+// The page opens as a plain list: name, photo, price. Every few seconds (or every bit of scrolling)
+// one more marketing tactic is layered onto every product, until the plain list has become a pushy store.
+const tiles = [...document.querySelectorAll('.tile')];
+const banners = document.getElementById('banners');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const names = tiles.map(t => t.querySelector('.tn').textContent);
+const line = (t, html, cls) => { const d = document.createElement('div'); d.innerHTML = html; if (cls) d.className = cls; t.querySelector('.tac').appendChild(d); return d; };
+const banner = html => { const d = document.createElement('div'); d.innerHTML = html; banners.appendChild(d); return d; };
+const some = (frac) => tiles.filter(() => Math.random() < frac);
+const mmss = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+const cities = ['Houston, TX', 'Columbus, OH', 'Tampa, FL', 'Fresno, CA', 'Queens, NY', 'Boise, ID', 'Omaha, NE', 'Portland, OR', 'Raleigh, NC', 'Tucson, AZ'];
+
+const stages = [
+  // 1. anchoring: a higher "original" price, crossed out
+  () => tiles.forEach(t => { if (t.dataset.was) t.querySelector('.price').insertAdjacentHTML('beforebegin', `<s>${t.dataset.was}</s> `); }),
+  // 2. the discount, shouted
+  () => tiles.forEach(t => { if (t.dataset.pct) t.querySelector('.tn').insertAdjacentText('afterbegin', `${t.dataset.pct}% OFF! `); }),
+  // 3. scarcity
+  () => tiles.forEach(t => {
+    let n = R(2, 9); const d = line(t, `Only <span>${n}</span> left!`);
+    setInterval(() => { if (n > 1 && Math.random() < .3) d.querySelector('span').textContent = --n; }, 4000);
+  }),
+  // 4. social proof
+  () => tiles.forEach(t => { const d = line(t, `<span>${R(4, 60)}</span> people are looking at this`); setInterval(() => d.querySelector('span').textContent = R(4, 60), R(2000, 4000)); }),
+  // 5. labels
+  () => some(.4).forEach(t => line(t, pick(['Bestseller', '#1 Gift', 'Staff pick', 'Most wished for', 'Trending', 'Selling fast']))),
+  // 6. urgency
+  () => tiles.forEach(t => { let s = R(60, 900); const d = line(t, `Sale ends in <span>${mmss(s)}</span>`); setInterval(() => { s = s <= 0 ? R(300, 900) : s - 1; d.querySelector('span').textContent = mmss(s); }, 1000); }),
+  // 7. somebody just bought it
+  () => { const d = banner(''); const tick = () => d.textContent = `Someone in ${pick(cities)} just bought ${pick(names)}`; tick(); setInterval(tick, 3500); },
+  // 8. reviews
+  () => tiles.forEach(t => line(t, `★★★★${Math.random() < .5 ? '★' : '☆'} (${R(40, 3000).toLocaleString()} reviews)`)),
+  // 9. free-shipping threshold
+  () => banner(`FREE SHIPPING on orders over $49.99! Add <span>$${R(5, 40)}.${R(10, 99)}</span> more to qualify!`),
+  // 10. fake personalization
+  () => some(.35).forEach(t => line(t, pick(['Picked just for you', `Because you viewed ${pick(names)}`, 'Recommended for you', 'You might also love this']))),
+  // 11. new / hot, blinking
+  () => some(.4).forEach(t => t.querySelector('.tn').insertAdjacentHTML('beforebegin', `<span class="blink">${pick(['NEW!', 'HOT!', 'LAST CHANCE!'])}</span> `)),
+  // 12. the sidebar turns into deals too
+  () => { document.getElementById('sidedeals').innerHTML = '<br>Hot deals!!!<br>' + ['Under $50', 'Last-minute gifts', 'Stocking stuffers', 'Clearance!!!', 'Gifts for HIM', 'Gifts for HER', 'Gift cards'].map(c => `<a href="#">${c}</a>`).join('<br>'); },
+  // 13. bundles
+  () => some(.4).forEach(t => line(t, `Frequently bought together with ${pick(names)}`)),
+  // 14. the cart, nudging
+  () => { const d = banner(''); let n = 0; const tick = () => { n++; d.textContent = `You have ${n} item${n > 1 ? 's' : ''} in your cart. Complete your order before they sell out!`; }; tick(); setInterval(tick, 9000); },
+  // 15. more urgency
+  () => banner('<span class="blink">TODAY ONLY:</span> extra 10% off with code GIFTGIFTGIFT'),
+  // 16. price "drops" every few seconds
+  () => tiles.forEach(t => { const p = t.querySelector('.price'); const base = parseFloat(p.textContent.replace(/[$,]/g, '')); setInterval(() => { if (Math.random() < .25) { p.textContent = '$' + (base * (0.88 + Math.random() * .1)).toFixed(2) + ' PRICE DROP!'; } }, 5000); }),
+  // 17. limit, as if demand were too high
+  () => some(.5).forEach(t => line(t, `Limit ${R(1, 3)} per customer`)),
+  // 18. one more push
+  () => banner(`${R(200, 900)} people bought a gift in the last hour. Don't be the one who forgot.`)
+];
+
+let stage = 0;
+function next() { if (stage < stages.length) stages[stage++](); }
+const STEP_MS = 6000, STEP_PX = 400;   // one more tactic every 6 seconds, or every 400px scrolled
+setInterval(next, STEP_MS);
+let scrolled = 0, lastY = scrollY;
+addEventListener('scroll', () => { scrolled += Math.abs(scrollY - lastY); lastY = scrollY; while (scrolled >= STEP_PX) { scrolled -= STEP_PX; next(); } }, { passive: true });
+
+// dead links bounce you somewhere random on the page instead of doing anything
+document.addEventListener('click', ev => { const a = ev.target.closest('a[href="#"]'); if (a) { ev.preventDefault(); scrollTo({ top: Math.random() * document.body.scrollHeight }); } });
+</script>
+</body>
+</html>
