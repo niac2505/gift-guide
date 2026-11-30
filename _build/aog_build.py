@@ -146,7 +146,7 @@ def build_amazon(out, data):
         open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(
             f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(it["name"])}</title>'
             '<style>body{margin:20px;background:#fff;color:#000}a{color:#00f}body *{font-size:16px!important}'
-            'img{display:block;width:150px;height:150px;object-fit:contain;object-position:left top;margin:10px 0}p{max-width:600px}</style></head><body>'
+            'img{display:block;width:150px;height:150px;object-fit:contain;object-position:left top;margin:10px 0;filter:brightness(1.12) contrast(1.08)}p{max-width:600px}</style></head><body>'
             f'{nav}<p><b>{e(it["name"])}</b></p><img src="{e(lo(it["img"], 150))}" alt="{e(it["name"])}">'
             f'<p>{money(it["price"])}</p><p>{e(it["desc"])}</p><p><a href="{e(it["url"])}">Buy</a></p></body></html>\n')
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
