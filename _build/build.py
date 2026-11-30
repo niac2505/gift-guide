@@ -133,6 +133,15 @@ for a in data:
 import shutil
 shutil.rmtree(f'{out}/art-of-gifting',ignore_errors=True)
 shutil.copytree(f'{out}/refinery29',f'{out}/art-of-gifting')
+# the Art of Gifting copy says what it is testing, right under the intro
+_hub=f'{out}/art-of-gifting/the-art-of-giving.html'
+_t=open(_hub,encoding='utf-8').read()
+_note=('<p>About this test: this copy of the guide pushes the same gift picks in a web 1.0 direction. '
+       'The editorial polish is stripped away (default fonts, blue links, thin black boxes), while the tactics early shopping sites used '
+       'to keep you buying pile up: pop-ups, countdown timers, "only 7 left!", glowing reviews, upsells, and links that send you somewhere else. '
+       'The question is how much of a gift guide\'s pull comes from its design and marketing rather than from the gifts themselves.</p>')
+assert 'it’s an art form.</p>' in _t
+open(_hub,'w',encoding='utf-8').write(_t.replace('it’s an art form.</p>','it’s an art form.</p>\n'+_note,1))
 # ...then the Nordstrom article becomes a cluttered old-web store, with annoying product pages (see aog_build.py)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import aog_build
