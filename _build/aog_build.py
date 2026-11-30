@@ -31,6 +31,7 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     d = f'{out}/art-of-gifting'
     os.makedirs(f'{d}/{folder}', exist_ok=True)
     rnd = random.Random(seed)
+    descs = {x['name']: x.get('desc', '') for x in art['items']}   # the article's blurb for each item, if it had one
 
     def was_for(it):
         if invent_was:      # no sale in the source: invent an "original" price (the anchoring tactic itself)
@@ -65,7 +66,8 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
         name = f'<a href="{folder}/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
         tiles.append(
             f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
-            + name + '<br>' + img + f'{price}{badge}</div>')   # name above the photo, price below
+            + name + '<br>' + img + f'{price}{badge}'
+            + (f'<div class="desc">{e(descs.get(it["name"]))}</div>' if descs.get(it['name']) else '') + '</div>')   # name above the photo, price below, blurb under that
 
     page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read()
     page = (page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles))
@@ -89,7 +91,7 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
         page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it.get('brand') or ''))
                 .replace('__IMG__', e(lo(it["img"], 150))).replace('__PRICE__', money(it['price']))
                 .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
-                .replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__ITEMS__', pdata)
+                .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__ITEMS__', pdata)
                 .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
         open(f'{d}/{folder}/{i:02d}.html', 'w', encoding='utf-8').write(page)
 
