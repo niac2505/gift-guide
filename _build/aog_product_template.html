@@ -21,6 +21,8 @@
   .price { color: #000; font-weight: bold; }
   .save { color: #000; font-weight: bold; }
   .opts { margin: 10px 0; line-height: 2; }
+  .reviews { margin-top: 20px; border-top: 1px solid #000; }
+  .review { margin: 0 0 14px; max-width: 640px; }
   .add { font-weight: bold; padding: 4px 16px; cursor: pointer; }
   .nord { display: inline-block; margin-top: 8px; font-weight: bold; }
   .fine { margin-top: 10px; }
@@ -70,13 +72,10 @@
     <div>
       <div class="brand">__BRAND__</div>
       <h1>__NAME__</h1>
-      <div>★★★★☆ (__REVIEWS__ reviews)</div>
+      <div>★★★★☆ <a href="#reviews">(__REVIEWS__ reviews)</a></div>
       <p>Was <s>__WAS__</s> &nbsp; <span class="price">__PRICE__</span> &nbsp; <span class="save blink">SALE!</span></p>
       __DESC__
       <div class="opts">
-        Color: <select><option>Select a color...</option><option>As shown</option><option>As shown (alternate)</option><option>Surprise me!</option></select><br>
-        Size: <select><option>Select size...</option><option>S</option><option>M</option><option>L</option><option>One Size</option><option>Not sure</option></select>
-        <a href="#" >size chart</a><br>
         Qty: <select><option>1</option><option>2</option><option>3</option><option>10</option></select>
         <label ><input type="checkbox" checked> Add gift protection plan ($14.99)</label><br>
         <label ><input type="checkbox" checked> Sign me up for 6 daily newsletters</label>
@@ -93,6 +92,7 @@
     </div>
   </div>
   <div class="recs"><h3>Customers who looked at this also looked at:</h3>__RECS__</div>
+  <div class="reviews" id="reviews"><h3>Customer Reviews</h3>__REVIEWLIST__</div>
 </div>
 
 <div id="veil"></div>

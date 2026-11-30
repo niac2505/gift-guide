@@ -23,6 +23,35 @@ def was_price(name, price):
     return float(price) / (1 - int(m.group(1)) / 100)
 
 
+# made-up, over-the-top customer reviews for the fake store's product pages
+REVIEW_POOL = [
+    ('Changed my life. Literally.', 'I was a different person before this arrived. Worse. Sadder. My therapist says I don\'t need her anymore.'),
+    ('Bought 11', 'One for everyone I know, two for me, and one for the mail carrier who saw me carrying the other ten.'),
+    ('My family finally respects me', 'Gave this at Thanksgiving. My uncle cried. My aunt cried. The dog cried. Nobody talked about politics.'),
+    ('10/10 would panic-buy again', 'Saw "only 7 left!", blacked out, woke up with three of these in my cart. Zero regrets. Some regrets.'),
+    ('Better than my wedding', 'My spouse asked which day was happier. I hesitated. We are in counseling now, but the counselor also bought one.'),
+    ('It came in a box', 'And the box was SO nice. I kept the box. I gave away the gift. I keep the box by my bed.'),
+    ('Exactly like the photo', 'Unbelievable. It looks just like the picture. Five stars just for that, honestly.'),
+    ('Everyone at work is jealous', 'Brought it to the office. Three people asked where I got it. I said "a website." They were stunned.'),
+    ('Works great so far', 'Haven\'t opened it yet but I can tell. You just know.'),
+    ('Arrived in 2-3 business weeks', 'Worth every single one of those weeks. I have never been so excited to check a tracking number 40 times a day.'),
+    ('The gift that keeps on giving', 'Gave it to my sister. She regifted it to me for my birthday. I regifted it back. Best holiday tradition ever.'),
+    ('Better than therapy', 'Cheaper too, if you don\'t count the gift protection plan, the newsletters, or the second one I bought.'),
+    ('Influencer-approved (me)', 'I have 212 followers and all of them need this. I told them. Most of them unfollowed, but the ones who stayed get it.'),
+    ('Is it a gift? Is it a lifestyle?', 'Yes.'),
+    ('Wish I could give 6 stars', 'The site wouldn\'t let me so I gave 4. Please read this as 6.'),
+]
+REVIEWERS = ['GiftGuru_99', 'Brenda (Ohio)', 'xXshopaholicXx', 'A Verified Buyer', 'mom of 4', 'Kevin', 'TotallyRealCustomer', 'Deb in Accounting', 'holidayhero2001', 'J.', 'Someone\'s Aunt', 'gifted_and_talented']
+
+def review_html(rnd):
+    out = ''
+    for (title, body), who in zip(rnd.sample(REVIEW_POOL, 5), rnd.sample(REVIEWERS, 5)):
+        stars = rnd.choice(['★★★★★', '★★★★★', '★★★★☆'])
+        out += (f'<div class="review">{stars} <b>{e(title)}</b><br>By {e(who)}, {rnd.randint(1, 28)} days ago &nbsp;|&nbsp; '
+                f'{rnd.randint(3, 900)} people found this helpful<br>{e(body)}</div>')
+    return out
+
+
 def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     """One cluttered old-web store page for an article, plus an annoying product page per item."""
     items = json.load(open(os.path.join(B, items_file), encoding='utf-8'))
@@ -95,7 +124,7 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
         page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it.get('brand') or ''))
                 .replace('__IMG__', e(lo(it["img"], 150))).replace('__PRICE__', money(it['price']))
                 .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
-                .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__ITEMS__', pdata)
+                .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__REVIEWLIST__', review_html(rnd)).replace('__ITEMS__', pdata)
                 .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
         open(f'{d}/{folder}/{i:02d}.html', 'w', encoding='utf-8').write(page)
 
