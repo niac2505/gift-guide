@@ -7,7 +7,8 @@
   /* Bare-bones, arngren.net style: browser default font, black text, blue links, white background. */
   body { margin: 4px 4px 50px; background: #fff; color: #000; }
   a { color: #00f; }
-  h1, h2, h3, h5, small, big, button, select, input { font-size: 1em; }   /* every piece of text at the default size */   /* links blue, everything else black, browser default font */
+  /* every piece of text the same: default size, normal weight, no capitals */
+  body *, button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
   .top { text-align: center; }
   .top .logo { font-weight: bold; }
   .crumbs { margin: 4px 0; }
