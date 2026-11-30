@@ -29,15 +29,17 @@
   .main { padding: 6px; }
   h1 { margin: 2px 0 4px; font: bold 21px Georgia, serif; color: #c00; text-decoration: underline; }
   .hdr2 { font: bold 13px Arial; color: #060; }
-  .jumble { line-height: 1.05; }
-  .tile { display: inline-block; vertical-align: top; position: relative; padding: 2px; }
-  .tile img { display: block; border: 1px solid #ccc; background: #fff; object-fit: contain; }
+  /* packed like a scrapbook: columns fill top-to-bottom with no row gaps, tiles nudge into each other */
+  .jumble { line-height: 1.05; column-width: 125px; column-gap: 2px; margin-top: 6px; }
+  .tile { display: inline-block; width: 100% !important; position: relative; padding: 2px; break-inside: avoid; }
+  .tile img { display: block; max-width: 100%; border: 1px solid #ccc; background: #fff; object-fit: contain; }
+  .tile:nth-child(3n) { background: #ffffd0; } .tile:nth-child(5n) { background: #e8ffe8; } .tile:nth-child(7n) { border: 2px dashed #c00; }
   .tn { font-weight: bold; font-family: Arial; text-decoration: underline; }
   .price { color: #e00; font: bold 16px Arial; }
   .was { color: #777; font-size: 11px; }
   .badge { position: absolute; top: -6px; right: -6px; padding: 1px 5px; font: bold 11px Arial; transform: rotate(8deg); }
   .b1 { background: #ff0; color: #c00; border: 1px solid #c00; } .b2 { background: #c00; color: #ff0; } .b3 { background: #0c0; color: #fff; border-radius: 50%; padding: 6px 4px; }
-  .stray { display: inline-block; font-weight: bold; margin: 4px; vertical-align: top; }
+  .stray { display: block; font-weight: bold; margin: 2px 0; break-inside: avoid; background: #ff0; }
   .foot { text-align: center; padding: 10px; border-top: 2px solid #33337a; font-size: 11px; }
   .badge-cert { display: inline-block; border: 2px solid #036; padding: 4px 8px; margin: 4px; font: bold 11px Arial; color: #036; background: #e8f4ff; }
 </style>
