@@ -33,7 +33,7 @@ def build(out, data):
 
     # ---------- article page ----------
     side = ''.join(
-        f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(re.sub(r"^(The )?", "", a["title"])[:34])}</a><br>'
+        f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(a["title"])}</a><br>'
         for a in others)
     extra_cats = ['Pyjamas', 'Hair Tools!!', 'Lockets', 'Cocottes', 'Jackets', 'Under $50', 'Self-Care', 'For HIM', 'For HER',
                   'Stocking Stuffers', 'Clearance!!!', 'Gift Cards', 'Candles', 'Cozy Stuff', 'Kitchen', 'Bags', 'Beauty', 'Sale Sale']
