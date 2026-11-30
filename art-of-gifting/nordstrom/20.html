@@ -4,79 +4,69 @@
 <meta charset="utf-8">
 <title>25% off Nike Essentials W Barrel Pants - BUY NOW - ArtOfGifting.com</title>
 <style>
-  body { margin: 0; background: #6a6aa8; font: 12px Verdana, Arial, sans-serif; }
-  a { color: #00c; }
-  .frame { max-width: 960px; margin: 0 auto 60px; background: #fff; border: 3px solid #33337a; }
-  .topstrip { display: flex; justify-content: space-between; padding: 3px 8px; background: #ffff66; font: bold italic 13px Arial; color: #c00; }
-  .topstrip a { font: 11px Verdana; margin-left: 6px; }
-  .mast { display: flex; align-items: flex-end; padding: 6px 8px; border-bottom: 3px solid #4a5ad0; }
-  .logo { font: italic bold 34px "Arial Black", Arial; letter-spacing: -2px; color: #222; text-decoration: none; }
-  .logo span { color: #c00; }
-  .tabs { margin-left: auto; display: flex; gap: 3px; }
-  .tabs a { background: #4a5ad0; color: #fff; text-decoration: none; padding: 3px 10px; font: bold 13px Arial; border-radius: 4px 4px 0 0; }
-  .crumbs { padding: 4px 8px; font-size: 11px; background: #eef; }
-  .prod { display: grid; grid-template-columns: 380px 1fr 170px; gap: 14px; padding: 10px; }
-  .prod .pic img { width: 100%; border: 1px solid #ccc; }
-  .thumbs { display: flex; gap: 4px; margin-top: 4px; } .thumbs img { width: 60px; border: 1px solid #99c; }
-  .brand { font: bold 13px Arial; color: #060; text-transform: uppercase; }
-  h1 { margin: 2px 0 6px; font: bold 22px Georgia, serif; color: #00c; }
-  .stars { color: #f90; font-size: 15px; }
-  .price { color: #e00; font: bold 30px Arial; }
-  .was { color: #777; } .save { background: #ff0; color: #c00; font-weight: bold; padding: 1px 4px; }
+  /* Bare-bones, arngren.net style. Three colors only: blue links, red prices/alerts, black text, on white. */
+  body { margin: 4px 4px 50px; background: #fff; color: #000; font: 13px Arial, Helvetica, sans-serif; }
+  a { color: #00f; }
+  .top { text-align: center; }
+  .top .logo { font: bold 30px Arial; color: #00f; text-decoration: none; }
+  .crumbs { font-size: 12px; margin: 4px 0; }
+  .prod { display: grid; grid-template-columns: 380px 1fr 170px; gap: 14px; }
+  .prod .pic img { width: 100%; }
+  .thumbs { display: flex; gap: 4px; margin-top: 4px; } .thumbs img { width: 60px; }
+  .brand { font-weight: bold; text-transform: uppercase; }
+  h1 { margin: 2px 0 6px; font: bold 20px Arial; color: #00f; }
+  .price { color: #f00; font: bold 28px Arial; }
+  .save { color: #f00; font-weight: bold; }
   .opts { margin: 10px 0; line-height: 2; }
-  .add { display: inline-block; background: linear-gradient(#ffcc33, #ff9900); border: 2px outset #f90; font: bold 18px Arial; padding: 8px 26px; cursor: pointer; color: #000; }
-  .nord { display: inline-block; margin-top: 8px; font: bold 12px Arial; }
-  .fine { font-size: 9px; color: #888; margin-top: 10px; }
-  .side .box { border: 2px solid #33337a; margin-bottom: 8px; padding: 4px; text-align: center; font-size: 11px; }
-  .side h5 { margin: -4px -4px 4px; background: #33337a; color: #fff; font: bold 12px Arial; padding: 2px; }
-  .recs { padding: 6px 10px 12px; border-top: 2px dashed #99c; }
-  .recs h3 { margin: 4px 0; font: bold 15px Arial; color: #c00; }
-  .rec { display: inline-block; width: 140px; vertical-align: top; font-size: 11px; margin: 4px; text-decoration: none; }
-  .rec img { width: 140px; height: 140px; object-fit: contain; border: 1px solid #ccc; }
+  .add { font: bold 16px Arial; padding: 4px 16px; cursor: pointer; }
+  .nord { display: inline-block; margin-top: 8px; font-weight: bold; }
+  .fine { font-size: 9px; margin-top: 10px; }
+  .side .box { border: 1px solid #000; margin-bottom: 8px; padding: 4px; text-align: center; font-size: 12px; }
+  .side .box b { color: #f00; }
+  .recs { margin-top: 12px; border-top: 1px solid #000; }
+  .recs h3 { margin: 4px 0; font: bold 14px Arial; color: #f00; }
+  .rec { display: inline-block; width: 120px; vertical-align: top; font-size: 11px; margin: 4px; }
+  .rec img { width: 120px; height: 120px; object-fit: contain; }
+  .rec b { color: #f00; }
   .blink { animation: blink .7s steps(1) infinite; } @keyframes blink { 50% { visibility: hidden; } }
 
-  /* ---- the annoying layer ---- */
-  .ad { position: fixed; z-index: 1000; width: 300px; background: #fff; border: 2px solid #000; box-shadow: 6px 6px 0 rgba(0,0,0,.35); font: 12px Arial; animation: pop .25s ease-out; }
-  @keyframes pop { from { transform: scale(.4); opacity: 0; } }
-  .ad .bar { display: flex; justify-content: space-between; align-items: center; background: linear-gradient(90deg, #000080, #1084d0); color: #fff; font: bold 11px Tahoma, Arial; padding: 2px 3px; }
-  .ad .x { width: 14px; height: 13px; font: bold 9px Arial; line-height: 11px; padding: 0; background: #c0c0c0; border: 1px outset #fff; cursor: pointer; }
-  .ad .body { padding: 10px; text-align: center; }
-  .ad .body img { width: 120px; height: 120px; object-fit: contain; }
-  .ad .big { font: bold 20px "Comic Sans MS", Arial; color: #e00; }
-  .ad .cta { display: inline-block; margin-top: 6px; background: #0c0; color: #fff; font: bold 15px Arial; padding: 6px 14px; text-decoration: none; border: 2px outset #0f0; cursor: pointer; }
-  .ad .nothx { display: block; margin-top: 6px; font-size: 9px; color: #999; cursor: pointer; }
-  .ad.flash { animation: pop .25s ease-out, flash .5s steps(1) infinite .25s; }
-  @keyframes flash { 50% { background: #ff0; } }
-  #veil { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 1500; display: none; }
-  #modal { position: fixed; z-index: 1600; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 440px; background: #fff; border: 4px solid #c00; padding: 18px; text-align: center; display: none; font: 13px Arial; }
-  #modal h2 { margin: 0; font: bold 30px "Arial Black", Arial; color: #c00; }
-  #modal .x { position: absolute; top: 4px; right: 6px; font-size: 10px; color: #bbb; cursor: pointer; }
-  #modal input { width: 80%; padding: 6px; margin: 8px 0; font-size: 14px; }
-  #chat { position: fixed; right: 12px; bottom: 54px; z-index: 900; width: 230px; background: #fff; border: 2px solid #4a5ad0; font: 12px Arial; display: none; }
-  #chat .bar { background: #4a5ad0; color: #fff; font-weight: bold; padding: 4px; }
+  /* ---- the annoying layer (same three colors) ---- */
+  .ad { position: fixed; z-index: 1000; width: 280px; background: #fff; border: 2px solid #000; font: 12px Arial; }
+  .ad .bar { display: flex; justify-content: space-between; align-items: center; background: #00f; color: #fff; font: bold 12px Arial; padding: 2px 3px; }
+  .ad .x { font: bold 10px Arial; padding: 0 3px; cursor: pointer; }
+  .ad .body { padding: 8px; text-align: center; }
+  .ad .body img { width: 110px; height: 110px; object-fit: contain; }
+  .ad .big { font: bold 20px Arial; color: #f00; }
+  .ad .cta { display: inline-block; margin-top: 6px; color: #00f; font: bold 15px Arial; cursor: pointer; }
+  .ad .nothx { display: block; margin-top: 6px; font-size: 9px; color: #000; text-decoration: underline; cursor: pointer; }
+  .ad.flash .big { animation: blink .6s steps(1) infinite; }
+  #veil { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; display: none; }
+  #modal { position: fixed; z-index: 1600; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 420px; background: #fff; border: 3px solid #f00; padding: 16px; text-align: center; display: none; }
+  #modal h2 { margin: 0; font: bold 30px Arial; color: #f00; }
+  #modal .x { position: absolute; top: 4px; right: 6px; font-size: 10px; cursor: pointer; text-decoration: underline; }
+  #modal input { width: 80%; padding: 4px; margin: 8px 0; font-size: 14px; }
+  #chat { position: fixed; right: 12px; bottom: 44px; z-index: 900; width: 220px; background: #fff; border: 1px solid #00f; font: 12px Arial; display: none; }
+  #chat .bar { background: #00f; color: #fff; font-weight: bold; padding: 3px; }
   #chat .msg { padding: 8px; }
-  #strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #c00; color: #ff0; text-align: center; font: bold 16px Arial; padding: 8px; }
-  #strip a { color: #fff; }
+  #strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #fff; border-top: 2px solid #f00; color: #f00; text-align: center; font: bold 15px Arial; padding: 6px; }
 </style>
 </head>
 <body>
 <div class="frame">
-  <div class="topstrip"><span>Free Shipping &amp; Free Return Shipping!*</span>
-    <span><a href="#">Shopping Cart (<span id="cartn">0</span>)</a> | <a href="#">My Account</a> | <a href="#">Help</a> | <a href="../best-nordstrom-gifts-sale.html">Back to all gifts</a></span></div>
-  <div class="mast"><a class="logo" href="../best-nordstrom-gifts-sale.html">ArtOf<span>Gifting</span>.com</a>
-    <nav class="tabs"><a href="#">Gifts</a><a href="#">Brands</a><a href="#">Search</a><a href="#">On Sale</a><a href="#">Handbags</a></nav></div>
+  <div class="top"><a class="logo" href="../best-nordstrom-gifts-sale.html">www.ArtOfGifting.com</a><br>
+    <a href="#">Gifts</a> | <a href="#">Brands</a> | <a href="#">Search</a> | <a href="#">On Sale</a> | <a href="#">Shopping Cart (<span id="cartn">0</span>)</a> | <a href="#">Help</a> | <a href="../best-nordstrom-gifts-sale.html">Back to all gifts</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../best-nordstrom-gifts-sale.html">Nordstrom Gifts On Sale</a> &gt; <a href="#">Nike</a> &gt; <b>25% off Nike Essentials W Barrel Pants</b>
     &nbsp; | &nbsp; <a href="19.html">« prev item</a> · <a href="21.html">next item »</a></div>
 
   <div class="prod">
     <div class="pic"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt="25% off Nike Essentials W Barrel Pants">
-      <div class="thumbs"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt=""><img src="https://www.refinery29.com/images/12022097.png?width=150" alt="" style="filter:hue-rotate(90deg)"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt="" style="transform:scaleX(-1)"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt="" style="filter:grayscale(1)"></div>
+      <div class="thumbs"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt=""><img src="https://www.refinery29.com/images/12022097.png?width=150" alt=""><img src="https://www.refinery29.com/images/12022097.png?width=150" alt="" style="transform:scaleX(-1)"><img src="https://www.refinery29.com/images/12022097.png?width=150" alt=""></div>
       <div style="font-size:10px;margin-top:3px"><a href="#">Click to enlarge</a> | <a href="#">360° view</a> | <a href="#">Email to a friend</a></div></div>
     <div>
       <div class="brand">Nike</div>
       <h1>25% off Nike Essentials W Barrel Pants</h1>
-      <div class="stars">★★★★☆ <a href="#" style="font-size:11px">Write a review</a></div>
-      <p><span class="was">Was <s>$80.00</s></span> &nbsp; <span class="price">$60.00</span> &nbsp; <span class="save blink">SALE!</span></p>
+      <div>★★★★☆ <a href="#" style="font-size:11px">Write a review</a></div>
+      <p>Was <s>$80.00</s> &nbsp; <span class="price">$60.00</span> &nbsp; <span class="save blink">SALE!</span></p>
       <div class="opts">
         Color: <select><option>Select a color...</option><option>As shown</option><option>As shown (alternate)</option><option>Surprise me!</option></select><br>
         Size: <select><option>Select size...</option><option>S</option><option>M</option><option>L</option><option>One Size</option><option>Not sure</option></select>
@@ -90,23 +80,23 @@
       <div class="fine">*Free shipping on orders over $49.99 within the contiguous 48 states, excluding oversized items, gift cards, items shipped to APO/FPO addresses, and orders placed on days ending in "y". Price shown from Refinery29's guide. Sale prices may change.</div>
     </div>
     <div class="side">
-      <div class="box"><h5 class="blink">HURRY!!!</h5><b style="color:#c00;font-size:14px">Only <span id="left">7</span> left!</b><br><span id="viewing">23</span> people are looking at this right now</div>
-      <div class="box"><h5>Free Shipping!</h5>Free Returns<br>110% Price Protection</div>
-      <div class="box" style="background:#ff0"><a href="#" id="spin"><b style="font-size:14px;color:#c00">SPIN THE WHEEL<br>FOR A PRIZE!!</b></a></div>
-      <div class="box">✔ SAFE SHOPPING<br>CERTIFIED</div>
+      <div class="box"><b class="blink">HURRY!!!</b><br><b>Only <span id="left">7</span> left!</b><br><span id="viewing">23</span> people are looking at this right now</div>
+      <div class="box"><b>Free Shipping!</b><br>Free Returns<br>110% Price Protection</div>
+      <div class="box"><a href="#" id="spin"><b>SPIN THE WHEEL<br>FOR A PRIZE!!</b></a></div>
+      <div class="box">SAFE SHOPPING<br>CERTIFIED</div>
     </div>
   </div>
-  <div class="recs"><h3>Customers who looked at this also looked at:</h3><a href="27.html" class="rec"><img src="https://www.refinery29.com/images/12022157.png?width=70" alt=""><br>33% off Blissy Mulberry Silk Pillowcase<br><b>$53.56</b></a><a href="07.html" class="rec"><img src="https://www.refinery29.com/images/12022188.png?width=70" alt=""><br>15% off Touchland Power Mist Hydrating Hand Sanitizer<br><b>$10.20</b></a><a href="10.html" class="rec"><img src="https://www.refinery29.com/images/12022129.png?width=70" alt=""><br>39% off Ugg Maxi Curly Genuine Shearling Scuff Slipper<br><b>$74.99</b></a><a href="15.html" class="rec"><img src="https://www.refinery29.com/images/12022169.png?width=70" alt=""><br>27% off JBL Go 5 Ultra-portable Waterproof Bluetooth Speaker<br><b>$39.95</b></a><a href="05.html" class="rec"><img src="https://www.refinery29.com/images/12022092.png?width=70" alt=""><br>33% off Princess Polly Nunez Faux Shearling Lined Faux Leather Jacket<br><b>$79.73</b></a><a href="25.html" class="rec"><img src="https://www.refinery29.com/images/12022154.png?width=70" alt=""><br>20% off Maison de Sabré The SABRÉMOJI Vegetable Charm<br><b>$71.20</b></a></div>
+  <div class="recs"><h3>Customers who looked at this also looked at:</h3><a href="19.html" class="rec"><img src="https://www.refinery29.com/images/12022175.png?width=70" alt=""><br>25% off Glasshouse Fragrances Kyoto in Bloom Candle &amp; Spinning Carousel<br><b>$63.75</b></a><a href="23.html" class="rec"><img src="https://www.refinery29.com/images/12022172.png?width=70" alt=""><br>40% off Miko Shiatsu Foot Massager with Heat<br><b>$149.99</b></a><a href="08.html" class="rec"><img src="https://www.refinery29.com/images/12022191.png?width=70" alt=""><br>20% off Leveret Men&#x27;s 100% Cotton Flannel Robe<br><b>$35.99</b></a><a href="09.html" class="rec"><img src="https://www.refinery29.com/images/12022166.png?width=70" alt=""><br>30% off LifePro HexaPlate Lite Vibration Plate Exercise Machine<br><b>$79.99</b></a><a href="28.html" class="rec"><img src="https://www.refinery29.com/images/12022081.png?width=70" alt=""><br>24% off Columbia Heavenly Water Resistant Insulated Coat<br><b>$109.99</b></a><a href="27.html" class="rec"><img src="https://www.refinery29.com/images/12022157.png?width=70" alt=""><br>33% off Blissy Mulberry Silk Pillowcase<br><b>$53.56</b></a></div>
 </div>
 
 <div id="veil"></div>
 <div id="modal"><span class="x" id="mx">close</span>
-  <h2>WAIT!!!</h2><p><b>Don't leave yet!</b> Get <b style="color:#c00">15% OFF</b> your first order when you join our list!</p>
+  <h2>WAIT!!!</h2><p><b>Don't leave yet!</b> Get <b style="color:#f00">15% OFF</b> your first order when you join our list!</p>
   <input placeholder="Your email address (not actually sent anywhere)">
-  <br><a class="cta" id="myes" style="display:inline-block;background:#0c0;color:#fff;font:bold 16px Arial;padding:8px 18px;text-decoration:none;cursor:pointer">YES! I LOVE SAVING!</a>
-  <br><a id="mno" style="font-size:10px;color:#999;cursor:pointer">No thanks, I'd rather pay full price</a></div>
-<div id="chat"><div class="bar">💬 Gift Expert "Brittany" <span style="float:right;cursor:pointer" id="chatx">_</span></div><div class="msg" id="chatmsg">Hi!! 👋 Are you shopping for someone special? I can help!!</div></div>
-<div id="strip"><span class="blink">⚡</span> FREE SHIPPING ENDS IN <span id="count">00:04:59</span> <span class="blink">⚡</span> &nbsp; <a href="#">Shop now!</a> <a href="#" id="stripx" style="font-size:10px;margin-left:20px">[hide]</a></div>
+  <br><a id="myes" style="font:bold 18px Arial;color:#00f;text-decoration:underline;cursor:pointer">YES! I LOVE SAVING!</a>
+  <br><a id="mno" style="font-size:10px;color:#000;text-decoration:underline;cursor:pointer">No thanks, I'd rather pay full price</a></div>
+<div id="chat"><div class="bar">Gift Expert "Brittany" <span style="float:right;cursor:pointer" id="chatx">_</span></div><div class="msg" id="chatmsg">Hi!! Are you shopping for someone special? I can help!!</div></div>
+<div id="strip"><span class="blink">!!!</span> FREE SHIPPING ENDS IN <span id="count">00:04:59</span> <span class="blink">!!!</span> &nbsp; <a href="#">Shop now!</a> <a href="#" id="stripx" style="font-size:10px;margin-left:20px">[hide]</a></div>
 
 <script>
 // ===== A deliberately annoying old-web store page: popups, ads and detours =====
@@ -120,12 +110,12 @@ function ad(kind) {
   el.className = 'ad' + (Math.random() < .35 ? ' flash' : '');
   const pct = 30 + Math.floor(Math.random() * 55);
   const kinds = {
-    deal: [`🔥 HOT DEAL ALERT 🔥`, `<img src="${it.i}" alt=""><div class="big">${pct}% OFF!!</div>${it.n}<br><a class="cta" href="${it.h}">GET IT NOW</a>`],
+    deal: [`HOT DEAL ALERT!!!`, `<img src="${it.i}" alt=""><div class="big">${pct}% OFF!!</div>${it.n}<br><a class="cta" href="${it.h}">GET IT NOW</a>`],
     winner: [`Congratulations!!!`, `<div class="big">YOU WON!</div>You are today's <b>1,000,000th</b> visitor!<br>Claim your <b>FREE GIFT</b> before it expires!<br><a class="cta" href="${it.h}">CLAIM PRIZE</a>`],
-    cart: [`⚠ Your cart`, `<div class="big" style="font-size:16px">Your cart is about to EXPIRE!</div>Items in your cart are in high demand.<br><a class="cta" href="#">CHECKOUT NOW</a>`],
-    also: [`Wait! Don't forget...`, `<img src="${it.i}" alt=""><br>People who bought this <b>also bought</b>:<br>${it.n}<br><b style="color:#e00">${it.p}</b><br><a class="cta" href="${it.h}">ADD BOTH TO CART</a>`],
+    cart: [`Your cart`, `<div class="big" style="font-size:16px">Your cart is about to EXPIRE!</div>Items in your cart are in high demand.<br><a class="cta" href="#">CHECKOUT NOW</a>`],
+    also: [`Wait! Don't forget...`, `<img src="${it.i}" alt=""><br>People who bought this <b>also bought</b>:<br>${it.n}<br><b style="color:#f00">${it.p}</b><br><a class="cta" href="${it.h}">ADD BOTH TO CART</a>`],
     survey: [`Quick question!`, `<b>How likely are you to recommend us to a friend?</b><br>${[0,1,2,3,4,5,6,7,8,9,10].map(n => `<button>${n}</button>`).join('')}<br><span class="nothx">Ask me later (in 5 seconds)</span>`],
-    gift: [`🎁 FREE GIFT WRAP 🎁`, `<div class="big">FREE GIFT WRAP</div>on orders over $49.99!*<br><small>*only applies to wrap. box sold separately.</small><br><a class="cta" href="#">YES PLEASE</a>`]
+    gift: [`FREE GIFT WRAP`, `<div class="big">FREE GIFT WRAP</div>on orders over $49.99!*<br><small>*only applies to wrap. box sold separately.</small><br><a class="cta" href="#">YES PLEASE</a>`]
   };
   const [title, body] = kinds[kind] || kinds[rnd(Object.keys(kinds))];
   el.innerHTML = `<div class="bar"><span>${title}</span><button class="x" title="close">X</button></div><div class="body">${body}<span class="nothx">No thanks</span></div>`;
@@ -192,7 +182,7 @@ document.getElementById('nord').addEventListener('click', ev => {
 // 6) dead links, the wheel, the chat bubble and the countdown strip
 document.querySelectorAll('.frame a[href="#"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); }));
 document.getElementById('spin').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ad('winner'); ad('deal'); });
-const chat = document.getElementById('chat'), lines = ['Hi!! 👋 Are you shopping for someone special? I can help!!', 'Still there? 😊', 'This item is selling FAST 🔥', 'Can I interest you in our gift protection plan?', 'Hello?? 👀'];
+const chat = document.getElementById('chat'), lines = ['Hi!! Are you shopping for someone special? I can help!!', 'Still there?', 'This item is selling FAST!!', 'Can I interest you in our gift protection plan?', 'Hello??'];
 let li = 0;
 setTimeout(() => { chat.style.display = 'block'; }, 6000);
 setInterval(() => { if (chat.style.display === 'block') document.getElementById('chatmsg').textContent = lines[++li % lines.length]; }, 5000);

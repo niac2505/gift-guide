@@ -33,20 +33,20 @@ def build(out, data):
 
     # ---------- article page ----------
     side = ''.join(
-        f'<a href="{e(a["slug"])}.html" style="color:{rnd.choice(["#00c","#c00","#060","#00c","#909"])}">{e(re.sub(r"^(The )?", "", a["title"])[:34])}</a><br>'
+        f'<a href="{e(a["slug"])}.html" style="color:{rnd.choice(["#00f","#00f","#f00","#000"])}">{e(re.sub(r"^(The )?", "", a["title"])[:34])}</a><br>'
         for a in others)
     extra_cats = ['Pyjamas', 'Hair Tools!!', 'Lockets', 'Cocottes', 'Jackets', 'Under $50', 'Self-Care', 'For HIM', 'For HER',
                   'Stocking Stuffers', 'Clearance!!!', 'Gift Cards', 'Candles', 'Cozy Stuff', 'Kitchen', 'Bags', 'Beauty', 'Sale Sale']
-    side += ''.join(f'<a href="#" class="dead" style="color:{rnd.choice(["#00c","#c00","#060"])}">{c}</a><br>' for c in extra_cats)
+    side += ''.join(f'<a href="#" class="dead" style="color:{rnd.choice(["#00f","#f00"])}">{c}</a><br>' for c in extra_cats)
 
     tiles = []
-    colors = ['#00c', '#c00', '#060', '#909', '#c60', '#000']
+    colors = ['#00f', '#00f', '#f00', '#000']   # only three colors: blue, red, black (on white)
     badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
     for i, it in enumerate(items, 1):
         w = rnd.choice([70, 85, 95, 110, 120, 140, 165])
         fs = rnd.choice([11, 12, 13, 15, 17, 20])
         c = rnd.choice(colors)
-        badge = f'<span class="badge b{rnd.randint(1,3)}">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
+        badge = f'<span class="badge">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
         wp = was_price(it['name'], it['price'])
         price = f'<span class="price" style="font-size:{rnd.choice([14,16,19,23,27])}px">{money(it["price"])}</span>'
         if wp and rnd.random() < .7:
@@ -58,7 +58,7 @@ def build(out, data):
         img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
         name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c};font-size:{fs}px">{e(it["name"])}</a>'
         tiles.append(
-            f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px;transform:rotate({tilt}deg)">'
+            f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
             + (name + '<br>' + img if title_first else img + '<br>' + name) + f'<br>{price}{badge}</div>')
         # stray "links that lead to other things" sprinkled between products
         if rnd.random() < .35:
