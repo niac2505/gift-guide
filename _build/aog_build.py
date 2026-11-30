@@ -35,31 +35,22 @@ def build(out, data):
     side = ''.join(
         f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(a["title"])}</a><br>'
         for a in others)
-    extra_cats = ['Pyjamas', 'Hair Tools!!', 'Lockets', 'Cocottes', 'Jackets', 'Under $50', 'Self-Care', 'For HIM', 'For HER',
-                  'Stocking Stuffers', 'Clearance!!!', 'Gift Cards', 'Candles', 'Cozy Stuff', 'Kitchen', 'Bags', 'Beauty', 'Sale Sale']
-    side += ''.join(f'<a href="#" class="dead" style="color:{"#00f"}">{c}</a><br>' for c in extra_cats)
 
+    # Tiles start plain (name, photo, price). The page's script layers marketing tactics on over time;
+    # the data-* attributes give it what it needs (original price, % off, a rank).
     tiles = []
-    colors = ['#00f']   # links blue, text black
-    badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
     for i, it in enumerate(items, 1):
         w = rnd.choice([70, 85, 95, 110, 120, 140, 165])
-        fs = rnd.choice([11, 12, 13, 15, 17, 20])
-        c = rnd.choice(colors)
-        badge = f'<span class="badge">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
         wp = was_price(it['name'], it['price'])
-        price = f'<span class="price">{money(it["price"])}</span>'
-        if wp and rnd.random() < .7:
-            price = f'<s class="was">{money(wp)}</s> ' + price
-        tilt = rnd.choice([0, 0, 0, -2, 2, -1, 1])
-        ml = rnd.choice([0, 0, 2, 4])          # no negative margins, so nothing slides over the text
+        pct = (re.match(r'(\d+)% off', it['name']) or [None, ''])[1]
+        plain = re.sub(r'^\d+% off ', '', it['name'])
+        ml = rnd.choice([0, 0, 2, 4])
         mt = rnd.choice([0, 2, 6, 10])
-        title_first = rnd.random() < .5
-        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
-        name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
+        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(plain)}"></a>'
+        name = f'<a href="nordstrom/{i:02d}.html" class="tn">{e(plain)}</a>'
         tiles.append(
-            f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
-            + name + '<br>' + img + f'{price}{badge}</div>')   # name above the photo, price below
+            f'<div class="tile" data-i="{i}" data-pct="{pct}" data-was="{money(wp) if wp else ""}" style="margin:{mt}px 0 0 {ml}px">'
+            + name + '<br>' + img + f'<span class="price">{money(it["price"])}</span><div class="tac"></div></div>')
 
     page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read()
     page = (page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles)))
