@@ -39,7 +39,7 @@ def build(out, data):
     colors = ['#00c', '#c00', '#060', '#909', '#c60', '#000']
     badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
     for i, it in enumerate(items, 1):
-        w = rnd.choice([110, 130, 150, 170, 190, 220, 250])
+        w = rnd.choice([70, 85, 95, 110, 120, 140, 165])
         fs = rnd.choice([11, 12, 13, 15, 17, 20])
         c = rnd.choice(colors)
         badge = f'<span class="badge b{rnd.randint(1,3)}">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
@@ -51,10 +51,10 @@ def build(out, data):
         ml = rnd.choice([-18, -10, -4, 0, 4, 8])
         mt = rnd.choice([-14, -8, 0, 0, 6, 12])
         title_first = rnd.random() < .5
-        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(it["img"])}" width="{w}" alt="{e(it["name"])}"></a>'
+        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(it["img"])}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
         name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c};font-size:{fs}px">{e(it["name"])}</a>'
         tiles.append(
-            f'<div class="tile" style="width:{w + rnd.choice([0, 20, 40])}px;margin:{mt}px 0 0 {ml}px;transform:rotate({tilt}deg)">'
+            f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px;transform:rotate({tilt}deg)">'
             + (name + '<br>' + img if title_first else img + '<br>' + name) + f'<br>{price}{badge}</div>')
         # stray "links that lead to other things" sprinkled between products
         if rnd.random() < .35:

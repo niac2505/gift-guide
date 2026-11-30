@@ -7,7 +7,7 @@
   /* Deliberately overwhelming: a 2004-era store crossed with arngren.net */
   body { margin: 0; background: #6a6aa8; font: 12px Verdana, Arial, sans-serif; color: #000; }
   a { color: #00c; }
-  .frame { width: 1000px; margin: 0 auto; background: #fff; border: 3px solid #33337a; }
+  .frame { max-width: 1000px; margin: 0 auto; background: #fff; border: 3px solid #33337a; }
   .topstrip { display: flex; justify-content: space-between; padding: 3px 8px; background: #ffff66; font: bold italic 13px Arial; color: #c00; }
   .topstrip a { font: 11px Verdana; color: #00c; margin-left: 6px; }
   .mast { display: flex; align-items: flex-end; gap: 12px; padding: 6px 8px 0; }
@@ -31,7 +31,7 @@
   .hdr2 { font: bold 13px Arial; color: #060; }
   .jumble { line-height: 1.05; }
   .tile { display: inline-block; vertical-align: top; position: relative; padding: 2px; }
-  .tile img { display: block; border: 1px solid #ccc; background: #fff; }
+  .tile img { display: block; border: 1px solid #ccc; background: #fff; object-fit: contain; }
   .tn { font-weight: bold; font-family: Arial; text-decoration: underline; }
   .price { color: #e00; font: bold 16px Arial; }
   .was { color: #777; font-size: 11px; }
