@@ -134,6 +134,21 @@ def build_amazon(out, data):
         it['cat'] = next((c for c, rx in CATS if re.search(rx, it['name'], re.I)), None) or \
                     next((c for c, rx in CATS if re.search(rx, it['desc'], re.I)), 'More Gifts')
         it['store'] = store_name(it['url'])
+    # every item gets its own bare landing page; the page links there instead of straight to the store
+    os.makedirs(f'{d}/data', exist_ok=True)
+    for n, it in enumerate(items, 1):
+        it['page'] = f'data/{n:02d}.html'
+    for n, it in enumerate(items, 1):
+        prev_ = items[n - 2]['page'][5:] if n > 1 else None
+        next_ = items[n]['page'][5:] if n < len(items) else None
+        nav = ' | '.join(x for x in [f'<a href="{prev_}">Previous</a>' if prev_ else '', f'<a href="../{DATA_SLUG}.html">Back</a>',
+                                     f'<a href="{next_}">Next</a>' if next_ else ''] if x)
+        open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(
+            f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{e(it["name"])}</title>'
+            '<style>body{margin:20px;background:#fff;color:#000}a{color:#00f}body *{font-size:16px!important}'
+            'img{display:block;width:150px;height:150px;object-fit:contain;object-position:left top;margin:10px 0}p{max-width:600px}</style></head><body>'
+            f'{nav}<p><b>{e(it["name"])}</b></p><img src="{e(lo(it["img"], 150))}" alt="{e(it["name"])}">'
+            f'<p>{money(it["price"])}</p><p>{e(it["desc"])}</p><p><a href="{e(it["url"])}">Buy</a></p></body></html>\n')
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
@@ -144,7 +159,7 @@ def build_amazon(out, data):
     for c in cats:
         sub = [it for it in items if it['cat'] == c][:4]
         browse += f'<b>• <a href="#{cid(c)}">{e(c)}</a></b>' + ', '.join(
-            f'<a href="{e(it["url"])}">{e(html.unescape(it.get("brand") or it["store"]))}</a>' for it in sub) + '...'
+            f'<a href="{it["page"]}">{e(html.unescape(it.get("brand") or it["store"]))}</a>' for it in sub) + '...'
     pick = lambda *slugs: ''.join(f'<li><a href="{s}.html">{e(next(a["title"] for a in others if a["slug"] == s))}</a></li>' for s in slugs)
     more = (f'<b>Community</b><ul>{pick("gifts-for-woman-who-wants-nothing")}</ul>'
             f'<b>Gift Services</b><ul>{pick("most-useful-gifts", "best-gifts-for-yourself")}</ul>'
@@ -158,16 +173,16 @@ def build_amazon(out, data):
         seen.add(it['cat'])
         side = ''   # every photo on the left
         stories += (f'<div class="story{side}"{anchor}><a class="cat" href="#{cid(it["cat"])}">In {e(it["cat"])}</a>'
-                    f'<h3><a href="{e(it["url"])}">{e(it["name"])}</a></h3>'
-                    f'<a href="{e(it["url"])}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
-                    f'{e(it["desc"])} <b>{money(it["price"])}</b>. Go to <a href="{e(it["url"])}">{e(it["store"])}</a></div>\n')
+                    f'<h3><a href="{it["page"]}">{e(it["name"])}</a></h3>'
+                    f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
+                    f'{e(it["desc"])} <b>{money(it["price"])}</b></div>\n')
 
-    hot = ''.join(f'<li><a href="{e(it["url"])}">{e(it["name"])}</a><br>{e(it["store"])}</li>' for it in items[:3])
+    hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{e(it["store"])}</li>' for it in items[:3])
     today = ''
     for c in cats[:3]:
         sub = [it for it in items if it['cat'] == c][:3]
         today += (f'<div class="box"><h4>Today in {e(c)}</h4><div class="in"><b>{e(c)} Top Sellers</b><ol>'
-                  + ''.join(f'<li><a href="{e(it["url"])}">{e(it["name"])}</a><br>{money(it["price"])}</li>' for it in sub)
+                  + ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{money(it["price"])}</li>' for it in sub)
                   + f'</ol>» <a href="#{cid(c)}">More {e(c)} Top Sellers</a></div></div>\n')
 
     page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
