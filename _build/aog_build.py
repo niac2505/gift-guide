@@ -59,7 +59,7 @@ def build(out, data):
         name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
         tiles.append(
             f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
-            + (name + '<br>' + img if title_first else img + '<br>' + name) + f'<br>{price}{badge}</div>')
+            + name + '<br>' + img + f'{price}{badge}</div>')   # name above the photo, price below
         # stray "links that lead to other things" sprinkled between products
         if rnd.random() < .35:
             o = rnd.choice(others)
