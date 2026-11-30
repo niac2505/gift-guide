@@ -172,10 +172,10 @@ def build_amazon(out, data):
         anchor = f' id="{cid(it["cat"])}"' if it['cat'] not in seen else ''
         seen.add(it['cat'])
         side = ''   # every photo on the left
-        stories += (f'<div class="story{side}"{anchor}><a class="cat" href="#{cid(it["cat"])}">In {e(it["cat"])}</a>'
-                    f'<h3><a href="{it["page"]}">{e(it["name"])}</a></h3>'
+        stories += (f'<div class="story{side}"{anchor}>'
+                    f'<h3><a href="{it["page"]}">{e(it["name"])}</a></h3><div class="pr">{money(it["price"])}</div>'
                     f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
-                    f'{e(it["desc"])} <b>{money(it["price"])}</b></div>\n')
+                    f'{e(it["desc"])}</div>\n')
 
     hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{e(it["store"])}</li>' for it in items[:3])
     today = ''
