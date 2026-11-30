@@ -55,7 +55,7 @@ def build(out, data):
         ml = rnd.choice([-18, -10, -4, 0, 4, 8])
         mt = rnd.choice([-14, -8, 0, 0, 6, 12])
         title_first = rnd.random() < .5
-        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 500))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
+        img = f'<a href="nordstrom/{i:02d}.html"><img src="{e(lo(it["img"], 250))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
         name = f'<a href="nordstrom/{i:02d}.html" class="tn" style="color:{c};font-size:{fs}px">{e(it["name"])}</a>'
         tiles.append(
             f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px;transform:rotate({tilt}deg)">'
@@ -75,12 +75,12 @@ def build(out, data):
         wp = was_price(it['name'], it['price'])
         recs = rnd.sample([j for j in range(1, len(items) + 1) if j != i], 6)
         rec_html = ''.join(
-            f'<a href="{j:02d}.html" class="rec"><img src="{e(lo(items[j-1]["img"], 500))}" alt=""><br>{e(items[j-1]["name"])}<br><b>{money(items[j-1]["price"])}</b></a>'
+            f'<a href="{j:02d}.html" class="rec"><img src="{e(lo(items[j-1]["img"], 250))}" alt=""><br>{e(items[j-1]["name"])}<br><b>{money(items[j-1]["price"])}</b></a>'
             for j in recs)
-        pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 500), 'p': money(x['price']), 'h': f'{k:02d}.html'}
+        pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 250), 'p': money(x['price']), 'h': f'{k:02d}.html'}
                             for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
         page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it['brand']))
-                .replace('__IMG__', e(lo(it["img"], 500))).replace('__PRICE__', money(it['price']))
+                .replace('__IMG__', e(lo(it["img"], 250))).replace('__PRICE__', money(it['price']))
                 .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
                 .replace('__RECS__', rec_html).replace('__ITEMS__', pdata)
                 .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
