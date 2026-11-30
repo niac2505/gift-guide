@@ -80,8 +80,7 @@
         <label ><input type="checkbox" checked> Add gift protection plan ($14.99)</label><br>
         <label ><input type="checkbox" checked> Sign me up for 6 daily newsletters</label>
       </div>
-      <button class="add" id="add">ADD TO CART »</button><br>
-      <a class="nord" id="nord" href="https://www.nordstrom.com/s/glasshouse-fragrances-gf-13-4-oz-candle-with-spinni/9161288">Buy it at Nordstrom ↗</a>
+      <button class="add" id="add">ADD TO CART »</button>
       <div class="fine">*Free shipping on orders over $49.99 within the contiguous 48 states, excluding oversized items, gift cards, items shipped to APO/FPO addresses, and orders placed on days ending in "y". Price shown from Refinery29's guide. Sale prices may change.</div>
     </div>
     <div class="side">
@@ -168,12 +167,6 @@ document.getElementById('add').addEventListener('click', ev => {
   if (addStep === 1) { ad('also'); return; }
   if (addStep === 2) { ad('gift'); ad('cart'); return; }
   ad('cart');
-});
-
-// 5) the Nordstrom link takes a detour to another product first
-let nordTries = 0;
-document.getElementById('nord').addEventListener('click', ev => {
-  if (++nordTries === 1) { ev.preventDefault(); location.href = rnd(ITEMS).h; }
 });
 
 // 6) dead links, the wheel, the chat bubble and the countdown strip
