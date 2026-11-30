@@ -31,11 +31,6 @@
 </style>
 </head>
 <body>
-<div class="util"><a href="#cart">Shopping Cart</a> | <a href="#account">Your Account</a> | <a href="#help">Help</a></div>
-<nav class="tabs">__TABS__</nav>
-<div class="subbar"><a href="most-useful-gifts.html">How To Order</a> &nbsp;|&nbsp; <a href="best-nordstrom-gifts-sale.html">Our Guarantee</a> &nbsp;|&nbsp; <a href="the-art-of-giving.html">Site Guide</a></div>
-<div class="date" id="date"></div>
-
 <div class="cols">
   <div>
     <div class="box"><h4>SEARCH</h4><div class="in">
@@ -70,8 +65,6 @@ __TODAY__
 </div>
 
 <script>
-  // the date line, 1999 style ("Friday, August 27, 1999") but today
-  document.getElementById('date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   // search: jumps to the first gift whose name matches
   document.getElementById('go').addEventListener('click', () => {
     const q = document.getElementById('q').value.trim().toLowerCase();
