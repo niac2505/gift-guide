@@ -133,4 +133,8 @@ for a in data:
 import shutil
 shutil.rmtree(f'{out}/art-of-gifting',ignore_errors=True)
 shutil.copytree(f'{out}/refinery29',f'{out}/art-of-gifting')
+# ...then the Nordstrom article becomes a cluttered old-web store, with annoying product pages (see aog_build.py)
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import aog_build
+aog_build.build(out,data)
 print(len(data),'articles')
