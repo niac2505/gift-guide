@@ -141,7 +141,7 @@ function ad(kind) {
 const veil = document.getElementById('veil'), modal = document.getElementById('modal');
 function showModal() { veil.style.display = modal.style.display = 'block'; }
 function hideModal() { veil.style.display = modal.style.display = 'none'; }
-setTimeout(showModal, 3500);
+setTimeout(showModal, 8000);
 document.getElementById('mx').addEventListener('click', hideModal);   // "close" (and clicking outside) always works
 veil.addEventListener('click', hideModal);
 document.getElementById('mno').addEventListener('click', () => { hideModal(); setTimeout(() => ad('also'), 600); });
@@ -150,12 +150,12 @@ document.getElementById('myes').addEventListener('click', () => { modal.querySel
 // 2) clicking (almost) anything spawns an ad
 document.addEventListener('click', ev => {
   if (ev.target.closest('.ad, #modal, #chat')) return;
-  if (Math.random() < .55) setTimeout(() => ad(), 150);
+  if (Math.random() < .2) setTimeout(() => ad(), 150);   // about 1 in 5 clicks
 }, true);
 
 // 3) linger and the ads keep coming
-setInterval(() => { if (modal.style.display !== 'block') ad(); }, 7000);
-setTimeout(() => ad('deal'), 9000);
+setInterval(() => { if (modal.style.display !== 'block') ad(); }, 20000);
+setTimeout(() => ad('deal'), 15000);
 
 // 4) "Add to cart" has to get through an upsell first
 let addStep = 0;
@@ -179,7 +179,7 @@ document.querySelectorAll('.frame a[href="#"]').forEach(a => a.addEventListener(
 document.getElementById('spin').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ad('winner'); ad('deal'); });
 const chat = document.getElementById('chat'), lines = ['Hi!! Are you shopping for someone special? I can help!!', 'Still there?', 'This item is selling FAST!!', 'Can I interest you in our gift protection plan?', 'Hello??'];
 let li = 0;
-setTimeout(() => { chat.style.display = 'block'; }, 6000);
+setTimeout(() => { chat.style.display = 'block'; }, 12000);
 setInterval(() => { if (chat.style.display === 'block') document.getElementById('chatmsg').textContent = lines[++li % lines.length]; }, 5000);
 document.getElementById('chatx').addEventListener('click', ev => { ev.stopPropagation(); chat.style.display = 'none'; setTimeout(() => { chat.style.display = 'block'; }, 12000); });
 let secs = 299;
