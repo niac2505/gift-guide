@@ -47,7 +47,7 @@ def review_html(rnd):
     out = ''
     for (title, body), who in zip(rnd.sample(REVIEW_POOL, 5), rnd.sample(REVIEWERS, 5)):
         stars = rnd.choice(['★★★★★', '★★★★★', '★★★★☆'])
-        out += (f'<div class="review">{stars} <b>{e(title)}</b><br>By {e(who)}, {rnd.randint(1, 28)} days ago &nbsp;|&nbsp; '
+        out += (f'<div class="review">{stars}<br><b>{e(title)}</b><br>By {e(who)}, {rnd.randint(2, 28)} days ago &nbsp;|&nbsp; '
                 f'{rnd.randint(3, 900)} people found this helpful<br>{e(body)}</div>')
     return out
 
