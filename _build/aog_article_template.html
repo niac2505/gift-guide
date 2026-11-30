@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <title>__TITLE__ - ArtOfGifting.com</title>
 <style>
-  /* Bare-bones, arngren.net style. Three colors only: blue links, red prices, black text, on white. */
-  body { margin: 4px; background: #fff; color: #000; font: 13px Arial, Helvetica, sans-serif; }
-  a { color: #00f; }
+  /* Bare-bones, arngren.net style: browser default font, black text, blue links, white background. */
+  body { margin: 4px; background: #fff; color: #000; font-size: 13px; }
+  a { color: #00f; }   /* links blue, everything else black, browser default font */
   .top { text-align: center; }
-  .top .logo { font: bold 30px Arial; color: #00f; text-decoration: none; }
+  .top .logo { font-weight: bold; font-size: 30px; }
   .top .bar { font-size: 12px; }
   .cols { display: grid; grid-template-columns: 140px 1fr; gap: 6px; }
   .side { font-size: 12px; line-height: 1.2; }
-  .side b { color: #f00; }
+  .side b { color: #000; }
   .side a { font-weight: bold; }
-  h1 { margin: 4px 0; font: bold 18px Arial; color: #000; }
+  h1 { margin: 4px 0; font-weight: bold; font-size: 18px; color: #000; }
   .jumble { line-height: 1.05; column-width: 125px; column-gap: 2px; }
   .tile { display: inline-block; width: 100% !important; position: relative; padding: 2px; break-inside: avoid; }
   .tile img { display: block; max-width: 100%; object-fit: contain; }
   .tn { font-weight: bold; text-decoration: underline; }
-  .price { color: #f00; font-weight: bold; }
+  .price { color: #000; font-weight: bold; }
   .was { color: #000; font-size: 11px; }
-  .badge { color: #f00; font: bold 12px Arial; margin-left: 4px; }
+  .badge { color: #000; font-weight: bold; font-size: 12px; margin-left: 4px; }
   .stray { display: block; font-weight: bold; margin: 2px 0; break-inside: avoid; }
   .foot { text-align: center; font-size: 11px; margin-top: 10px; }
 </style>

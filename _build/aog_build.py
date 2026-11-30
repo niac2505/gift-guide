@@ -33,14 +33,14 @@ def build(out, data):
 
     # ---------- article page ----------
     side = ''.join(
-        f'<a href="{e(a["slug"])}.html" style="color:{rnd.choice(["#00f","#00f","#f00","#000"])}">{e(re.sub(r"^(The )?", "", a["title"])[:34])}</a><br>'
+        f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(re.sub(r"^(The )?", "", a["title"])[:34])}</a><br>'
         for a in others)
     extra_cats = ['Pyjamas', 'Hair Tools!!', 'Lockets', 'Cocottes', 'Jackets', 'Under $50', 'Self-Care', 'For HIM', 'For HER',
                   'Stocking Stuffers', 'Clearance!!!', 'Gift Cards', 'Candles', 'Cozy Stuff', 'Kitchen', 'Bags', 'Beauty', 'Sale Sale']
-    side += ''.join(f'<a href="#" class="dead" style="color:{rnd.choice(["#00f","#f00"])}">{c}</a><br>' for c in extra_cats)
+    side += ''.join(f'<a href="#" class="dead" style="color:{"#00f"}">{c}</a><br>' for c in extra_cats)
 
     tiles = []
-    colors = ['#00f', '#00f', '#f00', '#000']   # only three colors: blue, red, black (on white)
+    colors = ['#00f']   # links blue, text black
     badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
     for i, it in enumerate(items, 1):
         w = rnd.choice([70, 85, 95, 110, 120, 140, 165])
