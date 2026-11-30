@@ -82,6 +82,6 @@ def build(out, data):
         page = (tpl.replace('__NAME__', e(it['name'])).replace('__BRAND__', e(it['brand']))
                 .replace('__IMG__', e(lo(it["img"], 150))).replace('__PRICE__', money(it['price']))
                 .replace('__WAS__', money(wp) if wp else '').replace('__URL__', e(it['url']))
-                .replace('__RECS__', rec_html).replace('__ITEMS__', pdata)
+                .replace('__RECS__', rec_html).replace('__REVIEWS__', f'{rnd.randint(12, 2400):,}')   # made-up count for the fake store.replace('__ITEMS__', pdata)
                 .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
         open(f'{d}/nordstrom/{i:02d}.html', 'w', encoding='utf-8').write(page)
