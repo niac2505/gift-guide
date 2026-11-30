@@ -50,7 +50,7 @@ def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
     colors = ['#00f']   # links blue, text black
     badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
     for i, it in enumerate(items, 1):
-        w = rnd.choice([70, 85, 95, 110, 120, 140, 165])
+        w = round(rnd.choice([70, 85, 95, 110, 120, 140, 165]) * 1.2)   # photos 20% bigger
         fs = rnd.choice([11, 12, 13, 15, 17, 20])
         c = rnd.choice(colors)
         badge = f'<span class="badge">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
