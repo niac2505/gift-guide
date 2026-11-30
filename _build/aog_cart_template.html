@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopping Cart - ArtOfGifting.com</title>
+<style>
+  /* An early shopping-site cart / checkout page: one table, a total, a button. */
+  body { margin: 20px; background: #fff; color: #000; }
+  a { color: #00f; }
+  body *, button, input { font-size: 16px !important; font-family: inherit; }
+  hr { border: 0; border-top: 1px solid #000; margin: 10px 0; }
+  table.cart { border-collapse: collapse; border: 1px solid #000; margin: 10px 0; }
+  table.cart th { background: #ccc; text-align: left; padding: 4px 10px; border-bottom: 1px solid #000; }
+  table.cart td { padding: 6px 10px; vertical-align: top; border-bottom: 1px solid #000; }
+  table.cart td.r, table.cart th.r { text-align: right; }
+  table.cart img { width: 60px; height: 60px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .steps b { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div><a href="../the-art-of-giving.html">ArtOfGifting.com</a> &gt; Shopping Cart</div>
+<hr>
+<div class="steps"><b>1. Shopping Cart</b> &gt; 2. Sign In &gt; 3. Shipping &gt; 4. Payment &gt; 5. Place Order</div>
+<h3 style="margin:10px 0 0">Your Shopping Cart</h3>
+<div id="cart"></div>
+<script>
+  const ITEMS = __ITEMS__;
+  const q = new URLSearchParams(location.search);
+  const it = ITEMS[(parseInt(q.get('item'), 10) || 0) - 1];
+  const qty = Math.max(1, Math.min(99, parseInt(q.get('qty'), 10) || 1));
+  const money = n => '$' + n.toFixed(2);
+  const box = document.getElementById('cart');
+  if (!it) {
+    box.innerHTML = '<p>Your Shopping Cart is empty. <a href="../__DATA__.html">Continue shopping</a>.</p>';
+  } else {
+    const sub = it.price * qty, ship = 4.95 + 0.99 * (qty - 1);
+    box.innerHTML = `
+      <table class="cart">
+        <tr><th></th><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Total</th></tr>
+        <tr><td><img src="${it.img}" alt=""></td><td><a href="${it.page}">${it.name}</a><br>Sold by ${it.store}</td>
+            <td class="r">${money(it.price)}</td><td class="r">${qty}</td><td class="r">${money(sub)}</td></tr>
+        <tr><td colspan="4" class="r">Subtotal:</td><td class="r">${money(sub)}</td></tr>
+        <tr><td colspan="4" class="r">Shipping &amp; Handling:</td><td class="r">${money(ship)}</td></tr>
+        <tr><td colspan="4" class="r"><b>Order Total:</b></td><td class="r"><b>${money(sub + ship)}</b></td></tr>
+      </table>
+      <button id="checkout">Proceed to Checkout</button>
+      <p><a href="${it.page}">Continue shopping</a></p>`;
+    document.getElementById('checkout').onclick = () => { location.href = it.url; };
+  }
+</script>
+</body>
+</html>

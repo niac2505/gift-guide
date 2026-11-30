@@ -141,20 +141,26 @@ def build_amazon(out, data):
     tpl = open(os.path.join(B, 'aog_listing_template.html'), encoding='utf-8').read()
     rnd = random.Random(1999)
     for n, it in enumerate(items, 1):
-        prev_ = f'<a href="{items[n - 2]["page"][5:]}">&lt; prev</a>' if n > 1 else ''
-        next_ = f'<a href="{items[n]["page"][5:]}">next &gt;</a>' if n < len(items) else ''
-        posted = rnd.choice(['2 days ago', '5 days ago', '9 days ago', '3 weeks ago', 'a month ago', '4 months ago'])
-        updated = rnd.choice(['about an hour ago', 'about 18 hours ago', 'yesterday', '3 days ago'])
+        prev_ = f'<a href="{items[n - 2]["page"][5:]}">&lt; Previous</a> |' if n > 1 else ''
+        next_ = f'| <a href="{items[n]["page"][5:]}">Next &gt;</a>' if n < len(items) else ''
+        list_ = round(float(it['price']) * rnd.uniform(1.25, 1.6)) - 0.01
+        save = list_ - float(it['price'])
         page = tpl
-        for k, v in {'__NAME__': e(it['name']), '__PRICE__': money(it['price']), '__STORE__': e(it['store']),
-                     '__BRAND__': e(html.unescape(it.get('brand') or it['store'])), '__CATLOW__': e(it['cat'].lower()),
+        for k, v in {'__NAME__': e(it['name']), '__PRICE__': money(it['price']), '__LIST__': money(list_),
+                     '__SAVE__': f'{money(save)} ({round(100 * save / list_)}%)', '__STORE__': e(it['store']),
+                     '__BRAND__': e(html.unescape(it.get('brand') or it['store'])), '__CAT__': e(it['cat']),
                      '__CATID__': 'cat-' + re.sub(r'[^a-z]+', '-', it['cat'].lower()).strip('-'),
-                     '__IMG__': e(lo(it['img'], 260)), '__THUMB__': e(lo(it['img'], 60)), '__URL__': e(it['url']),
-                     '__DESC__': e(it['desc']), '__POSTED__': posted, '__UPDATED__': updated,
-                     '__PID__': str(rnd.randint(7900000000, 7999999999)), '__PREV__': prev_, '__NEXT__': next_,
+                     '__IMG__': e(lo(it['img'], 200)), '__DESC__': e(it['desc']), '__N__': str(n),
+                     '__PID__': str(rnd.randint(100000000, 999999999)), '__PREV__': prev_, '__NEXT__': next_,
                      '__DATA__': DATA_SLUG}.items():
             page = page.replace(k, v)
         open(f'{d}/{it["page"]}', 'w', encoding='utf-8').write(page)
+    # one cart / checkout page; it reads ?item=N&qty=Q from the Add to Shopping Cart form
+    cart_items = [{'name': html.unescape(it['name']), 'price': float(str(it['price']).replace('$', '').replace(',', '')),
+                   'img': lo(it['img'], 60), 'url': it['url'], 'page': it['page'][5:], 'store': it['store']} for it in items]
+    cart = open(os.path.join(B, 'aog_cart_template.html'), encoding='utf-8').read()
+    cart = cart.replace('__ITEMS__', json.dumps(cart_items).replace('<', '\\u003c')).replace('__DATA__', DATA_SLUG)
+    open(f'{d}/data/cart.html', 'w', encoding='utf-8').write(cart)
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
