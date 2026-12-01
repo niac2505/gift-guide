@@ -9,7 +9,7 @@ def item(i):
     return f'<li>{name}<br>\n{e(i["desc"])}</li>' if i.get('desc') else f'<li>{name}</li>'
 os.makedirs(f'{out}/refinery29',exist_ok=True)
 # home
-links='\n'.join(f'<li><a href="{h}">{t}</a></li>' for h,t in [('refinery29/the-art-of-giving.html','Refinery29'),('page-2/index.html','Vogue Gifts Under $100'),('page-3/index.html','Forbes Holiday Gift Guide'),('page-4/index.html','The Atlantic Gift Guide'),('page-5/index.html','The Strategist Gift Hall of Fame'),('art-of-gifting/the-art-of-giving.html','The Art of Gifting')])
+links='\n'.join(f'<li><a href="{h}">{t}</a></li>' for h,t in [('refinery29/the-art-of-giving.html','Refinery29'),('page-2/index.html','Vogue Gifts Under $100'),('page-3/index.html','Forbes Holiday Gift Guide'),('page-4/index.html','The Atlantic Gift Guide'),('page-5/index.html','The Strategist Gift Hall of Fame'),('page-6/index.html','The Hollywood Reporter Holiday Gifts'),('art-of-gifting/the-art-of-giving.html','The Art of Gifting')])
 open(f'{out}/index.html','w').write(page('Home',f'<h1>Home</h1>\n<ul>\n{links}\n</ul>',0))
 # page 2 is the Vogue collage (built from _build/page2_template.html)
 _t=os.path.join(os.path.dirname(os.path.abspath(__file__)),'page2_template.html')
@@ -80,6 +80,17 @@ _intro='\n'.join(f'    <p>{_e(p.strip())}</p>' for p in _re.split(r'\n\s*\n',_it
 _cred='<br>'.join(f'{_e(p["file"])}: <a href="{_e(p["landing"])}">{_e(p["title"] or "Untitled")}</a> by {_e(p["creator"] or "unknown")}, <a href="{_e(p["license_url"] or "")}">CC {_e(p["license"].upper())} {_e(p["license_version"] or "")}</a>' for p in _P)
 os.makedirs(f'{out}/page-5',exist_ok=True)
 open(f'{out}/page-5/index.html','w',encoding='utf-8').write(open(os.path.join(_b,'page5_template.html'),encoding='utf-8').read().replace('__LEDE__',_img(_pk(0))).replace('__INTRO__',_intro).replace('__GRID__','\n'.join(_cards)).replace('__CREDITS__',_cred))
+
+# ---------- page 6: The Hollywood Reporter's top holiday gifts, images only ----------
+# (built from _build/thr_gifts.json: product name, store link, and the store's own product photo)
+_thr=[g for g in json.load(open(os.path.join(_b,'thr_gifts.json'),encoding='utf-8')) if g.get('og','').startswith('http')]
+_rnd6=__import__('random').Random(6)
+_imgs6=[]
+for g in _thr:
+    w=_rnd6.choice([80,95,110,120,135,150])     # small and uneven, like cut-out product shots in a column
+    _imgs6.append(f'<a href="{html.escape(g["url"])}"><img src="{html.escape(g["og"])}" alt="{html.escape(g["name"])}" style="width:{w}px" loading="lazy"></a>')
+os.makedirs(f'{out}/page-6',exist_ok=True)
+open(f'{out}/page-6/index.html','w',encoding='utf-8').write(open(os.path.join(_b,'page6_template.html'),encoding='utf-8').read().replace('__IMAGES__','\n'.join(_imgs6)))
 for n in range(6,6):
     os.makedirs(f'{out}/page-{n}',exist_ok=True)
     open(f'{out}/page-{n}/index.html','w').write(page(f'Page {n}',f'<p><a href="../index.html">Home</a></p>\n<h1>Page {n}</h1>\n<p>Coming soon.</p>',1))
