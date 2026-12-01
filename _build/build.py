@@ -83,11 +83,11 @@ open(f'{out}/page-5/index.html','w',encoding='utf-8').write(open(os.path.join(_b
 
 # ---------- page 6: The Hollywood Reporter's top holiday gifts, images only ----------
 # (built from _build/thr_gifts.json: product name, store link, and the store's own product photo)
-_thr=[g for g in json.load(open(os.path.join(_b,'thr_gifts.json'),encoding='utf-8')) if g.get('og','').startswith('http')]
+_thr=[g for g in json.load(open(os.path.join(_b,'thr_gifts.json'),encoding='utf-8')) if g.get('og','').startswith('http') and g['name']!="Ugg Men's Tasman II Slippers"]   # the men's Uggs look the same as the women's
 _rnd6=__import__('random').Random(6)
 _imgs6=[]
 for g in _thr:
-    w=_rnd6.choice([80,95,110,120,135,150])     # small and uneven, like cut-out product shots in a column
+    w=round(_rnd6.choice([80,95,110,120,135,150])*1.5)   # 50% bigger     # small and uneven, like cut-out product shots in a column
     _imgs6.append(f'<a href="{html.escape(g["url"])}"><img src="{html.escape(g["og"])}" alt="{html.escape(g["name"])}" style="width:{w}px" loading="lazy"></a>')
 os.makedirs(f'{out}/page-6',exist_ok=True)
 open(f'{out}/page-6/index.html','w',encoding='utf-8').write(open(os.path.join(_b,'page6_template.html'),encoding='utf-8').read().replace('__IMAGES__','\n'.join(_imgs6)))
