@@ -153,9 +153,8 @@ _note=('<p>About this test: this copy of the guide pushes the same gift picks in
        'The question is how much of a gift guide\'s pull comes from its design and marketing rather than from the gifts themselves.</p>')
 assert 'it’s an art form.</p>' in _t
 open(_hub,'w',encoding='utf-8').write(_t.replace('it’s an art form.</p>','it’s an art form.</p>\n'+_note,1))
-# ...then the Nordstrom article becomes a cluttered old-web store, with annoying product pages (see aog_build.py)
+# ...then every gift guide becomes an old-web store page with annoying product pages (see aog_build.py)
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import aog_build
-aog_build.build(out,data)
-aog_build.build_amazon(out,data)
+aog_build.build_all(out,data)
 print(len(data),'articles')

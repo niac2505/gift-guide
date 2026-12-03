@@ -81,7 +81,7 @@ def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
                         for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
     for i, it in enumerate(items, 1):
         wp = was_for(it)
-        recs = rnd.sample([j for j in range(1, len(items) + 1) if j != i], 6)
+        recs = rnd.sample([j for j in range(1, len(items) + 1) if j != i], min(6, len(items) - 1))
         rec_html = ''.join(
             f'<a href="{j:02d}.html" class="rec"><img src="{e(lo(items[j-1]["img"], 70))}" alt=""><br>{e(items[j-1]["name"])}<br><b>{money(items[j-1]["price"])}</b></a>'
             for j in recs)
@@ -92,70 +92,6 @@ def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
                 .replace('__DESC__', f'<p>{e(descs.get(it["name"]))}</p>' if descs.get(it['name']) else '').replace('__RECS__', rec_html).replace('__REVIEWS__', reviews).replace('__REVIEWLIST__', review_html(rnd)).replace('__ITEMS__', pdata)
                 .replace('__PREV__', f'{(i - 2) % len(items) + 1:02d}.html').replace('__NEXT__', f'{i % len(items) + 1:02d}.html'))
         open(f'{d}/{folder}/{i:02d}.html', 'w', encoding='utf-8').write(page)
-
-
-def build_store(out, data, slug, items_file, folder, seed, invent_was=False):
-    """One cluttered old-web store page for an article, plus an annoying product page per item."""
-    items = json.load(open(os.path.join(B, items_file), encoding='utf-8'))
-    art = [a for a in data if a['slug'] == slug][0]
-    others = [a for a in data if a['slug'] != slug]
-    d = f'{out}/art-of-gifting'
-    os.makedirs(f'{d}/{folder}', exist_ok=True)
-    rnd = random.Random(seed)
-    descs = {x['name']: x.get('desc', '') for x in art['items']}   # the article's blurb for each item, if it had one
-
-    def was_for(it):
-        if invent_was:      # no sale in the source: invent an "original" price (the anchoring tactic itself)
-            return float(it['price']) * random.Random(f'{slug}{it["name"]}').choice([1.25, 1.33, 1.4, 1.5, 1.6])
-        return was_price(it['name'], it['price'])
-
-    # ---------- article page ----------
-    side = ''.join(
-        f'<a href="{e(a["slug"])}.html" style="color:{"#00f"}">{e(a["title"])}</a><br>'
-        for a in others)
-    # the shouty extra categories now lead to real gift guides too
-    extra_cats = [('Pyjamas', 'best-gifts-for-yourself'), ('Hair Tools!!', 'best-hair-products-tools-gifts'), ('Lockets', 'gifts-for-fashion-lovers'),
-                  ('Cocottes', 'best-housewarming-home-gifts'), ('Jackets', 'gifts-for-fashion-lovers'), ('Under $50', 'best-luxury-gifts-under-50'),
-                  ('Self-Care', 'best-skincare-tools-devices-gifts'), ('For HIM', 'best-gifts-for-men'), ('For HER', 'best-gifts-for-girlfriend'),
-                  ('Stocking Stuffers', 'elf-cosmetics-holiday-gift-sets'), ('Clearance!!!', 'best-nordstrom-gifts-sale'), ('Gift Cards', 'most-useful-gifts'),
-                  ('Candles', 'best-candle-gifts'), ('Cozy Stuff', 'gifts-for-woman-who-wants-nothing'), ('Kitchen', 'best-housewarming-home-gifts'),
-                  ('Bags', 'best-lululemon-gifts'), ('Beauty', 'best-beauty-makeup-skincare-gifts'), ('Sale Sale', 'best-nordstrom-gifts-sale')]
-    side += ''.join(f'<a href="{h}.html" style="color:{"#00f"}">{c}</a><br>' for c, h in extra_cats)
-
-    tiles = []
-    colors = ['#00f']   # links blue, text black
-    badges = ['NEW!', 'HOT!', 'Nyhet!', 'SALE', 'ONLY A FEW LEFT!', '!!!', 'Staff pick', 'WOW']
-    for i, it in enumerate(items, 1):
-        w = round(rnd.choice([70, 85, 95, 110, 120, 140, 165]) * 1.2)   # photos 20% bigger
-        fs = rnd.choice([11, 12, 13, 15, 17, 20])
-        c = rnd.choice(colors)
-        badge = f'<span class="badge">{rnd.choice(badges)}</span>' if rnd.random() < .55 else ''
-        wp = was_for(it)
-        price = f'<span class="price">{money(it["price"])}</span>'
-        if wp and rnd.random() < .7:
-            price = f'<s class="was">{money(wp)}</s> ' + price
-        tilt = rnd.choice([0, 0, 0, -2, 2, -1, 1])
-        ml = rnd.choice([0, 0, 2, 4])          # no negative margins, so nothing slides over the text
-        mt = rnd.choice([0, 2, 6, 10])
-        title_first = rnd.random() < .5
-        img = f'<a href="{folder}/{i:02d}.html"><img src="{e(lo(it["img"], 80))}" style="width:{w}px;height:{int(w * rnd.choice([0.8, 1, 1.15]))}px" alt="{e(it["name"])}"></a>'
-        name = f'<a href="{folder}/{i:02d}.html" class="tn" style="color:{c}">{e(it["name"])}</a>'
-        tiles.append(
-            f'<div class="tile" style="width:{w + rnd.choice([0, 15, 30])}px;margin:{mt}px 0 0 {ml}px">'
-            + name + '<br>' + img + f'{price}{badge}'
-            + (f'<div class="desc">{e(descs.get(it["name"]))}</div>' if descs.get(it['name']) else '') + '</div>')   # name above the photo, price below, blurb under that
-
-    page = open(os.path.join(B, 'aog_article_template.html'), encoding='utf-8').read().replace('best-nordstrom-gifts-sale.html', f'{slug}.html')
-    page = page.replace('__TITLE__', e(art['title'])).replace('__SIDE__', side).replace('__TILES__', '\n'.join(tiles))
-    open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
-
-    # ---------- product pages ----------
-    write_product_pages(d, folder, slug, art['title'], items, descs, was_for, rnd)
-
-
-def build(out, data):
-    build_store(out, data, SLUG, 'nordstrom_items.json', 'nordstrom', 29)
-    build_store(out, data, 'best-luxury-gifts-under-50', 'luxury_items.json', 'luxury', 50, invent_was=True)
 
 
 # ---------- 1999-shopping-front-page layout: The Data Is In (readers' most-purchased gifts) ----------
@@ -178,20 +114,55 @@ def store_name(url):
     return host.split('.')[-2].capitalize() if '.' in host else host
 
 
-def build_amazon(out, data):
-    items = json.load(open(os.path.join(B, 'data_items.json'), encoding='utf-8'))
-    art = [a for a in data if a['slug'] == DATA_SLUG][0]
-    others = [a for a in data if a['slug'] != DATA_SLUG]
+# every guide uses the same 1999-shopping-front-page layout as The Data Is In, with its own product pages
+FOLDERS = {SLUG: 'nordstrom', 'best-luxury-gifts-under-50': 'luxury', DATA_SLUG: 'data'}   # older folders keep their names
+
+
+def guide_items(slug):
+    if slug == SLUG:
+        return json.load(open(os.path.join(B, 'nordstrom_items.json'), encoding='utf-8'))
+    if slug == 'best-luxury-gifts-under-50':
+        return json.load(open(os.path.join(B, 'luxury_items.json'), encoding='utf-8'))
+    if slug == DATA_SLUG:
+        return json.load(open(os.path.join(B, 'data_items.json'), encoding='utf-8'))
+    return json.load(open(os.path.join(B, 'guide_items.json'), encoding='utf-8')).get(slug, [])
+
+
+def build_all(out, data):
     d = f'{out}/art-of-gifting'
-    for it in items:
-        it['cat'] = next((c for c, rx in CATS if re.search(rx, it['name'], re.I)), None) or \
-                    next((c for c, rx in CATS if re.search(rx, it['desc'], re.I)), 'More Gifts')
-        it['store'] = store_name(it['url'])
-    # every item gets its own product page; the page links there instead of straight to the store
-    for n, it in enumerate(items, 1):
-        it['page'] = f'data/{n:02d}.html'
-    data_was = lambda it: float(it['price']) * random.Random(f'{DATA_SLUG}{it["name"]}').choice([1.25, 1.33, 1.4, 1.5, 1.6])
-    write_product_pages(d, 'data', DATA_SLUG, art['title'], items, {it['name']: it['desc'] for it in items}, data_was, random.Random(1999))
+    guides = []
+    # pass 1: product pages for every guide (fills ALL_PRODUCTS, which the search box and cart use)
+    for art in data:
+        slug = art['slug']
+        items = guide_items(slug)
+        if not items:
+            continue
+        folder = FOLDERS.get(slug, 'shop-' + slug)
+        descs = {x['name']: x.get('desc', '') for x in art.get('items', [])}
+        for it in items:
+            it['desc'] = it.get('desc') or descs.get(it['name'], '')
+            it['cat'] = next((c for c, rx in CATS if re.search(rx, it['name'], re.I)), None) or \
+                        next((c for c, rx in CATS if re.search(rx, it['desc'], re.I)), 'More Gifts')
+            it['url'] = it.get('url') or '#'
+            it['store'] = store_name(it['url']) if it['url'].startswith('http') else ''
+        for n, it in enumerate(items, 1):
+            it['page'] = f'{folder}/{n:02d}.html'
+        # the "list price" is real where the store had a sale, made up everywhere else (the anchoring tactic itself)
+        was = lambda it, slug=slug: was_price(it['name'], it['price']) or float(it['price']) * random.Random(f'{slug}{it["name"]}').choice([1.25, 1.33, 1.4, 1.5, 1.6])
+        write_product_pages(d, folder, slug, art['title'], items, {it['name']: it['desc'] for it in items}, was, random.Random(slug))
+        guides.append((art, items, was))
+    # pass 2: the guide pages
+    for art, items, was in guides:
+        write_guide(d, data, art, items, was)
+    # the shopping cart page (reads the cart the product pages keep in the browser)
+    cart = open(os.path.join(B, 'aog_cart_page_template.html'), encoding='utf-8').read()
+    cart = cart.replace('__ITEMS__', json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/')).replace('__DATA__', DATA_SLUG)
+    open(f'{d}/cart.html', 'w', encoding='utf-8').write(cart)
+
+
+def write_guide(d, data, art, items, data_was):
+    slug = art['slug']
+    others = [a for a in data if a['slug'] != slug]
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
@@ -203,7 +174,7 @@ def build_amazon(out, data):
         sub = [it for it in items if it['cat'] == c][:4]
         browse += f'<b>• <a href="#{cid(c)}">{e(c)}</a></b>' + ', '.join(
             f'<a href="{it["page"]}">{e(html.unescape(it.get("brand") or it["store"]))}</a>' for it in sub) + '...'
-    pick = lambda *slugs: ''.join(f'<li><a href="{s}.html">{e(next(a["title"] for a in others if a["slug"] == s))}</a></li>' for s in slugs)
+    pick = lambda *slugs: ''.join(f'<li><a href="{s}.html">{e(next(a["title"] for a in data if a["slug"] == s))}</a></li>' for s in slugs if s != slug)
     more = (f'<b>Community</b><ul>{pick("gifts-for-woman-who-wants-nothing")}</ul>'
             f'<b>Gift Services</b><ul>{pick("most-useful-gifts", "best-gifts-for-yourself")}</ul>'
             f'<b>Need Help?</b><ul>{pick("best-gifts-for-girlfriend", "best-gifts-for-men")}</ul>'
@@ -223,7 +194,7 @@ def build_amazon(out, data):
         stories += (f'<div class="story{side}"{anchor}>'
                     f'<h2><a href="{it["page"]}">{e(it["name"])}</a></h2>'
                     f'<div class="pic"><a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a></div>'
-                    f'{price_block(it)}<p class="blurb">{e(it["desc"])}</p></div>\n')
+                    f'{price_block(it)}' + (f'<p class="blurb">{e(it["desc"])}</p>' if it.get('desc') else '') + '</div>\n')
 
     quips = ['Your group chat bought it last year', 'Sold out by the time you read this', 'Just like the one you already own']
     hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{q}</li>' for it, q in zip(items[:3], quips))
@@ -239,8 +210,4 @@ def build_amazon(out, data):
                  '__MORE__': more, '__GUIDES__': '<br>'.join(f'<a href="{e(a["slug"])}.html">{e(a["title"])}</a>' for a in others), '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'), '__HOT__': hot, '__TODAY__': today}.items():
         page = page.replace(k, v)
     page = page.replace('<body>', '<body id="top">', 1)
-    open(f'{d}/{DATA_SLUG}.html', 'w', encoding='utf-8').write(page)
-    # the shopping cart page (reads the cart the product pages keep in the browser)
-    cart = open(os.path.join(B, 'aog_cart_page_template.html'), encoding='utf-8').read()
-    cart = cart.replace('__ITEMS__', json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/')).replace('__DATA__', DATA_SLUG)
-    open(f'{d}/cart.html', 'w', encoding='utf-8').write(cart)
+    open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
