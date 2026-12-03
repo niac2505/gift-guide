@@ -211,6 +211,12 @@ document.getElementById('add').addEventListener('click', ev => {
 });
 
 // 6) dead links, the wheel, the chat bubble and the countdown strip
+// the reviews come up in a different order on every visit
+(function () {
+  const box = document.getElementById('reviews'), rs = [...box.querySelectorAll('.review')];
+  for (let k = rs.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [rs[k], rs[j]] = [rs[j], rs[k]]; }
+  rs.forEach(r => box.appendChild(r));
+})();
 document.querySelectorAll('.frame a[href="#"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); }));
 document.getElementById('spin').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); ad('winner'); ad('deal'); });
 const chat = document.getElementById('chat'), lines = ['Hi!! Are you shopping for someone special? I can help!!', 'Still there?', 'This item is selling FAST!!', 'Can I interest you in our gift protection plan?', 'Hello??'];

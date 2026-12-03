@@ -40,12 +40,27 @@ REVIEW_POOL = [
     ('Influencer-approved (me)', 'I have 212 followers and all of them need this. I told them. Most of them unfollowed, but the ones who stayed get it.'),
     ('Is it a gift? Is it a lifestyle?', 'Yes.'),
     ('Wish I could give 6 stars', 'The site wouldn\'t let me so I gave 4. Please read this as 6.'),
+    ('My dog approves', 'He sniffed it for a full minute. He has never sniffed anything for a full minute. Five stars from both of us.'),
+    ('Bought it for my boss', 'Got promoted the next day. Coincidence? My lawyer says I can\'t say. But no.'),
+    ('Not a scam!!', 'I was worried it was too good to be true. It was exactly as good to be true. Maybe even a little more.'),
+    ('Ate dinner next to it', 'Didn\'t want it to feel lonely on its first night. We had pasta. It was the best date I\'ve been on in years.'),
+    ('Returned it, bought it again', 'Panicked and sent it back. Missed it immediately. Paid the restocking fee with a smile.'),
+    ('Grandma cried', 'She is 94 and has seen everything. She had not seen this. She has now. She cried.'),
+    ('Ruined other gifts for me', 'Everything else I own now looks cheap and sad next to it. I had to buy more of these to balance the room.'),
+    ('Do not buy this', 'Unless you want to be the favorite. Then buy two.'),
+    ('Fits perfectly', 'I don\'t know what size I ordered or what it was supposed to fit, but it fits. Into my life.'),
+    ('The packaging alone', 'I opened it slowly, like a movie. My neighbors watched through the window. Nobody looked away.'),
+    ('Exceeded my expectations', 'My expectations were already unreasonably high because of the ads. It met them. It shook their hand.'),
+    ('Instant classic', 'Wrapped it at 9am. By noon it was a family heirloom. By dinner my cousins were fighting over the will.'),
+    ('A little too perfect', 'Honestly suspicious how much I love it. One star off in case it\'s a trick.'),
+    ('Told everyone at the gym', 'Now nobody talks to me at the gym, but that\'s their loss.'),
+    ('Worth the 3am purchase', 'Couldn\'t sleep, added to cart, woke up to a confirmation email and a feeling of peace.'),
 ]
-REVIEWERS = ['GiftGuru_99', 'Brenda (Ohio)', 'xXshopaholicXx', 'A Verified Buyer', 'mom of 4', 'Kevin', 'TotallyRealCustomer', 'Deb in Accounting', 'holidayhero2001', 'J.', 'Someone\'s Aunt', 'gifted_and_talented']
+REVIEWERS = ['GiftGuru_99', 'Brenda (Ohio)', 'xXshopaholicXx', 'A Verified Buyer', 'mom of 4', 'Kevin', 'TotallyRealCustomer', 'Deb in Accounting', 'holidayhero2001', 'J.', 'Someone\'s Aunt', 'gifted_and_talented', 'dad_who_grills', 'Marcy K.', 'not_a_bot_42', 'Tina (verified-ish)', 'BigGiftEnergy', 'Uncle Rob', 'ShopTilYouDrop', 'Pat from IT']
 
 def review_html(rnd):
     out = ''
-    for (title, body), who in zip(rnd.sample(REVIEW_POOL, 5), rnd.sample(REVIEWERS, 5)):
+    for (title, body), who in zip(rnd.sample(REVIEW_POOL, 8), rnd.sample(REVIEWERS, 8)):   # 8 per page
         stars = rnd.choice(['★★★★★', '★★★★★', '★★★★☆'])
         out += (f'<div class="review">{stars}<br><b>{e(title)}</b><br>By {e(who)}, {rnd.randint(2, 28)} days ago &nbsp;|&nbsp; '
                 f'{rnd.randint(3, 900)} people found this helpful<br>{e(body)}</div>')
