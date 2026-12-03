@@ -41,7 +41,7 @@
   /* ---- the annoying layer (same black and blue) ---- */
   .ad { position: fixed; z-index: 1000; width: 280px; background: #fff; border: 2px solid #000; }
   .ad .bar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: #000; border-bottom: 1px solid #000; font-weight: bold; padding: 6px 10px; }
-  .ad .x { font-weight: bold; padding: 0 3px; cursor: pointer; }
+  .x { font-weight: bold; padding: 0 4px; cursor: pointer; }   /* every close control is the same small X button */
   .ad .body { padding: 16px 20px; text-align: center; }
   .ad .body img { width: 110px; height: 110px; object-fit: contain; }
   .ad .big { font-weight: bold; color: #000; }
@@ -53,10 +53,10 @@
   #veil { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; display: none; }
   #modal { position: fixed; z-index: 1600; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 420px; background: #fff; border: 3px solid #000; padding: 16px; text-align: center; display: none; }
   #modal h2 { margin: 0; font-weight: bold; color: #000; }
-  #modal .x { position: absolute; top: 4px; right: 6px; cursor: pointer; text-decoration: underline; }
+  #modal .x { position: absolute; top: 6px; right: 6px; }
   #modal input { width: 80%; padding: 4px; margin: 8px 0; }
   #chat { position: fixed; right: 12px; bottom: 44px; z-index: 900; width: 220px; background: #fff; border: 1px solid #00f; display: none; }
-  #chat .bar { background: #fff; color: #000; border-bottom: 1px solid #000; font-weight: bold; padding: 3px; }
+  #chat .bar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: #000; border-bottom: 1px solid #000; font-weight: bold; padding: 6px 10px; }
   #chat .msg { padding: 8px; }
   #strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #fff; border-top: 2px solid #000; color: #000; text-align: center; font-weight: bold; padding: 6px; }
 </style>
@@ -98,13 +98,13 @@
 </div>
 
 <div id="veil"></div>
-<div id="modal"><span class="x" id="mx">close</span>
+<div id="modal"><button class="x" id="mx" title="close">X</button>
   <h2>WAIT!!!</h2><p><b>Don't leave yet!</b> Get <b style="color:#000">15% OFF</b> your first order when you join our list!</p>
   <input placeholder="Your email address (not actually sent anywhere)">
   <br><a id="myes" style="font-weight: bold;color:#00f;text-decoration:underline;cursor:pointer">YES! I LOVE SAVING!</a>
   <br><a id="mno" style="color:#000;text-decoration:underline;cursor:pointer">No thanks, I'd rather pay full price</a></div>
-<div id="chat"><div class="bar">Gift Expert "Brittany" <span style="float:right;cursor:pointer" id="chatx">_</span></div><div class="msg" id="chatmsg">Hi!! Are you shopping for someone special? I can help!!</div></div>
-<div id="strip"><span class="blink">!!!</span> FREE SHIPPING ENDS IN <span id="count">00:04:59</span> <span class="blink">!!!</span> &nbsp; <a href="#">Shop now!</a> <a href="#" id="stripx" style="margin-left:20px">[hide]</a></div>
+<div id="chat"><div class="bar"><span>Gift Expert "Brittany"</span><button class="x" id="chatx" title="close">X</button></div><div class="msg" id="chatmsg">Hi!! Are you shopping for someone special? I can help!!</div></div>
+<div id="strip"><span class="blink">!!!</span> FREE SHIPPING ENDS IN <span id="count">00:04:59</span> <span class="blink">!!!</span> &nbsp; <a href="#">Shop now!</a> <button class="x" id="stripx" title="close" style="margin-left:20px">X</button></div>
 
 <script>
 // ===== A deliberately annoying old-web store page: popups, ads and detours =====
