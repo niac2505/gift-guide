@@ -24,7 +24,7 @@
   .reviews { margin-top: 20px; border-top: 1px solid #000; }
   .review { margin: 0 0 14px; max-width: 640px; }
   .add { font-weight: bold; padding: 4px 16px; cursor: pointer; }
-  #cartbox { position: fixed; top: 10px; right: 10px; z-index: 960; background: #fff; border: 1px solid #000; padding: 4px 8px; }
+  #cartbox { display: block; background: #fff; }   /* first box in the side column, lined up with the others */
   #cartbox.bump { background: #ff0; }
   .flyer { position: fixed; z-index: 970; width: 60px; height: 60px; object-fit: contain; background: #fff; border: 1px solid #000; pointer-events: none;
            transition: transform .7s ease-in, opacity .7s ease-in; }
@@ -63,7 +63,6 @@
 </head>
 <body>
 <div class="frame">
-  <a id="cartbox" href="../cart.html">Shopping Cart: <span id="cartn">0</span> items</a>
   <div class="top"><a class="logo" href="../best-nordstrom-gifts-sale.html">www.ArtOfGifting.com</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../best-nordstrom-gifts-sale.html">Crowd-Pleasing Nordstrom Gifts On Sale To Save Big On</a> &gt; <a href="#">Ugg</a> &gt; <b>39% off Ugg Maxi Curly Genuine Shearling Scuff Slipper</b>
     &nbsp; | &nbsp; <a href="09.html">« prev item</a> · <a href="11.html">next item »</a></div>
@@ -87,6 +86,7 @@
       <div class="fine">*Free shipping on orders over $49.99 within the contiguous 48 states, excluding oversized items, gift cards, items shipped to APO/FPO addresses, and orders placed on days ending in "y". Price shown from Refinery29's guide. Sale prices may change.</div>
     </div>
     <div class="side">
+      <a id="cartbox" class="box" href="../cart.html">Shopping Cart: <span id="cartn">0</span> items</a>
       <div class="box"><b class="blink">HURRY!!!</b><br><b>Only <span id="left">7</span> left!</b><br><span id="viewing">23</span> people are looking at this right now</div>
       <div class="box"><b>Free Shipping!</b><br>Free Returns<br>110% Price Protection</div>
       <div class="box"><a href="#" id="spin"><b>SPIN THE WHEEL<br>FOR A PRIZE!!</b></a></div>
