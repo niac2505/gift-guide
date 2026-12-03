@@ -58,8 +58,9 @@
   #chat .msg { padding: 8px; }
   #strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #fff; border-top: 2px solid #000; color: #000; text-align: center; font-weight: bold; padding: 6px; }
   /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
-  body h1, html body h1 * { font-size: 2em !important; font-weight: bold !important; }
-  body h2, html body h2 * { font-size: 1.5em !important; font-weight: bold !important; }
+  body h1 { font-size: 2em !important; font-weight: bold !important; }
+  body h2 { font-size: 1.5em !important; font-weight: bold !important; }
+  html body h1 *, html body h2 * { font-size: inherit !important; font-weight: inherit !important; }   /* a link inside a heading stays the heading's size */
   h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
 </style>
 </head>

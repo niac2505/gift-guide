@@ -28,8 +28,9 @@
   .stray { display: block; align-self: center; }
   .foot { text-align: center; margin-top: 10px; }
   /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
-  body h1, html body h1 * { font-size: 2em !important; font-weight: bold !important; }
-  body h2, html body h2 * { font-size: 1.5em !important; font-weight: bold !important; }
+  body h1 { font-size: 2em !important; font-weight: bold !important; }
+  body h2 { font-size: 1.5em !important; font-weight: bold !important; }
+  html body h1 *, html body h2 * { font-size: inherit !important; font-weight: inherit !important; }   /* a link inside a heading stays the heading's size */
   h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
 </style>
 </head>

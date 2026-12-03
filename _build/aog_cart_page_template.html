@@ -19,8 +19,9 @@
   .picks a { display: inline-block; width: 120px; vertical-align: top; margin: 0 10px 10px 0; }
   .picks img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
   /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
-  body h1, html body h1 * { font-size: 2em !important; font-weight: bold !important; }
-  body h2, html body h2 * { font-size: 1.5em !important; font-weight: bold !important; }
+  body h1 { font-size: 2em !important; font-weight: bold !important; }
+  body h2 { font-size: 1.5em !important; font-weight: bold !important; }
+  html body h1 *, html body h2 * { font-size: inherit !important; font-weight: inherit !important; }   /* a link inside a heading stays the heading's size */
   h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
 </style>
 </head>
