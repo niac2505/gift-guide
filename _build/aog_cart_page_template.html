@@ -256,6 +256,19 @@
   // a deal countdown that quietly starts over
   let secs = 599;
   setInterval(() => { secs = secs > 0 ? secs - 1 : 599; document.getElementById('tick').textContent = '00:' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
+
+  // checkboxes can't be unchecked: every try gets a round of "are you sure?" pop-ups, then stays checked
+  const SURE = [
+    ['Are you sure? Your gifts will look so sad without it.', 'Are you REALLY sure? Most shoppers keep this on.', 'Hmm, something went wrong. We kept it checked for you!'],
+    ['Are you sure you want to give that up?', 'Last chance! People who uncheck this usually regret it.', 'Good news: we saved your selection. It stays on!'],
+    ['Wait, are you sure?', 'Are you sure you\'re sure?', 'We\'ll assume that was an accident. Still checked!']
+  ];
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('click', ev => {
+    if (cb.checked) return;              // checking it again is always allowed
+    ev.preventDefault();                 // it never actually unchecks
+    const s = SURE[Math.floor(Math.random() * SURE.length)];
+    setTimeout(() => { if (confirm(s[0]) && confirm(s[1])) alert(s[2]); cb.checked = true; }, 0);
+  }));
 </script>
 </body>
 </html>

@@ -23,8 +23,8 @@
   .search select, .search input { display: block; max-width: 100%; box-sizing: border-box; margin-bottom: 10px; }   /* 10px between the search controls */
   .box ul, .box ol { margin: 4px 0; padding-left: 20px; }
   .browse b { display: block; margin-top: 6px; }
-  .welcome { margin-bottom: 20px; }
-  .cols > div:nth-child(2) > h1 { margin: 20px 0; }   /* double the room above and below the page title */
+  .welcome { margin-bottom: 40px; }
+  .cols > div:nth-child(2) > h1 { margin: 40px 0 20px; }   /* double the room above and below the page title */
   .search .in { position: relative; }
   #sugg { position: absolute; left: 10px; top: 76px; width: 300px; background: #fff; border: 1px solid #000; z-index: 20; display: none; }
   #sugg a { display: block; padding: 3px 8px; text-decoration: none; }
@@ -67,8 +67,8 @@ __STORIES__
   </div>
 
   <div>
-    <div class="box"><h4>SHOPPING CART</h4><div class="in"><a href="cart.html">Shopping Cart: <span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
-    <div class="box"><div class="in">What are they gifting in <a href="luxury-travel-gifts.html">Austin, Texas</a>? <a href="best-candle-gifts.html">A candle.</a> It's always a candle.<br>Shopping for <a href="gifts-for-woman-who-wants-nothing.html">someone who wants nothing</a>? Great news: we have <a href="most-useful-gifts.html">29 things</a> they also don't want.<br>Still stuck? <a href="best-gifts-for-yourself.html">Buy something for yourself</a>. You've earned it. Probably.</div></div>
+    <div class="box"><h4>SHOPPING CART</h4><div class="in"><a href="cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
+    <div class="box"><div class="in">What are they gifting in Austin, Texas? <a href="best-candle-gifts.html">A candle.</a> It's always a candle.<br>Shopping for <a href="gifts-for-woman-who-wants-nothing.html">someone who wants nothing</a>? Great news: we have <a href="most-useful-gifts.html">29 things</a> they also don't want.<br>Still stuck? <a href="best-gifts-for-yourself.html">Buy something for yourself</a>. You've earned it. Probably.</div></div>
     <div class="box"><h4>Hot Gifts Everyone Already Has</h4><div class="in">Updated hourly. (It is not updated hourly.)<ol>__HOT__</ol>» <a href="#stories">More things you were told to want</a></div></div>
 __TODAY__
   </div>
@@ -76,12 +76,18 @@ __TODAY__
 
 
 <script>
+  // little messages under the cart count
+  function cartNag(n) {
+    const full = [n + ' items waiting for you to purchase!', n + ' items are getting lonely in your cart.', 'Almost there! Add a few more?', n + ' items reserved for you (for now).', 'Your cart misses you. Check out today!', 'Treat yourself: ' + n + ' items is barely a start.'];
+    const empty = ['Your cart is empty. Your loved ones have noticed.', 'Nothing here yet? Everyone else is shopping.', 'An empty cart is a sad cart.'];
+    const a = n ? full : empty; return a[Math.floor(Math.random() * a.length)];
+  }
   // cart count, kept in this browser by the product pages
   (function () {
     let n = 0;
     try { n = (JSON.parse(localStorage.getItem('aogCart')) || []).reduce((t, x) => t + x.q, 0); } catch (e) {}
     document.getElementById('cartn').textContent = n;
-    document.getElementById('cartnag').textContent = n ? 'Almost there! Add a few more?' : 'Your cart is empty. Your loved ones have noticed.';
+    document.getElementById('cartnag').textContent = cartNag(n);
   })();
   // ---- search that won't stop suggesting things ----
   const PRODUCTS = __ALLITEMS__;   // every product page: {n, i, p, h}

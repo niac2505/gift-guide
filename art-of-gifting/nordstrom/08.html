@@ -23,7 +23,11 @@
   .reviews { margin-top: 20px; border-top: 1px solid #000; }
   .review { margin: 0 0 14px; max-width: 640px; }
   .add { font-weight: bold; padding: 4px 16px; cursor: pointer; }
-  #cartbox { display: block; background: #fff; }   /* first box in the side column, lined up with the others */
+  /* cart box: same as the Data page one, up in the top right corner */
+  #cartbox { position: absolute; top: 20px; right: 20px; width: 220px; box-sizing: border-box; border: 1px solid #000; background: #fff; }
+  html body #cartbox h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold !important; }
+  #cartbox .in { padding: 10px; }
+  .top, .crumbs { margin-right: 250px; }
   #cartbox.bump { background: #ff0; }
   .flyer { position: fixed; z-index: 970; width: 60px; height: 60px; object-fit: contain; background: #fff; border: 1px solid #000; pointer-events: none;
            transition: transform .7s ease-in, opacity .7s ease-in; }
@@ -66,6 +70,7 @@
 </head>
 <body>
 <div class="frame">
+  <div id="cartbox"><h4>SHOPPING CART</h4><div class="in"><a href="../cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
   <div class="top"><a class="logo" href="../best-nordstrom-gifts-sale.html">www.ArtOfGifting.com</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../best-nordstrom-gifts-sale.html">Crowd-Pleasing Nordstrom Gifts On Sale To Save Big On</a> &gt; <a href="#">Leveret</a> &gt; <b>20% off Leveret Men&#x27;s 100% Cotton Flannel Robe</b>
     &nbsp; | &nbsp; <a href="07.html">« prev item</a> · <a href="09.html">next item »</a></div>
@@ -89,7 +94,6 @@
       <div class="fine">*Free shipping on orders over $49.99 within the contiguous 48 states, excluding oversized items, gift cards, items shipped to APO/FPO addresses, and orders placed on days ending in "y". Price shown from Refinery29's guide. Sale prices may change.</div>
     </div>
     <div class="side">
-      <a id="cartbox" class="box" href="../cart.html">Shopping Cart: <span id="cartn">0</span> items</a>
       <div class="box"><b class="blink">HURRY!!!</b><br><b>Only <span id="left">7</span> left!</b><br><span id="viewing">23</span> people are looking at this right now</div>
       <div class="box"><b>Free Shipping!</b><br>Free Returns<br>110% Price Protection</div>
       <div class="box"><a href="#" id="spin"><b>SPIN THE WHEEL<br>FOR A PRIZE!!</b></a></div>
@@ -174,8 +178,15 @@ const loadCart = () => { try { return JSON.parse(localStorage.getItem(CART_KEY))
 const saveCart = c => { try { localStorage.setItem(CART_KEY, JSON.stringify(c)); } catch (e) {} };
 const here = ITEMS.find(x => x.h === location.pathname.split('/').pop()) || ITEMS[0];
 const cartCount = () => loadCart().reduce((t, x) => t + x.q, 0);
+// little messages under the cart count
+  function cartNag(n) {
+    const full = [n + ' items waiting for you to purchase!', n + ' items are getting lonely in your cart.', 'Almost there! Add a few more?', n + ' items reserved for you (for now).', 'Your cart misses you. Check out today!', 'Treat yourself: ' + n + ' items is barely a start.'];
+    const empty = ['Your cart is empty. Your loved ones have noticed.', 'Nothing here yet? Everyone else is shopping.', 'An empty cart is a sad cart.'];
+    const a = n ? full : empty; return a[Math.floor(Math.random() * a.length)];
+  }
 let inCart = cartCount();
 document.getElementById('cartn').textContent = inCart;
+document.getElementById('cartnag').textContent = cartNag(inCart);
 function addOne() {
   const c = loadCart(), key = 'nordstrom/' + here.h;
   const row = c.find(x => x.h === key);
@@ -198,6 +209,7 @@ function fly(delay) {
       f.remove();
       addOne();
       document.getElementById('cartn').textContent = ++inCart;
+      document.getElementById('cartnag').textContent = cartNag(inCart);
       box.classList.add('bump'); setTimeout(() => box.classList.remove('bump'), 200);
     }, 700);
   }, delay);
@@ -232,6 +244,19 @@ setInterval(() => { secs = secs <= 0 ? 299 : secs - 1; document.getElementById('
 document.getElementById('stripx').addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); const s = document.getElementById('strip'); s.style.display = 'none'; setTimeout(() => { s.style.display = 'block'; }, 8000); });
 setInterval(() => { document.getElementById('viewing').textContent = 15 + Math.floor(Math.random() * 40); }, 2500);
 setInterval(() => { const l = document.getElementById('left'); if (+l.textContent > 2) l.textContent = +l.textContent - 1; }, 9000);
+
+  // checkboxes can't be unchecked: every try gets a round of "are you sure?" pop-ups, then stays checked
+  const SURE = [
+    ['Are you sure? Your gifts will look so sad without it.', 'Are you REALLY sure? Most shoppers keep this on.', 'Hmm, something went wrong. We kept it checked for you!'],
+    ['Are you sure you want to give that up?', 'Last chance! People who uncheck this usually regret it.', 'Good news: we saved your selection. It stays on!'],
+    ['Wait, are you sure?', 'Are you sure you\'re sure?', 'We\'ll assume that was an accident. Still checked!']
+  ];
+  document.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('click', ev => {
+    if (cb.checked) return;              // checking it again is always allowed
+    ev.preventDefault();                 // it never actually unchecks
+    const s = SURE[Math.floor(Math.random() * SURE.length)];
+    setTimeout(() => { if (confirm(s[0]) && confirm(s[1])) alert(s[2]); cb.checked = true; }, 0);
+  }));
 </script>
 </body>
 </html>
