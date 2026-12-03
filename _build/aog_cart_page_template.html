@@ -15,10 +15,10 @@
   table { border-collapse: collapse; width: 100%; }
   td, th { padding: 6px 10px; border-bottom: 1px solid #000; text-align: left; vertical-align: top; }
   td.r, th.r { text-align: right; }
-  td img { width: 60px; height: 60px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  td img { width: 120px; height: 120px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
   .nag { margin: 0 0 8px; }
-  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
-  .picks img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .picks img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: contain; object-position: left top; margin-bottom: 4px; filter: brightness(1.12) contrast(1.08); }   /* photos fill each column */
   .picks button, .offer button { margin-top: 4px; }
   .meter { font-family: monospace; letter-spacing: -1px; }
   .side ul { margin: 4px 0; padding-left: 20px; }

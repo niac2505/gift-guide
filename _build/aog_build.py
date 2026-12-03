@@ -76,7 +76,7 @@ def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
     tpl = open(os.path.join(B, 'aog_product_template.html'), encoding='utf-8').read()
     tpl = tpl.replace('../best-nordstrom-gifts-sale.html', f'../{slug}.html').replace('Nordstrom Gifts On Sale', e(title))
     tpl = tpl.replace('__FOLDER__', folder)
-    ALL_PRODUCTS.extend({'n': html.unescape(x['name']), 'i': lo(x['img'], 100), 'p': money(x['price']), 'h': f'{folder}/{k:02d}.html'} for k, x in enumerate(items, 1))
+    ALL_PRODUCTS.extend({'n': html.unescape(x['name']), 'i': lo(x['img'], 250), 'p': money(x['price']), 'h': f'{folder}/{k:02d}.html'} for k, x in enumerate(items, 1))
     pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 70), 'p': money(x['price']), 'h': f'{k:02d}.html'}
                         for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
     for i, it in enumerate(items, 1):
