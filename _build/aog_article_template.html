@@ -9,7 +9,7 @@
   a { color: #00f; }
   /* every piece of text the same: default size, normal weight, no capitals */
   button, select, input { font-family: inherit; }
-  body *, button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
+  body *:not(h1):not(h2), button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
   .top { text-align: center; }
   .top .logo { font-weight: bold; }
   .top .bar { }
@@ -17,7 +17,6 @@
   .side { line-height: 1.2; }
   .side b { color: #000; }
   .side a { font-weight: bold; }
-  h1 { margin: 4px 0; font-weight: bold; color: #000; }
   .jumble { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px 8px; align-items: start; line-height: 1.1; }   /* about 5 per row */
   .tile { position: relative; padding: 2px; width: auto !important; min-width: 0; overflow-wrap: anywhere; }
   .tile img { display: block; max-width: 100%; object-fit: contain; object-position: left top; }   /* photo hugs the left edge, in line with the text */
@@ -28,6 +27,10 @@
   .desc { margin-top: 4px; }
   .stray { display: block; align-self: center; }
   .foot { text-align: center; margin-top: 10px; }
+  /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
+  body h1, html body h1 * { font-size: 2em !important; font-weight: bold !important; }
+  body h2, html body h2 * { font-size: 1.5em !important; font-weight: bold !important; }
+  h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
 </style>
 </head>
 <body>
@@ -36,9 +39,9 @@
 </div>
 <div class="cols">
   <div class="side">
-    <b>Gift guides</b><br>
+    <h2>Gift guides</h2>
     __SIDE__
-    <b>Hot deals!!!</b><br>
+    <h2>Hot deals!!!</h2>
     <a href="most-wanted-best-selling-products-holiday-gifts.html">Click here!!</a><br><a href="gen-z-holiday-gift-ideas.html">Click here too</a><br><a href="luxury-travel-gifts.html">Wide Gifts</a><br><a href="best-booktok-reader-gifts.html">Narrow Gifts</a>
   </div>
   <div>

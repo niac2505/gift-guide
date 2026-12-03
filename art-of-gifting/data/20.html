@@ -9,7 +9,7 @@
   a { color: #00f; }
   /* every piece of text the same: default size, normal weight, no capitals */
   button, select, input { font-family: inherit; }
-  body *, button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
+  body *:not(h1):not(h2), button, select, input { font-size: 16px !important; font-weight: normal !important; text-transform: none !important; letter-spacing: normal !important; }
   .top { text-align: center; }
   .top .logo { font-weight: bold; }
   .crumbs { margin: 4px 0; }
@@ -17,7 +17,6 @@
   .prod .pic img { width: 100%; }
   .thumbs { display: flex; gap: 4px; margin-top: 4px; } .prod .pic .thumbs img { width: 60px; }   /* small thumbnails, not full width */
   .brand { font-weight: bold; text-transform: uppercase; }
-  h1 { margin: 2px 0 6px; font-weight: bold; color: #000; }
   .price { color: #000; font-weight: bold; }
   .save { color: #000; font-weight: bold; }
   .opts { margin: 10px 0; line-height: 2; }
@@ -33,7 +32,6 @@
   .side .box { border: 1px solid #000; margin-bottom: 8px; padding: 4px; text-align: center; }
   .side .box b { color: #000; }
   .recs { margin-top: 12px; border-top: 1px solid #000; }
-  .recs h3 { margin: 4px 0; font-weight: bold; color: #000; }
   .rec { display: inline-block; width: 120px; vertical-align: top; margin: 4px; }
   .rec img { width: 120px; height: 120px; object-fit: contain; }
   .rec b { color: #000; }
@@ -52,13 +50,17 @@
   .ad .nothx { display: block; margin-top: 10px; color: #000; text-decoration: underline; cursor: pointer; }
   #veil { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; display: none; }
   #modal { position: fixed; z-index: 1600; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 420px; background: #fff; border: 3px solid #000; padding: 16px; text-align: center; display: none; }
-  #modal h2 { margin: 0; font-weight: bold; color: #000; }
+  #modal h2 { margin: 0 0 8px; }
   #modal .x { position: absolute; top: 6px; right: 6px; }
   #modal input { width: 80%; padding: 4px; margin: 8px 0; }
   #chat { position: fixed; right: 12px; bottom: 44px; z-index: 900; width: 220px; background: #fff; border: 1px solid #00f; display: none; }
   #chat .bar { display: flex; justify-content: space-between; align-items: center; background: #fff; color: #000; border-bottom: 1px solid #000; font-weight: bold; padding: 6px 10px; }
   #chat .msg { padding: 8px; }
   #strip { position: fixed; left: 0; right: 0; bottom: 0; z-index: 950; background: #fff; border-top: 2px solid #000; color: #000; text-align: center; font-weight: bold; padding: 6px; }
+  /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
+  body h1, html body h1 * { font-size: 2em !important; font-weight: bold !important; }
+  body h2, html body h2 * { font-size: 1.5em !important; font-weight: bold !important; }
+  h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
 </style>
 </head>
 <body>
@@ -93,8 +95,8 @@
       <div class="box">SAFE SHOPPING<br>CERTIFIED</div>
     </div>
   </div>
-  <div class="recs"><h3>Customers who looked at this also looked at:</h3><a href="10.html" class="rec"><img src="https://www.refinery29.com/images/12020638.png?width=70" alt=""><br>In Good Taste 2026 Wine Advent Calendar<br><b>$139.99</b></a><a href="09.html" class="rec"><img src="https://www.refinery29.com/images/12020669.png?width=70" alt=""><br>Owala 32 oz FreeSip Stainless Steel Water Bottle<br><b>$34.99</b></a><a href="25.html" class="rec"><img src="https://www.refinery29.com/images/12020660.png?width=70" alt=""><br>Frye &amp; Co Miranda Patchwork Boot<br><b>$149.96</b></a><a href="21.html" class="rec"><img src="https://www.refinery29.com/images/12020617.png?width=70" alt=""><br>Nécessaire The Body Wash Duo Set<br><b>$39.00</b></a><a href="07.html" class="rec"><img src="https://www.refinery29.com/images/12020635.png?width=70" alt=""><br>Charlotte Tilbury Matte Revolution Hydrating Lipstick<br><b>$39.00</b></a><a href="19.html" class="rec"><img src="https://www.refinery29.com/images/12020598.png?width=70" alt=""><br>Bellesa Pebble<br><b>$79.00</b></a></div>
-  <div class="reviews" id="reviews"><h3>Customer Reviews</h3><div class="review">★★★★☆<br><b>It came in a box</b><br>By Someone&#x27;s Aunt, 19 days ago &nbsp;|&nbsp; 729 people found this helpful<br>And the box was SO nice. I kept the box. I gave away the gift. I keep the box by my bed.</div><div class="review">★★★★★<br><b>Instant classic</b><br>By gifted_and_talented, 18 days ago &nbsp;|&nbsp; 218 people found this helpful<br>Wrapped it at 9am. By noon it was a family heirloom. By dinner my cousins were fighting over the will.</div><div class="review">★★★★★<br><b>Ruined other gifts for me</b><br>By BigGiftEnergy, 10 days ago &nbsp;|&nbsp; 506 people found this helpful<br>Everything else I own now looks cheap and sad next to it. I had to buy more of these to balance the room.</div><div class="review">★★★★☆<br><b>Bought it for my boss</b><br>By holidayhero2001, 13 days ago &nbsp;|&nbsp; 347 people found this helpful<br>Got promoted the next day. Coincidence? My lawyer says I can&#x27;t say. But no.</div><div class="review">★★★★★<br><b>My family finally respects me</b><br>By A Verified Buyer, 15 days ago &nbsp;|&nbsp; 858 people found this helpful<br>Gave this at Thanksgiving. My uncle cried. My aunt cried. The dog cried. Nobody talked about politics.</div><div class="review">★★★★★<br><b>Changed my life. Literally.</b><br>By Kevin, 3 days ago &nbsp;|&nbsp; 323 people found this helpful<br>I was a different person before this arrived. Worse. Sadder. My therapist says I don&#x27;t need her anymore.</div><div class="review">★★★★★<br><b>Fits perfectly</b><br>By mom of 4, 5 days ago &nbsp;|&nbsp; 183 people found this helpful<br>I don&#x27;t know what size I ordered or what it was supposed to fit, but it fits. Into my life.</div><div class="review">★★★★☆<br><b>Worth the 3am purchase</b><br>By xXshopaholicXx, 14 days ago &nbsp;|&nbsp; 251 people found this helpful<br>Couldn&#x27;t sleep, added to cart, woke up to a confirmation email and a feeling of peace.</div></div>
+  <div class="recs"><h2>Customers who looked at this also looked at:</h2><a href="10.html" class="rec"><img src="https://www.refinery29.com/images/12020638.png?width=70" alt=""><br>In Good Taste 2026 Wine Advent Calendar<br><b>$139.99</b></a><a href="09.html" class="rec"><img src="https://www.refinery29.com/images/12020669.png?width=70" alt=""><br>Owala 32 oz FreeSip Stainless Steel Water Bottle<br><b>$34.99</b></a><a href="25.html" class="rec"><img src="https://www.refinery29.com/images/12020660.png?width=70" alt=""><br>Frye &amp; Co Miranda Patchwork Boot<br><b>$149.96</b></a><a href="21.html" class="rec"><img src="https://www.refinery29.com/images/12020617.png?width=70" alt=""><br>Nécessaire The Body Wash Duo Set<br><b>$39.00</b></a><a href="07.html" class="rec"><img src="https://www.refinery29.com/images/12020635.png?width=70" alt=""><br>Charlotte Tilbury Matte Revolution Hydrating Lipstick<br><b>$39.00</b></a><a href="19.html" class="rec"><img src="https://www.refinery29.com/images/12020598.png?width=70" alt=""><br>Bellesa Pebble<br><b>$79.00</b></a></div>
+  <div class="reviews" id="reviews"><h2>Customer Reviews</h2><div class="review">★★★★☆<br><b>It came in a box</b><br>By Someone&#x27;s Aunt, 19 days ago &nbsp;|&nbsp; 729 people found this helpful<br>And the box was SO nice. I kept the box. I gave away the gift. I keep the box by my bed.</div><div class="review">★★★★★<br><b>Instant classic</b><br>By gifted_and_talented, 18 days ago &nbsp;|&nbsp; 218 people found this helpful<br>Wrapped it at 9am. By noon it was a family heirloom. By dinner my cousins were fighting over the will.</div><div class="review">★★★★★<br><b>Ruined other gifts for me</b><br>By BigGiftEnergy, 10 days ago &nbsp;|&nbsp; 506 people found this helpful<br>Everything else I own now looks cheap and sad next to it. I had to buy more of these to balance the room.</div><div class="review">★★★★☆<br><b>Bought it for my boss</b><br>By holidayhero2001, 13 days ago &nbsp;|&nbsp; 347 people found this helpful<br>Got promoted the next day. Coincidence? My lawyer says I can&#x27;t say. But no.</div><div class="review">★★★★★<br><b>My family finally respects me</b><br>By A Verified Buyer, 15 days ago &nbsp;|&nbsp; 858 people found this helpful<br>Gave this at Thanksgiving. My uncle cried. My aunt cried. The dog cried. Nobody talked about politics.</div><div class="review">★★★★★<br><b>Changed my life. Literally.</b><br>By Kevin, 3 days ago &nbsp;|&nbsp; 323 people found this helpful<br>I was a different person before this arrived. Worse. Sadder. My therapist says I don&#x27;t need her anymore.</div><div class="review">★★★★★<br><b>Fits perfectly</b><br>By mom of 4, 5 days ago &nbsp;|&nbsp; 183 people found this helpful<br>I don&#x27;t know what size I ordered or what it was supposed to fit, but it fits. Into my life.</div><div class="review">★★★★☆<br><b>Worth the 3am purchase</b><br>By xXshopaholicXx, 14 days ago &nbsp;|&nbsp; 251 people found this helpful<br>Couldn&#x27;t sleep, added to cart, woke up to a confirmation email and a feeling of peace.</div></div>
 </div>
 
 <div id="veil"></div>

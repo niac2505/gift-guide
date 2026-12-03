@@ -216,7 +216,7 @@ def build_amazon(out, data):
         seen.add(it['cat'])
         side = ''   # every photo on the left
         stories += (f'<div class="story{side}"{anchor}>'
-                    f'<h3><a href="{it["page"]}">{e(it["name"])}</a></h3><div class="pr">{money(it["price"])}</div>'
+                    f'<h2><a href="{it["page"]}">{e(it["name"])}</a></h2><div class="pr">{money(it["price"])}</div>'
                     f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
                     f'{e(it["desc"])}</div>\n')
 
