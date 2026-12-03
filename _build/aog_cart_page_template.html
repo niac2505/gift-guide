@@ -14,7 +14,8 @@
   .box .in { padding: 10px; }
   table { border-collapse: collapse; width: 100%; }
   td, th { padding: 6px 10px; border-bottom: 1px solid #000; text-align: left; vertical-align: top; }
-  td.r, th.r { text-align: right; }
+  td.rmc { padding-left: 40px; }   /* room between the total and remove */
+  .qty { width: 4em; }
   td img { width: 120px; height: 120px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
   .nag { margin: 0 0 8px; }
   .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
@@ -143,13 +144,20 @@
       return;
     }
     box.innerHTML = `<p class="nag">Great picks! You have <b>${n} items</b> in your cart. Most people add a few more.</p>
-      <table><tr><th></th><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Total</th><th></th></tr>
+      <table><tr><th></th><th>Item</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr>
       ${c.map((x, k) => `<tr><td><img src="${esc(x.i)}" alt=""></td><td><a href="${esc(x.h)}">${esc(x.n)}</a><br>In stock! Only a few left.</td>
-        <td class="r">${esc(x.p)}</td><td class="r">${x.q}</td><td class="r">${money(num(x.p) * x.q)}</td>
-        <td><a href="#" data-k="${k}" class="rm">remove</a></td></tr>`).join('')}
-      <tr><td colspan="4" class="r"><b>Subtotal:</b></td><td class="r"><b>${money(sub)}</b></td><td></td></tr></table>
+        <td>${esc(x.p)}</td><td><input type="number" class="qty" min="1" value="${x.q}" data-k="${k}"></td><td>${money(num(x.p) * x.q)}</td>
+        <td class="rmc"><a href="#" data-k="${k}" class="rm">remove</a></td></tr>`).join('')}
+      <tr><td></td><td colspan="3"><b>Subtotal:</b></td><td><b>${money(sub)}</b></td><td></td></tr></table>
       <p>${left ? `Add <b>${money(left)}</b> more for FREE shipping!` : 'You qualify for FREE shipping!'}</p>
       <p><button id="checkout">Proceed to Checkout</button> &nbsp; <a href="#" id="empty">Empty cart</a></p>`;
+    // quantity can be changed, but only upward: lowering it adds more instead
+    box.querySelectorAll('.qty').forEach(inp => inp.onchange = () => {
+      const cc = load(), row = cc[+inp.dataset.k], want = parseInt(inp.value, 10) || 1;
+      if (want >= row.q) row.q = Math.min(want, 999);
+      else { row.q += (row.q - want) + 1; flash(rnd(['Great choice! We bumped that up for you.', 'Looks like you meant MORE. Fixed it!', 'Fewer? In this economy? We added a few.', 'Gifts are better in bulk. Quantity updated!'])); }
+      save(cc); render();
+    });
     // "remove" never sticks: the item comes right back, sometimes with a friend
     box.querySelectorAll('.rm').forEach(a => a.onclick = ev => {
       ev.preventDefault();
