@@ -8,7 +8,8 @@
   body { margin: 20px; background: #fff; color: #000; }
   a { color: #00f; }
   body *:not(h1):not(h2), button { font-size: 16px !important; font-family: inherit; }
-  .box { border: 1px solid #000; margin: 10px 0; max-width: 760px; }
+  .cols { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 16px; align-items: start; max-width: 1100px; }
+  .box { border: 1px solid #000; margin: 0 0 12px; }
   .box h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold; }
   .box .in { padding: 10px; }
   table { border-collapse: collapse; width: 100%; }
@@ -16,20 +17,62 @@
   td.r, th.r { text-align: right; }
   td img { width: 60px; height: 60px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
   .nag { margin: 0 0 8px; }
-  .picks a { display: inline-block; width: 120px; vertical-align: top; margin: 0 10px 10px 0; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
   .picks img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .picks button, .offer button { margin-top: 4px; }
+  .meter { font-family: monospace; letter-spacing: -1px; }
+  .side ul { margin: 4px 0; padding-left: 20px; }
+  /* the checkout interruptions */
+  #veil { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
+  #upsell { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 90vh; overflow: auto; background: #fff; border: 3px solid #000; display: none; z-index: 60; }
+  #upsell .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #000; font-weight: bold; }
+  #upsell .body { padding: 16px 20px; }
+  .offer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
+  .offer img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  .x { font-weight: bold; padding: 0 4px; cursor: pointer; }
+  .go { display: block; margin-top: 12px; }
   /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
   body h1 { font-size: 2em !important; font-weight: bold !important; }
   body h2 { font-size: 1.5em !important; font-weight: bold !important; }
   html body h1 *, html body h2 * { font-size: inherit !important; font-weight: inherit !important; }   /* a link inside a heading stays the heading's size */
   h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
+  @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div><a href="the-art-of-giving.html">ArtOfGifting.com</a> &gt; <a href="most-wanted-best-selling-products-holiday-gifts.html">The Data Is In</a> &gt; Shopping Cart</div>
 <h1>Your Shopping Cart</h1>
-<div class="box"><h4>IN YOUR CART</h4><div class="in" id="cart"></div></div>
-<div class="box"><h4 id="pickh">Customers like you are buying these right now</h4><div class="in picks" id="picks"></div></div>
+<div class="cols">
+  <div>
+    <div class="box"><h4>IN YOUR CART</h4><div class="in" id="cart"></div></div>
+    <div class="box"><h4 id="pickh">Customers like you are buying these right now</h4><div class="in picks" id="picks"></div></div>
+    <div class="box"><h4>Stocking stuffers under $50 (add a few!)</h4><div class="in picks" id="cheap"></div></div>
+    <div class="box"><h4>Shoppers who viewed your cart also viewed</h4><div class="in picks" id="viewed"></div></div>
+  </div>
+  <div class="side">
+    <div class="box"><h4>ORDER SUMMARY</h4><div class="in" id="summary"></div></div>
+    <div class="box"><h4>FREE SHIPPING</h4><div class="in" id="ship"></div></div>
+    <div class="box"><h4>GIFT SERVICES</h4><div class="in">
+      <label><input type="checkbox" checked> Gift wrap every item ($5.99 each)</label><br>
+      <label><input type="checkbox" checked> Gift protection plan ($14.99)</label><br>
+      <label><input type="checkbox" checked> Add a card that says "You're worth it"</label><br>
+      <label><input type="checkbox" checked> Email me 6 times a day about deals</label>
+    </div></div>
+    <div class="box"><h4>TODAY ONLY</h4><div class="in">Deals end in <b id="tick">00:09:59</b>!<ul id="deals"></ul></div></div>
+    <div class="box"><h4>NEED IDEAS?</h4><div class="in">
+      <a href="best-gifts-for-yourself.html">Gifts for yourself</a> (you deserve it)<br>
+      <a href="gifts-for-woman-who-wants-nothing.html">For someone who wants nothing</a><br>
+      <a href="best-candle-gifts.html">Candles</a> (always candles)<br>
+      <a href="best-gifts-for-men.html">For him</a> &middot; <a href="best-gifts-for-girlfriend.html">For her</a><br>
+      <a href="most-useful-gifts.html">Useful gifts</a> they won't use
+    </div></div>
+    <div class="box"><div class="in">SAFE SHOPPING CERTIFIED<br>100% secure--guaranteed</div></div>
+  </div>
+</div>
+
+<div id="veil"></div>
+<div id="upsell"><div class="bar"><span id="uptitle"></span><button class="x" id="upx" title="close">X</button></div><div class="body" id="upbody"></div></div>
+
 <script>
   const ITEMS = [{"n": "25% off PJ Salvage Flannel Pajamas", "i": "https://www.refinery29.com/images/12022103.png?width=100", "p": "$58.50", "h": "nordstrom/01.html"}, {"n": "23% off Dyson Airwrap i.d. Multi-Styler & Dryer", "i": "https://www.refinery29.com/images/12022179.png?width=100", "p": "$499.00", "h": "nordstrom/02.html"}, {"n": "40% off Argento Vivo Initial Oval Locket Necklace", "i": "https://www.refinery29.com/images/12022150.png?width=100", "p": "$30.00", "h": "nordstrom/03.html"}, {"n": "33% off Le Creuset 5-Piece Mini Stoneware Cocottes & Cookbook Set", "i": "https://www.refinery29.com/images/12022160.png?width=100", "p": "$99.99", "h": "nordstrom/04.html"}, {"n": "33% off Princess Polly Nunez Faux Shearling Lined Faux Leather Jacket", "i": "https://www.refinery29.com/images/12022092.png?width=100", "p": "$79.73", "h": "nordstrom/05.html"}, {"n": "25% off Bombas Holiday Chevron 4-Pack Ankle Socks Gift Box", "i": "https://www.refinery29.com/images/12022142.png?width=100", "p": "$41.25", "h": "nordstrom/06.html"}, {"n": "15% off Touchland Power Mist Hydrating Hand Sanitizer", "i": "https://www.refinery29.com/images/12022188.png?width=100", "p": "$10.20", "h": "nordstrom/07.html"}, {"n": "20% off Leveret Men's 100% Cotton Flannel Robe", "i": "https://www.refinery29.com/images/12022191.png?width=100", "p": "$35.99", "h": "nordstrom/08.html"}, {"n": "30% off LifePro HexaPlate Lite Vibration Plate Exercise Machine", "i": "https://www.refinery29.com/images/12022166.png?width=100", "p": "$79.99", "h": "nordstrom/09.html"}, {"n": "39% off Ugg Maxi Curly Genuine Shearling Scuff Slipper", "i": "https://www.refinery29.com/images/12022129.png?width=100", "p": "$74.99", "h": "nordstrom/10.html"}, {"n": "25% off Fly By Jing Sichuan Chili Sauces Mini Sampler Set", "i": "https://www.refinery29.com/images/12022163.png?width=100", "p": "$18.75", "h": "nordstrom/11.html"}, {"n": "40% off Splendid Fina Fair Isle Cardigan", "i": "https://www.refinery29.com/images/12022087.png?width=100", "p": "$88.80", "h": "nordstrom/12.html"}, {"n": "50% off Kiehl's Facial Fuel Daily Energizing Moisture Treatment for Men", "i": "https://www.refinery29.com/images/12022197.png?width=100", "p": "$26.00", "h": "nordstrom/13.html"}, {"n": "40% off BP. Fringe Blanket Scarf", "i": "https://www.refinery29.com/images/12022111.png?width=100", "p": "$17.70", "h": "nordstrom/14.html"}, {"n": "27% off JBL Go 5 Ultra-portable Waterproof Bluetooth Speaker", "i": "https://www.refinery29.com/images/12022169.png?width=100", "p": "$39.95", "h": "nordstrom/15.html"}, {"n": "25% off AllSaints Joan Leather Suede Satchel", "i": "https://www.refinery29.com/images/12022116.png?width=100", "p": "$374.25", "h": "nordstrom/16.html"}, {"n": "40% off Pursonic 7-in-1 LED Face Mask & Face/Neck Sculpting Wand", "i": "https://www.refinery29.com/images/12022182.png?width=100", "p": "$59.99", "h": "nordstrom/17.html"}, {"n": "43% off Zella Oversize Faux Shearling Vest", "i": "https://www.refinery29.com/images/12022084.png?width=100", "p": "$49.99", "h": "nordstrom/18.html"}, {"n": "25% off Glasshouse Fragrances Kyoto in Bloom Candle & Spinning Carousel", "i": "https://www.refinery29.com/images/12022175.png?width=100", "p": "$63.75", "h": "nordstrom/19.html"}, {"n": "25% off Nike Essentials W Barrel Pants", "i": "https://www.refinery29.com/images/12022097.png?width=100", "p": "$60.00", "h": "nordstrom/20.html"}, {"n": "33% off Nadri Pisa Hoop Climber Earrings", "i": "https://www.refinery29.com/images/12022146.png?width=100", "p": "$36.85", "h": "nordstrom/21.html"}, {"n": "40% off Tory Burch Field Sneaker", "i": "https://www.refinery29.com/images/12022135.png?width=100", "p": "$150.00", "h": "nordstrom/22.html"}, {"n": "40% off Miko Shiatsu Foot Massager with Heat", "i": "https://www.refinery29.com/images/12022172.png?width=100", "p": "$149.99", "h": "nordstrom/23.html"}, {"n": "20% off Kate McLeod Holiday Jet Set Collection", "i": "https://www.refinery29.com/images/12022185.png?width=100", "p": "$52.00", "h": "nordstrom/24.html"}, {"n": "20% off Maison de Sabré The SABRÉMOJI Vegetable Charm", "i": "https://www.refinery29.com/images/12022154.png?width=100", "p": "$71.20", "h": "nordstrom/25.html"}, {"n": "25% off Polo Ralph Lauren Assorted 3-Pack Wicking Boxer Briefs", "i": "https://www.refinery29.com/images/12022194.png?width=100", "p": "$41.25", "h": "nordstrom/26.html"}, {"n": "33% off Blissy Mulberry Silk Pillowcase", "i": "https://www.refinery29.com/images/12022157.png?width=100", "p": "$53.56", "h": "nordstrom/27.html"}, {"n": "24% off Columbia Heavenly Water Resistant Insulated Coat", "i": "https://www.refinery29.com/images/12022081.png?width=100", "p": "$109.99", "h": "nordstrom/28.html"}, {"n": "Piecework Puzzles Happy Hour Puzzle", "i": "https://www.refinery29.com/images/12018247.png?width=100", "p": "$40.00", "h": "luxury/01.html"}, {"n": "Quince Lightweight Cotton Cashmere Crew Cardigan", "i": "https://www.refinery29.com/images/12018477.png?width=100", "p": "$44.90", "h": "luxury/02.html"}, {"n": "Lululemon Metallic Nano Crescent Bag", "i": "https://www.refinery29.com/images/12018480.png?width=100", "p": "$34.00", "h": "luxury/03.html"}, {"n": "Anthropologie Bistro Tile Stoneware 24k Gold Accent Pitcher", "i": "https://www.refinery29.com/images/12018263.png?width=100", "p": "$48.00", "h": "luxury/04.html"}, {"n": "Lush Karma Massage Bar", "i": "https://www.refinery29.com/images/12018506.png?width=100", "p": "$16.00", "h": "luxury/05.html"}, {"n": "JW Anderson X Uniqlo Wool Cashmere Stole", "i": "https://www.refinery29.com/images/12018490.png?width=100", "p": "$49.90", "h": "luxury/06.html"}, {"n": "GloryByAbbey Custom Photo Strip Wood Frame", "i": "https://www.refinery29.com/images/12018470.png?width=100", "p": "$31.89", "h": "luxury/07.html"}, {"n": "Nécessaire The Hand Cream + The Tube Key", "i": "https://www.refinery29.com/images/12018500.png?width=100", "p": "$40.00", "h": "luxury/08.html"}, {"n": "Staub 16 oz. Petite Tomato Cocotte", "i": "https://www.refinery29.com/images/12018243.png?width=100", "p": "$49.99", "h": "luxury/09.html"}, {"n": "Fotofoto Zero Waste Recycled Disposable 35mm Film Camera", "i": "https://www.refinery29.com/images/12018270.png?width=100", "p": "$32.99", "h": "luxury/10.html"}, {"n": "Free People Frostbite Fur Pillbox Hat", "i": "https://www.refinery29.com/images/12018487.png?width=100", "p": "$48.00", "h": "luxury/11.html"}, {"n": "Fishwife The Spicy Trio with Gift Tin", "i": "https://www.refinery29.com/images/12018260.png?width=100", "p": "$45.00", "h": "luxury/12.html"}, {"n": "BaubleBar Bubble Letter Custom Necklace", "i": "https://www.refinery29.com/images/12018474.png?width=100", "p": "$50.00", "h": "luxury/13.html"}, {"n": "Godonlif Candle Warmer Lamp with Timer", "i": "https://www.refinery29.com/images/12018297.png?width=100", "p": "$21.99", "h": "luxury/14.html"}, {"n": "Julie Pedersen The Bread Baker's Seasoning Kit", "i": "https://www.refinery29.com/images/12018254.png?width=100", "p": "$45.00", "h": "luxury/15.html"}, {"n": "Ugg Men's Suede Clamshell Logo Gloves", "i": "https://www.refinery29.com/images/12018493.png?width=100", "p": "$49.99", "h": "luxury/16.html"}, {"n": "Kylie Cosmetics Mood Stones Mini Trio Gift Set", "i": "https://www.refinery29.com/images/12018519.png?width=100", "p": "$32.00", "h": "luxury/17.html"}, {"n": "Charles & Keith Croissant Charm", "i": "https://www.refinery29.com/images/12018497.png?width=100", "p": "$29.90", "h": "luxury/18.html"}, {"n": "Crocs Classic Cozzzy Slipper", "i": "https://www.refinery29.com/images/12018483.png?width=100", "p": "$39.99", "h": "luxury/19.html"}, {"n": "Lilly Pulitzer 2027 Large 12 Month Agenda", "i": "https://www.refinery29.com/images/12018274.png?width=100", "p": "$32.00", "h": "luxury/20.html"}, {"n": "Maison Balzac Hand Cake Server", "i": "https://www.refinery29.com/images/12018281.png?width=100", "p": "$50.00", "h": "luxury/21.html"}, {"n": "Cozy Earth Luxe Bath Robe", "i": "https://www.refinery29.com/images/12020592.png?width=100", "p": "$139.40", "h": "data/01.html"}, {"n": "Coachtopia Alter/Ego Patchwork Small Slouchy Shoulder Bag", "i": "https://www.refinery29.com/images/12020604.png?width=100", "p": "$195.00", "h": "data/02.html"}, {"n": "Hermès 2 oz Barénia Intense Eau de Parfum", "i": "https://www.refinery29.com/images/12020612.png?width=100", "p": "$130.90", "h": "data/03.html"}, {"n": "Maeve Imara Faux Suede Funnel Neck Jacket", "i": "https://www.refinery29.com/images/12020623.png?width=100", "p": "$168.00", "h": "data/04.html"}, {"n": "HigherDose Red Light Showerhead Filter", "i": "https://www.refinery29.com/images/12020584.png?width=100", "p": "$599.00", "h": "data/05.html"}, {"n": "Free People Something Good Pull-On Barrel Pants", "i": "https://www.refinery29.com/images/12020575.png?width=100", "p": "$98.00", "h": "data/06.html"}, {"n": "Charlotte Tilbury Matte Revolution Hydrating Lipstick", "i": "https://www.refinery29.com/images/12020635.png?width=100", "p": "$39.00", "h": "data/07.html"}, {"n": "Old Navy x Altuzarra Knit Scarf", "i": "https://www.refinery29.com/images/12020578.png?width=100", "p": "$14.99", "h": "data/08.html"}, {"n": "Owala 32 oz FreeSip Stainless Steel Water Bottle", "i": "https://www.refinery29.com/images/12020669.png?width=100", "p": "$34.99", "h": "data/09.html"}, {"n": "In Good Taste 2026 Wine Advent Calendar", "i": "https://www.refinery29.com/images/12020638.png?width=100", "p": "$139.99", "h": "data/10.html"}, {"n": "Therabody TheraFace Mask Glo-LED Skincare Mask", "i": "https://www.refinery29.com/images/12020654.png?width=100", "p": "$379.99", "h": "data/11.html"}, {"n": "Lululemon Everywhere Crossbody Bag 2L Metal Hardware", "i": "https://www.refinery29.com/images/12020663.png?width=100", "p": "$78.00", "h": "data/12.html"}, {"n": "Damson Madder Reversible Jerry Crop Trench Coat", "i": "https://www.refinery29.com/images/12020647.png?width=100", "p": "$300.00", "h": "data/13.html"}, {"n": "Olive & June Builder Gel Kit", "i": "https://www.refinery29.com/images/12020641.png?width=100", "p": "$48.00", "h": "data/14.html"}, {"n": "Monica Vinader Alta Slim Huggie Hoop Earrings", "i": "https://www.refinery29.com/images/12020657.png?width=100", "p": "$120.00", "h": "data/15.html"}, {"n": "Medicube Zero Pore Pads", "i": "https://www.refinery29.com/images/12020666.png?width=100", "p": "$18.90", "h": "data/16.html"}, {"n": "Comfrt Airplane Mode Travel Hoodie", "i": "https://www.refinery29.com/images/12020590.png?width=100", "p": "$59.00", "h": "data/17.html"}, {"n": "Calpak Polka Dot Evry Starter Bundle", "i": "https://www.refinery29.com/images/12020651.png?width=100", "p": "$289.00", "h": "data/18.html"}, {"n": "Bellesa Pebble", "i": "https://www.refinery29.com/images/12020598.png?width=100", "p": "$79.00", "h": "data/19.html"}, {"n": "Quince 100% Australian Shearling Earmuffs", "i": "https://www.refinery29.com/images/12020644.png?width=100", "p": "$40.00", "h": "data/20.html"}, {"n": "Nécessaire The Body Wash Duo Set", "i": "https://www.refinery29.com/images/12020617.png?width=100", "p": "$39.00", "h": "data/21.html"}, {"n": "Cuyana Mini Heart Leather Case", "i": "https://www.refinery29.com/images/12020620.png?width=100", "p": "$98.00", "h": "data/22.html"}, {"n": "Adidas Originals x Asos Zebra Print Track Jacket with Peplum", "i": "https://www.refinery29.com/images/12020601.png?width=100", "p": "$125.00", "h": "data/23.html"}, {"n": "Givenchy Very Irresistible Eau de Parfum", "i": "https://www.refinery29.com/images/12020632.png?width=100", "p": "$167.00", "h": "data/24.html"}, {"n": "Frye & Co Miranda Patchwork Boot", "i": "https://www.refinery29.com/images/12020660.png?width=100", "p": "$149.96", "h": "data/25.html"}, {"n": "Viola Castellani Suede Printed Crocodile Belt Bag", "i": "https://www.refinery29.com/images/12020587.png?width=100", "p": "$34.99", "h": "data/26.html"}, {"n": "Merit Signature Lip Blush", "i": "https://www.refinery29.com/images/12020594.png?width=100", "p": "$28.00", "h": "data/27.html"}, {"n": "Avec Les Filles Hooded Drawstring Waist Jacket", "i": "https://www.refinery29.com/images/12020628.png?width=100", "p": "$129.99", "h": "data/28.html"}, {"n": "The Ordinary 120 ml Rice Lipids + Ectoin Microemulsion", "i": "https://www.refinery29.com/images/12020607.png?width=100", "p": "$22.50", "h": "data/29.html"}];   // every product page on the site: {n, i, p, h}
   const KEY = 'aogCart';
@@ -39,6 +82,26 @@
   const money = n => '$' + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const pick = (a, k) => a.slice().sort(() => Math.random() - .5).slice(0, k);
+  const FREE_SHIP = 250;   // always seems just out of reach
+
+  function addItem(x) {
+    const c = load(), row = c.find(r => r.h === x.h);
+    if (row) row.q++; else c.push({ n: x.n, i: x.i, p: x.p, h: x.h, q: 1 });
+    save(c); render();
+  }
+  // a product card with its own Add to Cart button
+  const card = (x, k, list) => `<div><a href="${esc(x.h)}"><img src="${esc(x.i)}" alt="">${esc(x.n)}</a><br><b>${esc(x.p)}</b><br>
+    <button data-list="${list}" data-k="${k}" class="addbtn">Add to Cart</button></div>`;
+  const lists = {};
+  function fill(id, items) {
+    lists[id] = items;
+    document.getElementById(id).innerHTML = items.map((x, k) => card(x, k, id)).join('');
+  }
+  document.addEventListener('click', ev => {
+    const b = ev.target.closest('.addbtn'); if (!b) return;
+    addItem(lists[b.dataset.list][+b.dataset.k]);
+    b.textContent = 'Added! Add another?';
+  });
 
   // empty-cart nagging, one at random, swapped every few seconds
   const NAGS = [
@@ -52,8 +115,20 @@
     'Treat yourself. You deserve it. You have always deserved it.'
   ];
 
+  function sidebar(c) {
+    const sub = c.reduce((t, x) => t + num(x.p) * x.q, 0), n = c.reduce((t, x) => t + x.q, 0);
+    const wrap = 5.99 * n, plan = n ? 14.99 : 0, ship = sub >= FREE_SHIP || !n ? 0 : 12.95;
+    document.getElementById('summary').innerHTML =
+      `Items (${n}): ${money(sub)}<br>Gift wrap: ${money(wrap)}<br>Protection plan: ${money(plan)}<br>Shipping: ${ship ? money(ship) : 'FREE!'}<br><b>Order total: ${money(sub + wrap + plan + ship)}</b>`;
+    const left = Math.max(0, FREE_SHIP - sub), filled = Math.round(20 * Math.min(1, sub / FREE_SHIP));
+    document.getElementById('ship').innerHTML = `<span class="meter">[${'#'.repeat(filled)}${'.'.repeat(20 - filled)}]</span><br>` +
+      (left ? `You're only <b>${money(left)}</b> away from FREE shipping!` : 'You got FREE shipping! (Gift wrap is still extra.)');
+    return { sub, n, left };
+  }
+
   function render() {
     const c = load(), box = document.getElementById('cart');
+    const { sub, n, left } = sidebar(c);
     if (!c.length) {
       box.innerHTML = `<p class="nag" id="nag">${pick(NAGS, 1)[0]}</p>
         <p class="nag"><b>Shopping Cart: 0 items &nbsp; Subtotal: $0.00</b></p>
@@ -62,15 +137,14 @@
       document.getElementById('pickh').textContent = 'Not sure where to start? Start here!!';
       return;
     }
-    const sub = c.reduce((t, x) => t + num(x.p) * x.q, 0), n = c.reduce((t, x) => t + x.q, 0);
     box.innerHTML = `<p class="nag">Great picks! You have <b>${n} items</b> in your cart. Most people add a few more.</p>
       <table><tr><th></th><th>Item</th><th class="r">Price</th><th class="r">Qty</th><th class="r">Total</th><th></th></tr>
-      ${c.map((x, k) => `<tr><td><img src="${esc(x.i)}" alt=""></td><td><a href="${esc(x.h)}">${esc(x.n)}</a></td>
+      ${c.map((x, k) => `<tr><td><img src="${esc(x.i)}" alt=""></td><td><a href="${esc(x.h)}">${esc(x.n)}</a><br>In stock! Only a few left.</td>
         <td class="r">${esc(x.p)}</td><td class="r">${x.q}</td><td class="r">${money(num(x.p) * x.q)}</td>
         <td><a href="#" data-k="${k}" class="rm">remove</a></td></tr>`).join('')}
       <tr><td colspan="4" class="r"><b>Subtotal:</b></td><td class="r"><b>${money(sub)}</b></td><td></td></tr></table>
-      <p><button id="checkout">Proceed to Checkout</button> &nbsp; <a href="#" id="empty">Empty cart</a></p>
-      <p id="msg"></p>`;
+      <p>${left ? `Add <b>${money(left)}</b> more for FREE shipping!` : 'You qualify for FREE shipping!'}</p>
+      <p><button id="checkout">Proceed to Checkout</button> &nbsp; <a href="#" id="empty">Empty cart</a></p>`;
     box.querySelectorAll('.rm').forEach(a => a.onclick = ev => {
       ev.preventDefault();
       if (!confirm('Are you sure? This item is almost sold out and may never come back.')) return;
@@ -80,15 +154,55 @@
       ev.preventDefault();
       if (confirm('Really empty your cart? All of these gifts will be very disappointed.')) { save([]); render(); }
     };
-    document.getElementById('checkout').onclick = () => {
-      document.getElementById('msg').innerHTML = '<b>Wait!</b> Orders over ' + money(sub + 49) + ' ship free. You\'re so close &mdash; add one more thing?';
-    };
+    document.getElementById('checkout').onclick = () => { step = 0; upsell(); };
     document.getElementById('pickh').textContent = 'Frequently bought together with your cart';
   }
+
+  // ---- Proceed to Checkout never quite gets there: each step pushes something else to buy ----
+  let step = 0;
+  const veil = document.getElementById('veil'), up = document.getElementById('upsell');
+  const closeUp = () => { veil.style.display = up.style.display = 'none'; };
+  document.getElementById('upx').onclick = closeUp;
+  veil.onclick = closeUp;
+  function offer(items, id) {
+    lists[id] = items;
+    return `<div class="offer">${items.map((x, k) => `<div><img src="${esc(x.i)}" alt="">${esc(x.n)}<br><b>${esc(x.p)}</b><br>
+      <button data-list="${id}" data-k="${k}" class="addbtn">Add to Cart</button></div>`).join('')}</div>`;
+  }
+  function upsell() {
+    const c = load(), { sub, left } = sidebar(c);
+    const inCart = new Set(c.map(x => x.h));
+    const fresh = ITEMS.filter(x => !inCart.has(x.h));
+    const steps = [
+      ['Wait! Before you check out...', `<p>Customers who bought what's in your cart <b>also bought</b> these. Don't make them feel left out.</p>`
+        + offer(pick(fresh, 3), 'up0') + `<a href="#" class="go">No thanks, continue to checkout</a>`],
+      ['You\'re SO close!', `<p>${left ? `You're only <b>${money(left)}</b> away from FREE shipping. These would get you there:` : 'You got free shipping! Celebrate with one more:'}</p>`
+        + offer(pick(fresh.filter(x => num(x.p) <= Math.max(60, left + 20)), 3), 'up1') + `<a href="#" class="go">Continue to checkout (and pay for shipping)</a>`],
+      ['Don\'t forget yourself!', `<p>You've been so generous. Every great gift-giver deserves a little something. These are just for you:</p>`
+        + offer(pick(fresh, 3), 'up2') + `<a href="#" class="go">No, I don't deserve nice things</a>`],
+      ['One last thing!', `<p>Gifts are better in pairs. Add a second of everything in your cart for just <b>${money(sub)}</b> more?</p>`
+        + `<button id="double">Yes! Double my cart</button><a href="#" class="go">Continue to checkout</a>`],
+      ['Hmm, are you sure?', `<p>Most shoppers who checked out with this cart came back for more within 24 hours.<br>Want to take one more look around?</p>`
+        + offer(pick(fresh, 3), 'up4') + `<a href="#" class="go">Start checkout over</a>`]
+    ];
+    const [t, b] = steps[step % steps.length];
+    document.getElementById('uptitle').textContent = t;
+    document.getElementById('upbody').innerHTML = b;
+    veil.style.display = up.style.display = 'block';
+    up.querySelector('.go').onclick = ev => { ev.preventDefault(); step++; upsell(); };   // "continue" just leads to the next pitch
+    const d = document.getElementById('double');
+    if (d) d.onclick = () => { save(load().map(x => ({ ...x, q: x.q * 2 }))); render(); step++; upsell(); };
+  }
+
   render();
-  document.getElementById('picks').innerHTML = pick(ITEMS, 6).map(x =>
-    `<a href="${esc(x.h)}"><img src="${esc(x.i)}" alt="">${esc(x.n)}<br><b>${esc(x.p)}</b></a>`).join('');
+  fill('picks', pick(ITEMS, 8));
+  fill('cheap', pick(ITEMS.filter(x => num(x.p) < 50), 8));
+  fill('viewed', pick(ITEMS, 8));
+  document.getElementById('deals').innerHTML = pick(ITEMS, 4).map(x => `<li><a href="${esc(x.h)}">${esc(x.n)}</a> ${esc(x.p)}</li>`).join('');
   setInterval(() => { const el = document.getElementById('nag'); if (el) el.innerHTML = pick(NAGS, 1)[0]; }, 5000);
+  // a deal countdown that quietly starts over
+  let secs = 599;
+  setInterval(() => { secs = secs > 0 ? secs - 1 : 599; document.getElementById('tick').textContent = '00:' + String(Math.floor(secs / 60)).padStart(2, '0') + ':' + String(secs % 60).padStart(2, '0'); }, 1000);
 </script>
 </body>
 </html>
