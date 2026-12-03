@@ -71,4 +71,8 @@ Product names, prices, deals, store links and "Read Story" links for all 100 gif
 
 ## The Art of Gifting: store-style pages
 
-`aog_build.py` turns two Art of Gifting articles into cluttered old-web store pages, each with its own pop-up-heavy product pages: the Nordstrom article (`nordstrom_items.json`, product pages in `art-of-gifting/nordstrom/`) and Luxury Gifts Under $50 (`luxury_items.json`, product pages in `art-of-gifting/luxury/`). The Luxury "original" prices are invented, since the source has no sale prices.
+`aog_build.py` (`build_all`) rebuilds every Art of Gifting guide in the 1999-shopping-front-page layout of The Data Is In (`aog_amazon_template.html`), and gives every item a pop-up-heavy product page (`aog_product_template.html`) plus a shared cart (`cart.html`).
+
+- Items: `nordstrom_items.json` (product pages in `nordstrom/`), `luxury_items.json` (`luxury/`), `data_items.json` (`data/`), and `guide_items.json` for the other 26 guides (`shop-<slug>/`).
+- `guide_items.json` was made from the photos and prices in each Refinery29 article's structured data (fetched 2026-12-03). Items without a photo or price were left out.
+- "List prices" are real where the item was on sale (`NN% off` in the name) and made up everywhere else.
