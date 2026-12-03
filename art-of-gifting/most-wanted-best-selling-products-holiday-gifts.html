@@ -44,6 +44,7 @@
   body h2 { font-size: 1.5em !important; font-weight: bold !important; }
   html body h1 *, html body h2 * { font-size: inherit !important; font-weight: inherit !important; }   /* a link inside a heading stays the heading's size */
   h1 { margin: 10px 0; } h2 { margin: 16px 0 8px; }
+  html body .cartn-link { font-size: 22px !important; font-weight: bold !important; }   /* the item count stands out */
 </style>
 </head>
 <body id="top">
@@ -97,8 +98,8 @@
   </div>
 
   <div>
-    <div class="box"><h4>SHOPPING CART</h4><div class="in"><a href="cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
-    <div class="box"><div class="in">What are they gifting in Austin, Texas? <a href="best-candle-gifts.html">A candle.</a> It's always a candle.<br>Shopping for <a href="gifts-for-woman-who-wants-nothing.html">someone who wants nothing</a>? Great news: we have <a href="most-useful-gifts.html">29 things</a> they also don't want.<br>Still stuck? <a href="best-gifts-for-yourself.html">Buy something for yourself</a>. You've earned it. Probably.</div></div>
+    <div class="box"><h4>SHOPPING CART</h4><div class="in"><a class="cartn-link" href="cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
+    <div class="box"><div class="in">What are they gifting in Austin, Texas? <a href="nordstrom/19.html">A candle.</a> It's always a candle.<br>Shopping for <a href="gifts-for-woman-who-wants-nothing.html">someone who wants nothing</a>? Great news: we have <a href="most-useful-gifts.html">29 things</a> they also don't want.<br>Still stuck? <a href="best-gifts-for-yourself.html">Buy something for yourself</a>. You've earned it. Probably.</div></div>
     <div class="box"><h4>Hot Gifts Everyone Already Has</h4><div class="in">Updated hourly. (It is not updated hourly.)<ol><li><a href="data/01.html">Cozy Earth Luxe Bath Robe</a><br>Your group chat bought it last year</li><li><a href="data/02.html">Coachtopia Alter/Ego Patchwork Small Slouchy Shoulder Bag</a><br>Sold out by the time you read this</li><li><a href="data/03.html">Hermès 2 oz Barénia Intense Eau de Parfum</a><br>Just like the one you already own</li></ol>» <a href="#stories">More things you were told to want</a></div></div>
 <div class="box"><h4>Today in Beauty</h4><div class="in"><b>Beauty Top Sellers</b><ol><li><a href="data/03.html">Hermès 2 oz Barénia Intense Eau de Parfum</a><br>$130.90</li><li><a href="data/07.html">Charlotte Tilbury Matte Revolution Hydrating Lipstick</a><br>$39.00</li><li><a href="data/11.html">Therabody TheraFace Mask Glo-LED Skincare Mask</a><br>$379.99</li></ol>» <a href="#cat-beauty">More Beauty Top Sellers</a></div></div>
 <div class="box"><h4>Today in Wellness</h4><div class="in"><b>Wellness Top Sellers</b><ol><li><a href="data/05.html">HigherDose Red Light Showerhead Filter</a><br>$599.00</li></ol>» <a href="#cat-wellness">More Wellness Top Sellers</a></div></div>
@@ -111,7 +112,7 @@
 <script>
   // little messages under the cart count
   function cartNag(n) {
-    const full = [n + ' items waiting for you to purchase!', n + ' items are getting lonely in your cart.', 'Almost there! Add a few more?', n + ' items reserved for you (for now).', 'Your cart misses you. Check out today!', 'Treat yourself: ' + n + ' items is barely a start.'];
+    const full = ['Waiting for you to purchase!', 'Getting lonely in your cart.', 'Almost there! Add a few more?', 'Reserved for you (for now).', 'Your cart misses you. Check out today!', 'Treat yourself: that\'s barely a start.'];
     const empty = ['Your cart is empty. Your loved ones have noticed.', 'Nothing here yet? Everyone else is shopping.', 'An empty cart is a sad cart.'];
     const a = n ? full : empty; return a[Math.floor(Math.random() * a.length)];
   }
