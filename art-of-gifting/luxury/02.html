@@ -37,7 +37,6 @@
   .rec { display: inline-block; width: 120px; vertical-align: top; margin: 4px; }
   .rec img { width: 120px; height: 120px; object-fit: contain; }
   .rec b { color: #000; }
-  .blink { animation: blink .7s steps(1) infinite; } @keyframes blink { 50% { visibility: hidden; } }
 
   /* ---- the annoying layer (same black and blue) ---- */
   .ad { position: fixed; z-index: 1000; width: 280px; background: #fff; border: 2px solid #000; }
@@ -51,7 +50,6 @@
   .ad .nums { white-space: nowrap; margin: 6px 0; }
   .ad .nums button { margin: 0 1px; }
   .ad .nothx { display: block; margin-top: 6px; color: #000; text-decoration: underline; cursor: pointer; }
-  .ad.flash .big { animation: blink .6s steps(1) infinite; }
   #veil { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1500; display: none; }
   #modal { position: fixed; z-index: 1600; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 420px; background: #fff; border: 3px solid #000; padding: 16px; text-align: center; display: none; }
   #modal h2 { margin: 0; font-weight: bold; color: #000; }
