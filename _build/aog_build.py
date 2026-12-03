@@ -214,6 +214,21 @@ def write_guide(d, data, art, items, data_was):
     open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
 
 
+HUB_CSS = """  /* home page only: a store front page instead of a list */
+  .note { border: 1px solid #000; padding: 10px; }
+  .gotd { margin: 20px 0 28px; }
+  .gotd img { float: left; width: 180px; height: 180px; object-fit: contain; margin-right: 16px; filter: brightness(1.12) contrast(1.08); }
+  .gotd .in { overflow: hidden; }
+  html body .gotd .pr { font-size: 22px !important; font-weight: bold; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .tiles .box { margin: 0; }
+  .tile img { float: left; width: 70px; height: 70px; object-fit: contain; object-position: left top; margin-right: 8px; filter: brightness(1.12) contrast(1.08); }
+  .tile .in { overflow: hidden; }
+  .arrivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-bottom: 28px; }
+  .arrivals img { width: 110px; height: 110px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+"""
+
+
 def write_hub(d, data, guides):
     """The Art of Gifting home page, in the same store layout: intro, then every guide as a listing."""
     hub = f'{d}/the-art-of-giving.html'
@@ -225,14 +240,22 @@ def write_hub(d, data, guides):
     every = [it for _, items, _ in guides for it in items]
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
 
-    stories = '<a id="stories"></a>\n'
-    for art, items, _ in guides:
-        low = min(float(it['price']) for it in items)
-        stories += (f'<div class="story"><h2><a href="{art["slug"]}.html">{e(art["title"])}</a></h2>'
-                    f'<div class="pic"><a href="{art["slug"]}.html"><img src="{e(lo(items[0]["img"], 110))}" alt=""></a></div>'
-                    f'<div class="buy">{len(items)} gifts, from <span class="pr">{money(low)}</span></div>'
-                    f'<p class="blurb">Featuring: ' + ', '.join(f'<a href="{it["page"]}">{e(it["name"])}</a>' for it in items[:3]) + ', and more!</p></div>\n')
-
+    # a front page, not a list: gift of the day, every guide as a tile, then a row of new arrivals
+    def buy(it):
+        p = float(it['price']); lp = p * rnd.choice([1.25, 1.33, 1.4, 1.5])
+        return f'List Price: <s>{money(lp)}</s><br>Our Price: <span class="pr">{money(p)}</span><br>You Save: {money(lp - p)} ({round(100 * (lp - p) / lp)}%)'
+    gotd = rnd.choice([it for it in every if it.get('desc')])
+    stories = (f'<a id="stories"></a>\n<div class="box gotd"><h4>GIFT OF THE DAY</h4><div class="in">'
+               f'<a href="{gotd["page"]}"><img src="{e(lo(gotd["img"], 180))}" alt=""></a>'
+               f'<b><a href="{gotd["page"]}">{e(gotd["name"])}</a></b><br>{buy(gotd)}<br>'
+               f'<a href="{gotd["page"]}">» Add it to your cart before it\'s gone</a></div></div>\n')
+    stories += '<h2>Shop by Guide</h2>\n<div class="tiles">' + ''.join(
+        f'<div class="box tile"><div class="in"><a href="{art["slug"]}.html"><img src="{e(lo(items[0]["img"], 90))}" alt=""></a>'
+        f'<a href="{art["slug"]}.html">{e(art["title"])}</a><br>{len(items)} gifts, from <b>{money(min(float(it["price"]) for it in items))}</b></div></div>'
+        for art, items, _ in guides) + '</div>\n'
+    stories += '<h2>New Arrivals (Already Selling Out)</h2>\n<div class="arrivals">' + ''.join(
+        f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt=""><br>{e(it["name"])}</a><br><b>{money(it["price"])}</b>'
+        .join(['<div>', '</div>']) for it in rnd.sample(every, 6)) + '</div>\n'
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in every)]
     browse = ''
     for c in cats:
@@ -254,7 +277,8 @@ def write_hub(d, data, guides):
 
     page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
     page = page.replace('<a href="the-art-of-giving.html">Welcome to ArtOfGifting.com</a>', 'Welcome to ArtOfGifting.com')
-    page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>\n<p>{note}</p>\n<h2>A Gift For Everyone (Including Yourself)</h2>')
+    page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>\n<p class="note">{note}</p>')
+    page = page.replace('</style>', HUB_CSS + '</style>', 1)
     page = page.replace('<title>ArtOfGifting.com--Earth\'s Biggest Gift Selection</title>', '<title>The Art of Gifting</title>')
     for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in cats), '__BROWSE__': browse, '__MORE__': more,
                  '__GUIDES__': popular, '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'),
