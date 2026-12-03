@@ -210,6 +210,12 @@ def build_amazon(out, data):
             f'<b>More to Explore</b><ul>{pick("best-nordstrom-gifts-sale", "best-luxury-gifts-under-50", "best-candle-gifts", "gen-z-holiday-gift-ideas")}</ul>')
 
     stories = '<a id="stories"></a>\n'
+    def price_block(it):
+        # early-Amazon style: by-line, then List Price / Our Price / You Save (the list price is made up, same as on the product page)
+        p = float(it['price']); lp = data_was(it); save = lp - p
+        by = html.unescape(it.get('brand') or it['store'])
+        return (f'<div class="buy">by {e(by)}<br>List Price: <s>{money(lp)}</s><br>'
+                f'Our Price: <span class="pr">{money(p)}</span><br>You Save: {money(save)} ({round(100 * save / lp)}%)</div>')
     seen = set()
     for n, it in enumerate(items):
         anchor = f' id="{cid(it["cat"])}"' if it['cat'] not in seen else ''
@@ -217,8 +223,8 @@ def build_amazon(out, data):
         side = ''   # every photo on the left
         stories += (f'<div class="story{side}"{anchor}>'
                     f'<h2><a href="{it["page"]}">{e(it["name"])}</a></h2>'
-                    f'<div class="pic"><a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a><div class="pr">{money(it["price"])}</div></div>'
-                    f'{e(it["desc"])}</div>\n')
+                    f'<div class="pic"><a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a></div>'
+                    f'{price_block(it)}<p class="blurb">{e(it["desc"])}</p></div>\n')
 
     quips = ['Your group chat bought it last year', 'Sold out by the time you read this', 'Just like the one you already own']
     hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{q}</li>' for it, q in zip(items[:3], quips))
