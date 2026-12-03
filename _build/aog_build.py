@@ -154,6 +154,7 @@ def build_all(out, data):
     # pass 2: the guide pages
     for art, items, was in guides:
         write_guide(d, data, art, items, was)
+    write_hub(d, data, guides)
     # the shopping cart page (reads the cart the product pages keep in the browser)
     cart = open(os.path.join(B, 'aog_cart_page_template.html'), encoding='utf-8').read()
     cart = cart.replace('__ITEMS__', json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/')).replace('__DATA__', DATA_SLUG)
@@ -211,3 +212,53 @@ def write_guide(d, data, art, items, data_was):
         page = page.replace(k, v)
     page = page.replace('<body>', '<body id="top">', 1)
     open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
+
+
+def write_hub(d, data, guides):
+    """The Art of Gifting home page, in the same store layout: intro, then every guide as a listing."""
+    hub = f'{d}/the-art-of-giving.html'
+    old = open(hub, encoding='utf-8').read()
+    paras = re.findall(r'<p>(.*?)</p>', old, re.S)
+    intro = re.sub(r'^The Art of Gifting<br>\s*', '', paras[1]).strip()   # the hub's own intro, then the "About this test" note
+    note = next(p for p in paras if p.startswith('About this test'))
+    rnd = random.Random('hub')
+    every = [it for _, items, _ in guides for it in items]
+    cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
+
+    stories = '<a id="stories"></a>\n'
+    for art, items, _ in guides:
+        low = min(float(it['price']) for it in items)
+        stories += (f'<div class="story"><h2><a href="{art["slug"]}.html">{e(art["title"])}</a></h2>'
+                    f'<div class="pic"><a href="{art["slug"]}.html"><img src="{e(lo(items[0]["img"], 110))}" alt=""></a></div>'
+                    f'<div class="buy">{len(items)} gifts, from <span class="pr">{money(low)}</span></div>'
+                    f'<p class="blurb">Featuring: ' + ', '.join(f'<a href="{it["page"]}">{e(it["name"])}</a>' for it in items[:3]) + ', and more!</p></div>\n')
+
+    cats = [c for c, _ in CATS if any(it['cat'] == c for it in every)]
+    browse = ''
+    for c in cats:
+        sub = rnd.sample([it for it in every if it['cat'] == c], 4)
+        browse += f'<b>• {e(c)}</b>' + ', '.join(f'<a href="{it["page"]}">{e(html.unescape(it.get("brand") or it["store"] or it["name"]))}</a>' for it in sub) + '...'
+    popular = '<br>'.join(f'<a href="{a["slug"]}.html">{e(a["title"])}</a>' for a, _, _ in guides[:8])
+    pick = lambda *slugs: ''.join(f'<li><a href="{x}.html">{e(next(a["title"] for a in data if a["slug"] == x))}</a></li>' for x in slugs)
+    more = (f'<b>Community</b><ul>{pick("gifts-for-woman-who-wants-nothing")}</ul>'
+            f'<b>Gift Services</b><ul>{pick("most-useful-gifts", "best-gifts-for-yourself")}</ul>'
+            f'<b>Need Help?</b><ul>{pick("best-gifts-for-girlfriend", "best-gifts-for-men")}</ul>')
+    quips = ['Your group chat bought it last year', 'Sold out by the time you read this', 'Just like the one you already own']
+    hot = ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{q}</li>' for it, q in zip(rnd.sample(every, 3), quips))
+    today = ''
+    for c in cats[:3]:
+        sub = rnd.sample([it for it in every if it['cat'] == c], 3)
+        today += (f'<div class="box"><h4>Today in {e(c)}</h4><div class="in"><b>{e(c)} Top Sellers</b><ol>'
+                  + ''.join(f'<li><a href="{it["page"]}">{e(it["name"])}</a><br>{money(it["price"])}</li>' for it in sub)
+                  + '</ol></div></div>\n')
+
+    page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
+    page = page.replace('<a href="the-art-of-giving.html">Welcome to ArtOfGifting.com</a>', 'Welcome to ArtOfGifting.com')
+    page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>\n<p>{note}</p>\n<h2>A Gift For Everyone (Including Yourself)</h2>')
+    page = page.replace('<title>ArtOfGifting.com--Earth\'s Biggest Gift Selection</title>', '<title>The Art of Gifting</title>')
+    for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in cats), '__BROWSE__': browse, '__MORE__': more,
+                 '__GUIDES__': popular, '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'),
+                 '__HOT__': hot, '__TODAY__': today}.items():
+        page = page.replace(k, v)
+    page = page.replace('<h4>GIFT GUIDES</h4>', '<h4>POPULAR GUIDES</h4>', 1).replace('<body>', '<body id="top">', 1)
+    open(hub, 'w', encoding='utf-8').write(page)
