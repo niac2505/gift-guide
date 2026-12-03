@@ -216,8 +216,8 @@ def build_amazon(out, data):
         seen.add(it['cat'])
         side = ''   # every photo on the left
         stories += (f'<div class="story{side}"{anchor}>'
-                    f'<h2><a href="{it["page"]}">{e(it["name"])}</a></h2><div class="pr">{money(it["price"])}</div>'
-                    f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a>'
+                    f'<h2><a href="{it["page"]}">{e(it["name"])}</a></h2>'
+                    f'<div class="pic"><a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt="{e(it["name"])}"></a><div class="pr">{money(it["price"])}</div></div>'
                     f'{e(it["desc"])}</div>\n')
 
     quips = ['Your group chat bought it last year', 'Sold out by the time you read this', 'Just like the one you already own']
