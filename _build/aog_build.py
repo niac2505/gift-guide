@@ -211,10 +211,9 @@ def build_amazon(out, data):
 
     stories = '<a id="stories"></a>\n'
     def price_block(it):
-        # early-Amazon style: by-line, then List Price / Our Price / You Save (the list price is made up, same as on the product page)
+        # early-Amazon style: List Price / Our Price / You Save (the list price is made up, same as on the product page)
         p = float(it['price']); lp = data_was(it); save = lp - p
-        by = html.unescape(it.get('brand') or it['store'])
-        return (f'<div class="buy">by {e(by)}<br>List Price: <s>{money(lp)}</s><br>'
+        return (f'<div class="buy">List Price: <s>{money(lp)}</s><br>'
                 f'Our Price: <span class="pr">{money(p)}</span><br>You Save: {money(save)} ({round(100 * save / lp)}%)</div>')
     seen = set()
     for n, it in enumerate(items):
