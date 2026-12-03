@@ -223,7 +223,7 @@ HUB_CSS = """  /* home page only: a store front page instead of a list */
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 28px; }
   .tiles .box { margin: 0; }
   .tile img { float: left; width: 70px; height: 70px; object-fit: contain; object-position: left top; margin-right: 8px; filter: brightness(1.12) contrast(1.08); }
-  .tile .in { overflow: hidden; }
+  .tile .in { overflow: hidden; } .tile .t { overflow: hidden; }   /* text stays beside the photo, never under it */
   .arrivals { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 16px; margin-bottom: 28px; }
   .arrivals img { width: 110px; height: 110px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
 """
@@ -251,7 +251,7 @@ def write_hub(d, data, guides):
                f'<a href="{gotd["page"]}">» Add it to your cart before it\'s gone</a></div></div>\n')
     stories += '<h2>Shop by Guide</h2>\n<div class="tiles">' + ''.join(
         f'<div class="box tile"><div class="in"><a href="{art["slug"]}.html"><img src="{e(lo(items[0]["img"], 90))}" alt=""></a>'
-        f'<a href="{art["slug"]}.html">{e(art["title"])}</a><br>{len(items)} gifts, from <b>{money(min(float(it["price"]) for it in items))}</b></div></div>'
+        f'<div class="t"><a href="{art["slug"]}.html">{e(art["title"])}</a><br>{len(items)} gifts, from <b>{money(min(float(it["price"]) for it in items))}</b></div></div></div>'
         for art, items, _ in guides) + '</div>\n'
     stories += '<h2>New Arrivals (Already Selling Out)</h2>\n<div class="arrivals">' + ''.join(
         f'<a href="{it["page"]}"><img src="{e(lo(it["img"], 110))}" alt=""><br>{e(it["name"])}</a><br><b>{money(it["price"])}</b>'
