@@ -24,14 +24,17 @@
   .meter { font-family: monospace; letter-spacing: -1px; }
   .side ul { margin: 4px 0; padding-left: 20px; }
   /* the checkout interruptions */
-  #veil { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
-  #upsell { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 90vh; overflow: auto; background: #fff; border: 3px solid #000; display: none; z-index: 60; }
-  #upsell .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #000; font-weight: bold; }
-  #upsell .body { padding: 16px 20px; }
+  #veil, #askveil { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; z-index: 50; }
+  #upsell, #ask { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, 92vw); max-height: 90vh; overflow: auto; background: #fff; border: 3px solid #000; display: none; z-index: 60; }
+  #upsell .bar, #ask .bar { display: flex; justify-content: space-between; align-items: center; padding: 6px 10px; border-bottom: 1px solid #000; font-weight: bold; }
+  #upsell .body, #ask .body { padding: 16px 20px; }
   .offer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; }
   .offer img { display: block; width: 100px; height: 100px; object-fit: contain; object-position: left top; filter: brightness(1.12) contrast(1.08); }
+  /* the "are you sure?" pop-ups: same look as the checkout ones, sitting on top of everything */
+  #askveil { z-index: 80; } #ask { z-index: 90; width: min(440px, 92vw); }
+  .askbtn { font-weight: bold; padding: 4px 16px; margin: 12px 8px 0 0; cursor: pointer; }
   .x { font-weight: bold; padding: 0 4px; cursor: pointer; }
-  #flash { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: #ff0; border: 1px solid #000; padding: 6px 12px; display: none; z-index: 70; }
+  #flash { position: fixed; left: 50%; top: 14px; transform: translateX(-50%); background: #ff0; border: 1px solid #000; padding: 6px 12px; display: none; z-index: 95; }
   .prog { font-family: monospace; }
   .go { display: block; margin-top: 12px; }
   /* basic hierarchy: h1 and h2 keep the browser's own bigger, bold sizes; everything else stays one size */
@@ -75,6 +78,8 @@
 
 <div id="flash"></div>
 <div id="veil"></div>
+<div id="askveil"></div>
+<div id="ask"><div class="bar"><span id="asktitle"></span><button class="x" id="askx" title="close">X</button></div><div class="body" id="askbody"></div></div>
 <div id="upsell"><div class="bar"><span id="uptitle"></span><button class="x" id="upx" title="close">X</button></div><div class="body" id="upbody"></div></div>
 
 <script>
@@ -88,6 +93,27 @@
   const pick = (a, k) => a.slice().sort(() => Math.random() - .5).slice(0, k);
   const rnd = a => a[Math.floor(Math.random() * a.length)];
   function flash(t) { const m = document.getElementById('flash'); m.textContent = t; m.style.display = 'block'; clearTimeout(flash.t); flash.t = setTimeout(() => { m.style.display = 'none'; }, 3500); }
+  // ---- one pop-up for every "are you sure?" (same design as the checkout pop-ups) ----
+  // buttons: [label, onClick, size]; a size makes it a small link instead of a big button
+  const askBox = document.getElementById('ask'), askVeil = document.getElementById('askveil');
+  function popup(title, html, buttons, onClose) {
+    document.getElementById('asktitle').textContent = title;
+    document.getElementById('askbody').innerHTML = `<p>${html}</p>` + buttons.map((b, k) => b[2]
+      ? `<a href="#" class="go" data-b="${k}" style="font-size:${b[2]}px !important">${b[0]}</a>`
+      : `<button class="askbtn" data-b="${k}">${b[0]}</button>`).join('');
+    askBox.style.display = askVeil.style.display = 'block';
+    const done = fn => { askBox.style.display = askVeil.style.display = 'none'; if (fn) fn(); };
+    askBox.querySelectorAll('[data-b]').forEach(el => el.onclick = ev => { ev.preventDefault(); done(buttons[+el.dataset.b][1]); });
+    document.getElementById('askx').onclick = askVeil.onclick = () => done(onClose);
+  }
+  // "are you sure?" over and over; the yes link shrinks each time, and the end still isn't what you asked for
+  const KEEP = ['Never mind, keep it', 'You\'re right, keep it', 'Keep it!'];
+  function sureChain(title, lines, end, keep) {
+    const next = i => i < lines.length
+      ? popup(title, lines[i], [[KEEP[i % KEEP.length], keep], ['Yes, I\'m sure', () => next(i + 1), Math.max(10, 15 - 2 * i)]], keep)
+      : end();
+    next(0);
+  }
   const FREE_SHIP = 250;   // always seems just out of reach
 
   function addItem(x) {
@@ -151,24 +177,41 @@
       <tr><td></td><td colspan="3"><b>Subtotal:</b></td><td><b>${money(sub)}</b></td><td></td></tr></table>
       <p>${left ? `Add <b>${money(left)}</b> more for FREE shipping!` : 'You qualify for FREE shipping!'}</p>
       <p><button id="checkout">Proceed to Checkout</button> &nbsp; <a href="#" id="empty">Empty cart</a></p>`;
-    // quantity can be changed, but only upward: lowering it adds more instead
+    // quantity: going up sets off a round of "make it more?" pop-ups; going down gets "are you sure?" and then MORE
     box.querySelectorAll('.qty').forEach(inp => inp.onchange = () => {
-      const cc = load(), row = cc[+inp.dataset.k], want = parseInt(inp.value, 10) || 1;
-      if (want >= row.q) row.q = Math.min(want, 999);
-      else { row.q += (row.q - want) + 1; flash(rnd(['Great choice! We bumped that up for you.', 'Looks like you meant MORE. Fixed it!', 'Fewer? In this economy? We added a few.', 'Gifts are better in bulk. Quantity updated!'])); }
-      save(cc); render();
+      const k = +inp.dataset.k, old = load()[k].q, want = parseInt(inp.value, 10) || 1;
+      const setQ = q => { const c2 = load(); if (c2[k]) { c2[k].q = Math.min(q, 999); save(c2); } render(); };
+      if (want > old) {
+        setQ(want);
+        const sure = () => popup('Are you sure?', `Shoppers who buy ${want} usually come back for ${want + 1}. Save yourself the trip?`,
+          [['Okay, add 1 more', () => setQ(want + 1)],
+           ['I\'m sure', () => { setQ(want + 1); popup('Thank you for shopping!', 'We added <b>1 more</b> anyway, as a little thank-you. You\'re welcome!', [['Great!']]); }, 11]],
+          () => setQ(want + 1));
+        popup('Great choice!', `Make it <b>${want + 2}</b>? Most people buy these in threes.`,
+          [['Yes, add 2 more', () => { setQ(want + 2); popup('You\'re a natural!', `Why stop now? Round it up to <b>${Math.max(10, want + 3)}</b> and never run out.`,
+              [['Round it up!', () => setQ(Math.max(10, want + 3))], ['No thanks', sure, 12]], sure); }],
+           ['No thanks', sure, 13]], sure);
+      } else if (want < old) {
+        inp.value = old;
+        sureChain('Lower the quantity?', [`Wait! Are you sure you want fewer than ${old}?`, 'Gifts are better in bulk. Are you REALLY sure?', 'Last chance! Fewer gifts means fewer happy people.'],
+          () => { const q = old + (old - want) + 1; setQ(q); popup('Oops!', `We couldn't lower it, so we added more instead. You now have <b>${q}</b>. Looks like you meant MORE!`, [['Great!']]); },
+          () => { setQ(old + 1); popup('Good call!', 'Since you\'re keeping them, we added <b>1 more</b> for good luck.', [['Thanks!']]); });
+      }
     });
-    // "remove" never sticks: the item comes right back, sometimes with a friend
+    // "remove" never sticks: a round of "are you sure?" pop-ups, and then the item comes right back
     box.querySelectorAll('.rm').forEach(a => a.onclick = ev => {
       ev.preventDefault();
-      if (!confirm('Are you sure? This item is almost sold out and may never come back.')) return;
-      if (!confirm('Really? Someone out there would LOVE this.')) return;
-      const cc = load(), gone = cc.splice(+a.dataset.k, 1)[0]; save(cc); render();
-      flash('Removing...');
-      setTimeout(() => {
-        const c2 = load(); c2.push(gone); save(c2); render();
-        flash(rnd(['We saved it for you! It was almost sold out.', 'Oops! Looks like you still want this.', 'We put it back. Trust us.', 'Your cart missed it, so it came back.']));
-      }, 1400);
+      const k = +a.dataset.k;
+      sureChain('Remove this item?', ['Are you sure? This item is almost sold out and may never come back.', 'Really? Someone out there would LOVE this.', 'Last chance! Removed items lose their holiday price.'],
+        () => {
+          const cc = load(), gone = cc.splice(k, 1)[0]; save(cc); render();
+          flash('Removing...');
+          setTimeout(() => {
+            const c2 = load(); c2.push(gone); save(c2); render();
+            popup('We saved it for you!', rnd(['It was almost sold out, so we put it back.', 'Oops! Looks like you still want this.', 'We put it back. Trust us.', 'Your cart missed it, so it came back.']), [['Thanks!']]);
+          }, 1400);
+        },
+        () => flash('Good call! It stays.'));
     });
     // "Empty cart" runs away from the mouse, and if you do catch it, nothing happens
     const emp = document.getElementById('empty');
@@ -267,7 +310,7 @@
     if (cb.checked) return;              // checking it again is always allowed
     ev.preventDefault();                 // it never actually unchecks
     const s = SURE[Math.floor(Math.random() * SURE.length)];
-    setTimeout(() => { if (confirm(s[0]) && confirm(s[1])) alert(s[2]); cb.checked = true; }, 0);
+    sureChain('Are you sure?', [s[0], s[1]], () => popup('Still checked!', s[2], [['OK']]), null);
   }));
 </script>
 </body>
