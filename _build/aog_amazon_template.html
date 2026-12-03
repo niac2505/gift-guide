@@ -23,7 +23,14 @@
   .search select, .search input { display: block; max-width: 100%; box-sizing: border-box; margin-bottom: 10px; }   /* 10px between the search controls */
   .box ul, .box ol { margin: 4px 0; padding-left: 20px; }
   .browse b { display: block; margin-top: 6px; }
-  .welcome { margin-bottom: 10px; }
+  .welcome { margin-bottom: 20px; }
+  .cols > div:nth-child(2) > h1 { margin: 20px 0; }   /* double the room above and below the page title */
+  .search .in { position: relative; }
+  #sugg { position: absolute; left: 10px; top: 76px; width: 300px; background: #fff; border: 1px solid #000; z-index: 20; display: none; }
+  #sugg a { display: block; padding: 3px 8px; text-decoration: none; }
+  #sugg a:hover, #sugg a.on { background: #ddd; }
+  #sugg .lbl { padding: 3px 8px; border-top: 1px solid #000; font-weight: bold; }
+  #sugg .lbl:first-child { border-top: 0; }
   .story { margin: 0 0 48px; overflow: hidden; }   /* more room between products */
   .story .cat { display: block; text-decoration: underline; }
   .story h2 { margin: 0 0 14px; }   /* room between the name and the photo */
@@ -44,7 +51,8 @@
   <div>
     <div class="box search"><h4>SEARCH</h4><div class="in">
       <select><option>All Products</option>__SEARCHCATS__</select>
-      <input id="q" size="16"> <button id="go">Go!</button>
+      <input id="q" size="16" autocomplete="off"> <button id="go">Go!</button>
+      <div id="sugg"></div>
     </div></div>
     <div class="box browse"><h4>BROWSE</h4><div class="in">__BROWSE__</div></div>
     <div class="box"><h4>GIFT GUIDES</h4><div class="in">__GUIDES__</div></div>
@@ -75,12 +83,74 @@ __TODAY__
     document.getElementById('cartn').textContent = n;
     document.getElementById('cartnag').textContent = n ? 'Almost there! Add a few more?' : 'Your cart is empty. Your loved ones have noticed.';
   })();
-  // search: jumps to the first gift whose name matches
-  document.getElementById('go').addEventListener('click', () => {
-    const q = document.getElementById('q').value.trim().toLowerCase();
-    const hit = [...document.querySelectorAll('.story')].find(s => s.textContent.toLowerCase().includes(q));
-    if (q && hit) hit.scrollIntoView();
+  // ---- search that won't stop suggesting things ----
+  const PRODUCTS = __ALLITEMS__;   // every product page: {n, i, p, h}
+  const IDEAS = [
+    ['gifts for mom who has everything', 'gifts-for-woman-who-wants-nothing.html'], ['gifts for myself', 'best-gifts-for-yourself.html'],
+    ['gifts under $50', 'best-luxury-gifts-under-50.html'], ['gifts for him', 'best-gifts-for-men.html'],
+    ['gifts for girlfriend', 'best-gifts-for-girlfriend.html'], ['gifts on sale right now', 'best-nordstrom-gifts-sale.html'],
+    ['gifts for gen z', 'gen-z-holiday-gift-ideas.html'], ['gifts for book lovers', 'best-booktok-reader-gifts.html'],
+    ['gifts for travelers', 'luxury-travel-gifts.html'], ['gifts for coworkers you barely know', 'most-useful-gifts.html'],
+    ['gifts for the hair-obsessed', 'best-hair-products-tools-gifts.html'], ['gifts for perfume people', 'best-fragrance-perfume-gifts.html'],
+    ['gifts for skincare people', 'best-skincare-tools-devices-gifts.html'], ['gifts for fashion people', 'gifts-for-fashion-lovers.html'],
+    ['housewarming gifts', 'best-housewarming-home-gifts.html'], ['advent calendars', 'unique-advent-calendars.html'],
+    ['candles', 'best-candle-gifts.html'], ['another candle', 'best-candle-gifts.html'], ['last-minute gifts', 'best-gifts-for-girlfriend.html']
+  ];
+  const TRAIL = [q => q + ' gift set', q => q + ' for yourself too', q => 'best ' + q + ' 2026', q => q + ' (buy two)', q => q + ' on sale', q => 'luxury ' + q];
+  const qEl = document.getElementById('q'), sugg = document.getElementById('sugg');
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const shuffle = a => a.slice().sort(() => Math.random() - .5);
+  let picks = [], typedBefore = '';
+  function showSugg() {
+    const q = qEl.value.slice(0, qEl.selectionStart === qEl.selectionEnd ? undefined : qEl.selectionStart).trim().toLowerCase();
+    const ideas = (q ? IDEAS.filter(([t]) => t.includes(q)) : shuffle(IDEAS)).slice(0, 5);
+    const prods = (q ? PRODUCTS.filter(x => x.n.toLowerCase().includes(q)) : shuffle(PRODUCTS)).slice(0, 4);
+    const trail = q ? TRAIL.map(f => f(q)).slice(0, 3) : [];
+    picks = [...ideas.map(([t, h]) => [t, h]), ...trail.map(t => [t, '#search:' + t]), ...prods.map(x => [x.n + ' ' + x.p, x.h])];
+    let html = '', k = 0;
+    const row = ([t, h]) => `<a href="${esc(h)}" data-k="${k++}">${esc(t)}</a>`;
+    if (ideas.length) html += `<div class="lbl">${q ? 'Popular searches' : 'Trending right now'}</div>` + ideas.map(row).join('');
+    if (trail.length) html += `<div class="lbl">People also searched</div>` + trail.map(t => row([t, '#search:' + t])).join('');
+    if (prods.length) html += `<div class="lbl">${q ? 'Top matches' : 'You might like'}</div>` + prods.map(x => row([x.n + ' ' + x.p, x.h])).join('');
+    sugg.innerHTML = html || '<div class="lbl">No results! Try "candles". It\'s always candles.</div>';
+    sugg.style.display = 'block';
+  }
+  // typing fills in the rest of the top suggestion for you, like old browsers did
+  qEl.addEventListener('input', ev => {
+    const typed = qEl.value;
+    if (ev.inputType && ev.inputType.startsWith('insert') && typed.length > typedBefore.length) {
+      const all = [...IDEAS.map(([t]) => t), ...PRODUCTS.map(x => x.n.toLowerCase())];
+      const hit = all.find(t => t.startsWith(typed.toLowerCase()) && t.length > typed.length);
+      if (hit) { qEl.value = typed + hit.slice(typed.length); qEl.setSelectionRange(typed.length, hit.length); }
+    }
+    typedBefore = typed;
+    showSugg();
   });
+  qEl.addEventListener('focus', showSugg);
+  document.addEventListener('click', ev => { if (!ev.target.closest('.search')) sugg.style.display = 'none'; });
+  sugg.addEventListener('click', ev => {
+    const a = ev.target.closest('a'); if (!a || !a.getAttribute('href').startsWith('#search:')) return;
+    ev.preventDefault(); qEl.value = a.getAttribute('href').slice(8); runSearch();
+  });
+  // the empty box keeps "helpfully" suggesting things to type
+  let ph = 0;
+  const PH = ['Try "gifts for mom"', 'Try "something for yourself"', 'Try "under $50"', 'Try "candles"', 'Try "gifts for him"', 'Try "one more thing"'];
+  setInterval(() => { qEl.placeholder = PH[ph++ % PH.length]; }, 1800);
+  qEl.placeholder = PH[ph++];
+  // search: jumps to the first gift whose name matches; nothing matches? here's a guide anyway
+  function runSearch() {
+    const q = qEl.value.trim().toLowerCase();
+    sugg.style.display = 'none';
+    if (!q) return;
+    const idea = IDEAS.find(([t]) => t === q);
+    if (idea) { location.href = idea[1]; return; }
+    const words = q.split(/\s+/).filter(w => w.length > 2 && !['gift', 'gifts', 'set', 'for', 'best', 'yourself', 'too', 'buy', 'two', 'sale', 'luxury'].includes(w.replace(/[()]/g, '')));
+    const hit = [...document.querySelectorAll('.story')].find(s => words.some(w => s.textContent.toLowerCase().includes(w)));
+    if (hit) hit.scrollIntoView();
+    else location.href = shuffle(IDEAS)[0][1];
+  }
+  document.getElementById('go').addEventListener('click', runSearch);
+  qEl.addEventListener('keydown', ev => { if (ev.key === 'Enter') runSearch(); });
   // links that don't go anywhere real just land you back on the page
   document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', ev => {
     if (a.getAttribute('href').length > 1 && document.getElementById(a.getAttribute('href').slice(1))) return;   // real in-page sections work
