@@ -13,7 +13,7 @@
   .top { text-align: center; }
   .top .logo { font-weight: bold; }
   .crumbs { margin: 4px 0; }
-  .prod { display: grid; grid-template-columns: 380px 1fr 170px; gap: 14px; }
+  .prod { display: grid; grid-template-columns: 380px 1fr; gap: 14px; margin-right: 250px; }
   .prod .pic img { width: 100%; }
   .thumbs { display: flex; gap: 4px; margin-top: 4px; } .prod .pic .thumbs img { width: 60px; }   /* small thumbnails, not full width */
   .brand { font-weight: bold; text-transform: uppercase; }
@@ -24,7 +24,8 @@
   .review { margin: 0 0 14px; max-width: 640px; }
   .add { font-weight: bold; padding: 4px 16px; cursor: pointer; }
   /* cart box: same as the Data page one, up in the top right corner */
-  #cartbox { position: absolute; top: 20px; right: 20px; width: 220px; box-sizing: border-box; border: 1px solid #000; background: #fff; }
+  .side { position: absolute; top: 20px; right: 20px; width: 220px; }   /* whole side column sits in the top right, like the Data page */
+  #cartbox { border: 1px solid #000; background: #fff; margin-bottom: 12px; }
   html body #cartbox h4 { margin: 0; padding: 4px 10px; border-bottom: 1px solid #000; font-weight: bold !important; }
   #cartbox .in { padding: 10px; }
   .top, .crumbs { margin-right: 250px; }
@@ -33,7 +34,7 @@
            transition: transform .7s ease-in, opacity .7s ease-in; }
   .nord { display: inline-block; margin-top: 8px; font-weight: bold; }
   .fine { margin-top: 10px; }
-  .side .box { border: 1px solid #000; margin-bottom: 8px; padding: 4px; text-align: center; }
+  .side .box { border: 1px solid #000; margin-bottom: 12px; padding: 10px; text-align: center; }
   .side .box b { color: #000; }
   .recs { margin-top: 12px; border-top: 1px solid #000; }
   .rec { display: inline-block; width: 120px; vertical-align: top; margin: 4px; }
@@ -70,7 +71,6 @@
 </head>
 <body>
 <div class="frame">
-  <div id="cartbox"><h4>SHOPPING CART</h4><div class="in"><a href="../cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
   <div class="top"><a class="logo" href="../most-wanted-best-selling-products-holiday-gifts.html">www.ArtOfGifting.com</a></div>
   <div class="crumbs"><a href="../the-art-of-giving.html">Home</a> &gt; <a href="../most-wanted-best-selling-products-holiday-gifts.html">The Data Is In: These Are The Best Products To Gift, According To Readers</a> &gt; <a href="#">Cozy Earth</a> &gt; <b>Cozy Earth Luxe Bath Robe</b>
     &nbsp; | &nbsp; <a href="29.html">« prev item</a> · <a href="02.html">next item »</a></div>
@@ -94,6 +94,7 @@
       <div class="fine">*Free shipping on orders over $49.99 within the contiguous 48 states, excluding oversized items, gift cards, items shipped to APO/FPO addresses, and orders placed on days ending in "y". Price shown from Refinery29's guide. Sale prices may change.</div>
     </div>
     <div class="side">
+    <div id="cartbox"><h4>SHOPPING CART</h4><div class="in"><a href="../cart.html"><span id="cartn">0</span> items</a><br><span id="cartnag"></span></div></div>
       <div class="box"><b class="blink">HURRY!!!</b><br><b>Only <span id="left">7</span> left!</b><br><span id="viewing">23</span> people are looking at this right now</div>
       <div class="box"><b>Free Shipping!</b><br>Free Returns<br>110% Price Protection</div>
       <div class="box"><a href="#" id="spin"><b>SPIN THE WHEEL<br>FOR A PRIZE!!</b></a></div>
