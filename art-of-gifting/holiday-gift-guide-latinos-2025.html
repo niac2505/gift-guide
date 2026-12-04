@@ -209,7 +209,7 @@
     if (!hits.length && words.length) hits = pool.filter(x => words.some(w => text(x).includes(w)));
     const guides = q ? IDEAS.filter(([t]) => words.some(w => t.includes(w))).slice(0, 4) : [];
     const what = (raw ? `"${esc(raw)}"` : 'everything') + (cat !== 'All Products' ? ` in ${esc(cat)}` : '');
-    let html = `<div class="rhead"><b>${hits.length} results for ${what}</b> &nbsp; <a href="#" id="clear">Clear search</a>`
+    let html = `<div class="rhead"><b>${hits.length} result${hits.length === 1 ? '' : 's'} for ${what}</b> &nbsp; <a href="#" id="clear">Clear search</a>`
       + (guides.length ? `<br>Matching gift guides: ${guides.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(', ')}` : '') + '</div>';
     if (!hits.length) {
       html += `<p>No results! But you might like these:</p>`;
