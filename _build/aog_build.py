@@ -76,7 +76,7 @@ def write_product_pages(d, folder, slug, title, items, descs, was_for, rnd):
     tpl = open(os.path.join(B, 'aog_product_template.html'), encoding='utf-8').read()
     tpl = tpl.replace('../best-nordstrom-gifts-sale.html', f'../{slug}.html').replace('Nordstrom Gifts On Sale', e(title))
     tpl = tpl.replace('__FOLDER__', folder)
-    ALL_PRODUCTS.extend({'n': html.unescape(x['name']), 'i': lo(x['img'], 250), 'p': money(x['price']), 'h': f'{folder}/{k:02d}.html'} for k, x in enumerate(items, 1))
+    ALL_PRODUCTS.extend({'n': html.unescape(x['name']), 'i': lo(x['img'], 250), 'p': money(x['price']), 'h': f'{folder}/{k:02d}.html', 'c': x.get('cat', 'More Gifts')} for k, x in enumerate(items, 1))
     pdata = json.dumps([{'n': x['name'], 'i': lo(x["img"], 70), 'p': money(x['price']), 'h': f'{k:02d}.html'}
                         for k, x in enumerate(items, 1)], ensure_ascii=False).replace('</', '<\\/')
     for i, it in enumerate(items, 1):
@@ -101,6 +101,8 @@ CATS = [('Beauty', r'parfum|perfume|fragrance|lip|serum|skin|makeup|mascara|blus
         ('Tech', r'speaker|headphone|earbud|camera|phone|airpods|kindle|watch|charger|tablet|frame'),
         ('Home', r'candle|blanket|mug|pitcher|throw|pillow|vase|kitchen|cook|towel|sheet|bedding|diffuser|stanley|tumbler|cup'),
         ('Fashion', r'bag|jacket|pants|sweater|cardigan|scarf|boot|slipper|ugg|dress|jean|necklace|earring|bracelet|jewel|hat|sock|coat|robe|legging|tote|top|sneaker|shoe')]
+
+ALLCATS = [c for c, _ in CATS] + ['More Gifts']
 
 
 def store_name(url):
@@ -192,7 +194,7 @@ def write_guide(d, data, art, items, data_was, stereo_line):
 
     tabs = '<a class="on" href="#top">WELCOME</a>' + ''.join(f'<a href="#{cid(c)}">{e(c.upper())}</a>' for c in cats) + \
            '<a href="best-luxury-gifts-under-50.html">UNDER $50</a><a href="best-nordstrom-gifts-sale.html">SALE</a>'
-    searchcats = ''.join(f'<option>{e(c)}</option>' for c in cats)
+    searchcats = ''.join(f'<option>{e(c)}</option>' for c in ALLCATS)   # the filter searches every product, so it lists every category
     browse = ''
     for c in cats:
         sub = [it for it in items if it['cat'] == c][:4]
@@ -301,7 +303,7 @@ def write_hub(d, data, guides):
     page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>')
     page = page.replace('</style>', HUB_CSS + '</style>', 1)
     page = page.replace('<title>ArtOfGifting.com--Earth\'s Biggest Gift Selection</title>', '<title>The Art of Gifting</title>')
-    for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in cats), '__BROWSE__': browse, '__MORE__': more,
+    for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in ALLCATS), '__BROWSE__': browse, '__MORE__': more,
                  '__GUIDES__': popular, '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'),
                  '__HOT__': hot, '__TODAY__': today, '__STEREO__': stereo(0, [], every)}.items():
         page = page.replace(k, v)

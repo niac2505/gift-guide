@@ -31,6 +31,9 @@
   #sugg a:hover, #sugg a.on { background: #ddd; }
   #sugg .lbl { padding: 3px 8px; border-top: 1px solid #000; font-weight: bold; }
   #sugg .lbl:first-child { border-top: 0; }
+  #results { margin-bottom: 28px; }
+  #results .story h2 { font-size: 1.2em !important; }
+  .rhead { border: 1px solid #000; padding: 10px; margin: 20px 0; }
   .story { margin: 0 0 28px; overflow: hidden; }   /* room between products */
   .story .cat { display: block; text-decoration: underline; }
   .story h2 { margin: 0 0 14px; }   /* room between the name and the photo */
@@ -51,7 +54,7 @@
 <div class="cols">
   <div>
     <div class="box search"><h4>SEARCH</h4><div class="in">
-      <select><option>All Products</option>__SEARCHCATS__</select>
+      <select id="cat"><option>All Products</option>__SEARCHCATS__</select>
       <input id="q" size="16" autocomplete="off"> <button id="go">Go!</button>
       <div id="sugg"></div>
     </div></div>
@@ -63,6 +66,7 @@
   <div>
     <div class="welcome"><a href="the-art-of-giving.html">Welcome to ArtOfGifting.com</a><br>
       <b>Hello! Shopping at ArtOfGifting.com is 100% secure--<a href="#guarantee">guaranteed</a>.</b></div>
+    <div id="results"></div>
     <h1>__TITLE__</h1>
 __STORIES__
   </div>
@@ -91,7 +95,7 @@ __TODAY__
     document.getElementById('cartnag').textContent = cartNag(n);
   })();
   // ---- search that won't stop suggesting things ----
-  const PRODUCTS = __ALLITEMS__;   // every product page: {n, i, p, h}
+  const PRODUCTS = __ALLITEMS__;   // every product page: {n, i, p, h, c}
   const IDEAS = [
     ['gifts for mom who has everything', 'gifts-for-woman-who-wants-nothing.html'], ['gifts for myself', 'best-gifts-for-yourself.html'],
     ['gifts under $50', 'best-luxury-gifts-under-50.html'], ['gifts for him', 'best-gifts-for-men.html'],
@@ -144,18 +148,38 @@ __TODAY__
   const PH = ['Try "gifts for mom"', 'Try "something for yourself"', 'Try "under $50"', 'Try "candles"', 'Try "gifts for him"', 'Try "one more thing"'];
   setInterval(() => { qEl.placeholder = PH[ph++ % PH.length]; }, 1800);
   qEl.placeholder = PH[ph++];
-  // search: jumps to the first gift whose name matches; nothing matches? here's a guide anyway
+  // search: shows real results from every product on the site, filtered by the category menu ("under $50" works too)
+  const catEl = document.getElementById('cat'), results = document.getElementById('results');
+  const price = p => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
+  const STOP = ['gift', 'gifts', 'for', 'the', 'a', 'an', 'and', 'of', 'to', 'best', 'set', 'too', 'buy', 'two', 'on', 'sale', 'my', 'me', 'who', 'try', 'something', 'under', 'something'];
   function runSearch() {
-    const q = qEl.value.trim().toLowerCase();
     sugg.style.display = 'none';
-    if (!q) return;
-    const idea = IDEAS.find(([t]) => t === q);
-    if (idea) { location.href = idea[1]; return; }
-    const words = q.split(/\s+/).filter(w => w.length > 2 && !['gift', 'gifts', 'set', 'for', 'best', 'yourself', 'too', 'buy', 'two', 'sale', 'luxury'].includes(w.replace(/[()]/g, '')));
-    const hit = [...document.querySelectorAll('.story')].find(s => words.some(w => s.textContent.toLowerCase().includes(w)));
-    if (hit) hit.scrollIntoView();
-    else location.href = shuffle(IDEAS)[0][1];
+    const raw = qEl.value.trim(), q = raw.toLowerCase(), cat = catEl.value;
+    if (!q && cat === 'All Products') { results.innerHTML = ''; return; }
+    const under = q.match(/under \$?(\d+)/), max = under ? +under[1] : Infinity;
+    const words = q.replace(/under \$?\d+/, '').split(/[^a-z0-9$']+/).filter(w => w.length > 1 && !STOP.includes(w)).map(w => w.replace(/s$/, ''));
+    let pool = PRODUCTS.filter(x => (cat === 'All Products' || x.c === cat) && price(x.p) <= max);
+    const text = x => (x.n + ' ' + x.c).toLowerCase();
+    let hits = words.length ? pool.filter(x => words.every(w => text(x).includes(w))) : pool;
+    if (!hits.length && words.length) hits = pool.filter(x => words.some(w => text(x).includes(w)));
+    const guides = q ? IDEAS.filter(([t]) => words.some(w => t.includes(w))).slice(0, 4) : [];
+    const what = (raw ? `"${esc(raw)}"` : 'everything') + (cat !== 'All Products' ? ` in ${esc(cat)}` : '');
+    let html = `<div class="rhead"><b>${hits.length} results for ${what}</b> &nbsp; <a href="#" id="clear">Clear search</a>`
+      + (guides.length ? `<br>Matching gift guides: ${guides.map(([t, h]) => `<a href="${esc(h)}">${esc(t)}</a>`).join(', ')}` : '') + '</div>';
+    if (!hits.length) {
+      html += `<p>No results! But you might like these:</p>`;
+      hits = shuffle(pool.length ? pool : PRODUCTS).slice(0, 6);
+    } else if (hits.length > 30) {
+      html += `<p>Showing the first 30. Narrow it down, or just buy all of them.</p>`;
+    }
+    html += hits.slice(0, 30).map(x => `<div class="story"><h2><a href="${esc(x.h)}">${esc(x.n)}</a></h2>`
+      + `<div class="pic"><a href="${esc(x.h)}"><img src="${esc(x.i)}" alt=""></a></div>`
+      + `<div class="buy">Our Price: <span class="pr">${esc(x.p)}</span><br>Category: ${esc(x.c)}</div></div>`).join('');
+    results.innerHTML = html;
+    document.getElementById('clear').onclick = ev => { ev.preventDefault(); qEl.value = ''; catEl.value = 'All Products'; results.innerHTML = ''; };
+    results.scrollIntoView();
   }
+  catEl.addEventListener('change', runSearch);
   document.getElementById('go').addEventListener('click', runSearch);
   qEl.addEventListener('keydown', ev => { if (ev.key === 'Enter') runSearch(); });
   // links that don't go anywhere real just land you back on the page
