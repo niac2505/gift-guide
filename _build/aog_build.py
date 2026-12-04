@@ -128,6 +128,28 @@ def guide_items(slug):
     return json.load(open(os.path.join(B, 'guide_items.json'), encoding='utf-8')).get(slug, [])
 
 
+# the side box's gift stereotype: a different one on every page, each linked to a real product from the site
+STEREOTYPES = [
+    ('a dad', 'A wallet', r'wallet'), ('your mom', 'A robe', r'\brobe'), ('your sister', 'A candle', r'candle'),
+    ('a coworker', 'A mug', r'\bmug'), ('a boyfriend', 'Socks', r'sock'), ('a girlfriend', 'Perfume', r'parfum|perfume'),
+    ('a teacher', 'Hand cream', r'hand cream'), ('a grandma', 'A blanket', r'weighted blanket|\bthrow\b'), ('a grandpa', 'Slippers', r'slipper'),
+    ('a best friend', 'A necklace', r'necklace'), ('a brother', 'A speaker', r'speaker'), ('the in-laws', 'A board game', r'board game'),
+    ('your boss', 'A scarf', r'\bscarf'), ('a teenager', 'A gift card', r'gift card'), ('a college student', 'A water bottle', r'water bottle'),
+    ('newlyweds', 'A cocotte', r'cocotte'), ('a Gen Z cousin', 'A Pop Mart thing', r'pop mart'), ('the skincare friend', 'An LED mask', r'\bLED\b'),
+    ('a jet-setter', 'A carry-on', r'carry-on'), ('a bookworm', 'A tote bag', r'tote bag'), ('the host', 'Wine', r'\bwine\b'),
+    ('an uncle', 'A puzzle', r'puzzle'), ('the friend who can\'t sleep', 'A silk pillowcase', r'pillowcase'), ('a bride-to-be', 'Earrings', r'earring'),
+    ('a dog mom', 'Something with a dog on it', r'\bdog\b'), ('your Secret Santa', 'Pajamas', r'pajama'), ('a neighbor', 'A hat', r'\bhat\b|beanie'),
+    ('a stepmom', 'A cardigan', r'cardigan'), ('the hair-obsessed friend', 'A Dyson', r'airwrap'), ('the "creative" friend', 'A film camera', r'camera'),
+]
+
+
+def stereo(n, items, every):
+    who, thing, rx = STEREOTYPES[n % len(STEREOTYPES)]
+    hit = next((it for it in items if re.search(rx, it['name'], re.I)), None) or next((it for it in every if re.search(rx, it['name'], re.I)), None)
+    link = f'<a href="{hit["page"]}">{e(thing)}.</a>' if hit else e(thing) + '.'
+    return f'What do you gift {e(who)}? {link} It\'s always {e(thing[0].lower() + thing[1:])}.'
+
+
 def build_all(out, data):
     d = f'{out}/art-of-gifting'
     guides = []
@@ -152,8 +174,9 @@ def build_all(out, data):
         write_product_pages(d, folder, slug, art['title'], items, {it['name']: it['desc'] for it in items}, was, random.Random(slug))
         guides.append((art, items, was))
     # pass 2: the guide pages
-    for art, items, was in guides:
-        write_guide(d, data, art, items, was)
+    every = [it for _, items, _ in guides for it in items]
+    for n, (art, items, was) in enumerate(guides, 1):
+        write_guide(d, data, art, items, was, stereo(n, items, every))
     write_hub(d, data, guides)
     # the shopping cart page (reads the cart the product pages keep in the browser)
     cart = open(os.path.join(B, 'aog_cart_page_template.html'), encoding='utf-8').read()
@@ -161,7 +184,7 @@ def build_all(out, data):
     open(f'{d}/cart.html', 'w', encoding='utf-8').write(cart)
 
 
-def write_guide(d, data, art, items, data_was):
+def write_guide(d, data, art, items, data_was, stereo_line):
     slug = art['slug']
     others = [a for a in data if a['slug'] != slug]
     cats = [c for c, _ in CATS if any(it['cat'] == c for it in items)] + (['More Gifts'] if any(it['cat'] == 'More Gifts' for it in items) else [])
@@ -208,7 +231,7 @@ def write_guide(d, data, art, items, data_was):
 
     page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
     for k, v in {'__TITLE__': e(art['title']), '__TABS__': tabs, '__SEARCHCATS__': searchcats, '__BROWSE__': browse,
-                 '__MORE__': more, '__GUIDES__': '<br>'.join(f'<a href="{e(a["slug"])}.html">{e(a["title"])}</a>' for a in others), '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'), '__HOT__': hot, '__TODAY__': today}.items():
+                 '__MORE__': more, '__GUIDES__': '<br>'.join(f'<a href="{e(a["slug"])}.html">{e(a["title"])}</a>' for a in others), '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'), '__HOT__': hot, '__TODAY__': today, '__STEREO__': stereo_line}.items():
         page = page.replace(k, v)
     page = page.replace('<body>', '<body id="top">', 1)
     open(f'{d}/{slug}.html', 'w', encoding='utf-8').write(page)
@@ -282,7 +305,7 @@ def write_hub(d, data, guides):
     page = page.replace('<title>ArtOfGifting.com--Earth\'s Biggest Gift Selection</title>', '<title>The Art of Gifting</title>')
     for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in cats), '__BROWSE__': browse, '__MORE__': more,
                  '__GUIDES__': popular, '__STORIES__': stories, '__ALLITEMS__': json.dumps(ALL_PRODUCTS, ensure_ascii=False).replace('</', '<\\/'),
-                 '__HOT__': hot, '__TODAY__': today}.items():
+                 '__HOT__': hot, '__TODAY__': today, '__STEREO__': stereo(0, [], every)}.items():
         page = page.replace(k, v)
     page = page.replace('<h4>GIFT GUIDES</h4>', '<h4>POPULAR GUIDES</h4>', 1).replace('<body>', '<body id="top">', 1)
     open(hub, 'w', encoding='utf-8').write(page)
