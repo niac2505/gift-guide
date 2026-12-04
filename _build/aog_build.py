@@ -238,7 +238,6 @@ def write_guide(d, data, art, items, data_was, stereo_line):
 
 
 HUB_CSS = """  /* home page only: a store front page instead of a list */
-  .note { border: 1px solid #000; padding: 10px; }
   .gotd { margin: 20px 0 28px; }
   .gotd img { float: left; width: 180px; height: 180px; object-fit: contain; margin-right: 16px; filter: brightness(1.12) contrast(1.08); }
   .gotd .in { overflow: hidden; }
@@ -257,8 +256,7 @@ def write_hub(d, data, guides):
     hub = f'{d}/the-art-of-giving.html'
     old = open(hub, encoding='utf-8').read()
     paras = re.findall(r'<p>(.*?)</p>', old, re.S)
-    intro = re.sub(r'^The Art of Gifting<br>\s*', '', paras[1]).strip()   # the hub's own intro, then the "About this test" note
-    note = next(p for p in paras if p.startswith('About this test'))
+    intro = re.sub(r'^The Art of Gifting<br>\s*', '', paras[1]).strip()   # the hub's own intro
     rnd = random.Random('hub')
     every = [it for _, items, _ in guides for it in items]
     cid = lambda c: 'cat-' + re.sub(r'[^a-z]+', '-', c.lower()).strip('-')
@@ -300,7 +298,7 @@ def write_hub(d, data, guides):
 
     page = open(os.path.join(B, 'aog_amazon_template.html'), encoding='utf-8').read()
     page = page.replace('<a href="the-art-of-giving.html">Welcome to ArtOfGifting.com</a>', 'Welcome to ArtOfGifting.com')
-    page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>\n<p class="note">{note}</p>')
+    page = page.replace('<h1>__TITLE__</h1>', f'<h1>The Art of Gifting</h1>\n<p>{intro}</p>')
     page = page.replace('</style>', HUB_CSS + '</style>', 1)
     page = page.replace('<title>ArtOfGifting.com--Earth\'s Biggest Gift Selection</title>', '<title>The Art of Gifting</title>')
     for k, v in {'__SEARCHCATS__': ''.join(f'<option>{e(c)}</option>' for c in cats), '__BROWSE__': browse, '__MORE__': more,
